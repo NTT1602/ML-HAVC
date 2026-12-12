@@ -1,0 +1,9 @@
+{
+ "base": "pid",
+ "algo": "sac",
+ "steps": 8000,
+ "n_envs": 2,
+ "seed": 0,
+ "ckpts": 4,
+ "out": "runs/rlstudy/zoo_pid/sac_s0"
+}

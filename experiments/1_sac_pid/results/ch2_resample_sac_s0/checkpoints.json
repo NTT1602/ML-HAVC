@@ -1,0 +1,22 @@
+[
+ {
+  "path": "runs\\rlstudy\\story\\ch2_data\\sac_s0\\ckpt_002000.zip",
+  "steps": 2000,
+  "minutes": 41.86373066107432
+ },
+ {
+  "path": "runs\\rlstudy\\story\\ch2_data\\sac_s0\\ckpt_004000.zip",
+  "steps": 4000,
+  "minutes": 84.81031455198924
+ },
+ {
+  "path": "runs\\rlstudy\\story\\ch2_data\\sac_s0\\ckpt_006000.zip",
+  "steps": 6000,
+  "minutes": 124.39413369099299
+ },
+ {
+  "path": "runs\\rlstudy\\story\\ch2_data\\sac_s0\\ckpt_008000.zip",
+  "steps": 8000,
+  "minutes": 172.96176544825235
+ }
+]

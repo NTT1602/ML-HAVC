@@ -1,0 +1,94 @@
+[dir1] > -m rlstudy.train_sb3 --base wu --algo sac --steps 16000 --n-envs 4 --seed 0 --ckpts 4 --resample-days 5 --prefill 1000 --context-v2 --hold-b8 --train-sets dev30 --note dir1_wu_plain_sac --out runs\rlstudy\dir1_ugr\wu_sac_s0
+[train] sac on base wu (sets=dev30, ctx=v2): 16000 decisions, 4 envs, v2: new scenario every 5 days -> C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\runs\rlstudy\dir1_ugr\wu_sac_s0
+[train] warm-up: first 1000 decisions play u = 0 (the base)
+[train] 1600/16000 decisions  7.4 min  training score x100 (last 50 days, with exploration) 1.872
+[train] 3200/16000 decisions  18.2 min  training score x100 (last 50 days, with exploration) 1.257
+[train] checkpoint ckpt_004000.zip  4000 steps  24.4 min
+[train] 4800/16000 decisions  28.6 min  training score x100 (last 50 days, with exploration) 1.185
+[train] 6400/16000 decisions  38.5 min  training score x100 (last 50 days, with exploration) 0.723
+[train] 8000/16000 decisions  46.7 min  training score x100 (last 50 days, with exploration) 0.924
+[train] checkpoint ckpt_008000.zip  8000 steps  46.7 min
+[train] 9600/16000 decisions  55.4 min  training score x100 (last 50 days, with exploration) 1.041
+[train] 11200/16000 decisions  64.8 min  training score x100 (last 50 days, with exploration) 0.444
+[train] checkpoint ckpt_012000.zip  12000 steps  69.6 min
+[train] 12800/16000 decisions  74.3 min  training score x100 (last 50 days, with exploration) 0.901
+[train] 14400/16000 decisions  87.3 min  training score x100 (last 50 days, with exploration) 0.461
+[train] 16000/16000 decisions  95.2 min  training score x100 (last 50 days, with exploration) 0.583
+[train] checkpoint ckpt_016000.zip  16000 steps  95.2 min
+[train] done in 95.2 min
+[dir1] > -m rlstudy.evaluate ckpts --run runs\rlstudy\dir1_ugr\wu_sac_s0 --set eval6 --workers 4 --days 7
+[eval]          s4000 building_hold_000/fairbanks_g1     score 0.02773  (219s)
+[eval]          s4000 building_hold_000/minneapolis_g1   score 0.01350  (219s)
+[eval]          s4000 building_hold_003/fairbanks_g1     score 0.03182  (253s)
+[eval]          s4000 building_hold_003/minneapolis_g1   score 0.01407  (255s)
+[eval]          s4000 building_hold_007/singapore_g1     score 0.00798  (160s)
+[eval]          s4000 building_hold_003/phoenix_g5       score 0.01174  (184s)
+[eval]          s8000 building_hold_000/fairbanks_g1     score 0.02338  (149s)
+[eval]          s8000 building_hold_003/fairbanks_g1     score 0.02783  (184s)
+[eval]          s8000 building_hold_000/minneapolis_g1   score 0.00851  (157s)
+[eval]          s8000 building_hold_003/minneapolis_g1   score 0.00990  (190s)
+[eval]          s8000 building_hold_007/singapore_g1     score 0.00736  (162s)
+[eval]          s8000 building_hold_003/phoenix_g5       score 0.01072  (163s)
+[eval]         s12000 building_hold_000/fairbanks_g1     score 0.02283  (109s)
+[eval]         s12000 building_hold_003/fairbanks_g1     score 0.02704  (136s)
+[eval]         s12000 building_hold_003/minneapolis_g1   score 0.01045  (136s)
+[eval]         s12000 building_hold_000/minneapolis_g1   score 0.00944  (109s)
+[eval]         s12000 building_hold_007/singapore_g1     score 0.00756  (140s)
+[eval]         s16000 building_hold_000/fairbanks_g1     score 0.02409  (178s)
+[eval]         s12000 building_hold_003/phoenix_g5       score 0.01089  (206s)
+[eval]         s16000 building_hold_003/fairbanks_g1     score 0.02824  (210s)
+[eval]         s16000 building_hold_003/minneapolis_g1   score 0.01071  (245s)
+[eval]         s16000 building_hold_000/minneapolis_g1   score 0.00948  (177s)
+[eval]         s16000 building_hold_007/singapore_g1     score 0.00782  (180s)
+[eval]         s16000 building_hold_003/phoenix_g5       score 0.01085  (192s)
+[eval] 24 runs in 20.1 min
+[eval] wu_sac_s0 @ 4000 decisions: -38.20% vs base wu (score 0.01781 vs 0.01288)
+[eval] wu_sac_s0 @ 8000 decisions: -13.45% vs base wu (score 0.01462 vs 0.01288)
+[eval] wu_sac_s0 @ 12000 decisions: -14.10% vs base wu (score 0.01470 vs 0.01288)
+[eval] wu_sac_s0 @ 16000 decisions: -17.96% vs base wu (score 0.01520 vs 0.01288)
+[dir1] > -m rlstudy.evaluate ckpts --run runs\rlstudy\dir1_ugr\wu_sac_s0 --set b8 --workers 4 --days 7
+[eval]          s4000 building_train_8/fairbanks_8       score 0.02087  (71s)
+[eval]          s4000 building_train_8/phoenix_4         score 0.01100  (71s)
+[eval]          s4000 building_train_8/atlanta_1         score 0.00385  (71s)
+[eval]          s4000 building_train_8/denver_6          score 0.00442  (72s)
+[eval]          s8000 building_train_8/atlanta_1         score 0.00332  (73s)
+[eval]          s8000 building_train_8/denver_6          score 0.00465  (73s)
+[eval]          s4000 building_train_8/singapore_7       score 0.00694  (73s)
+[eval]          s8000 building_train_8/fairbanks_8       score 0.01709  (73s)
+[eval]          s8000 building_train_8/singapore_7       score 0.00647  (88s)
+[eval]          s8000 building_train_8/phoenix_4         score 0.01038  (88s)
+[eval]         s12000 building_train_8/atlanta_1         score 0.00365  (88s)
+[eval]         s12000 building_train_8/denver_6          score 0.00679  (88s)
+[eval]         s12000 building_train_8/phoenix_4         score 0.01074  (65s)
+[eval]         s12000 building_train_8/singapore_7       score 0.00672  (64s)
+[eval]         s12000 building_train_8/fairbanks_8       score 0.01758  (65s)
+[eval]         s16000 building_train_8/atlanta_1         score 0.00307  (65s)
+[eval]         s16000 building_train_8/phoenix_4         score 0.01087  (46s)
+[eval]         s16000 building_train_8/denver_6          score 0.00472  (46s)
+[eval]         s16000 building_train_8/singapore_7       score 0.00687  (47s)
+[eval]         s16000 building_train_8/fairbanks_8       score 0.01765  (47s)
+[eval] 20 runs in 6.6 min
+[eval] wu_sac_s0 @ 4000 decisions: -24.05% vs base wu (score 0.00942 vs 0.00759)
+[eval] wu_sac_s0 @ 8000 decisions: -10.47% vs base wu (score 0.00838 vs 0.00759)
+[eval] wu_sac_s0 @ 12000 decisions: -19.85% vs base wu (score 0.00910 vs 0.00759)
+[eval] wu_sac_s0 @ 16000 decisions: -13.74% vs base wu (score 0.00863 vs 0.00759)
+wrote C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\runs\rlstudy\dir1_ugr\mechanism_ood.csv, C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\runs\rlstudy\dir1_ugr\fig_dir1_mechanism.png
+wrote C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\runs\rlstudy\dir1_ugr\base_ladder.csv, C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\runs\rlstudy\dir1_ugr\fig_dir1_base_ladder.png
+
+=== DIRECTION 1 SUMMARY ===
+  ch4_prefill_s0     base=pid   eta=none nB=21 | EVAL6 -12.02% (w=2/6) | b8 n/a
+  hbde_ugr_s0        base=hbd_e eta=0    nB=5  | EVAL6 -0.06% (w=2/6) | b8 -0.02% (w=2/5)
+  hbde_ugr_s0        base=hbd_e eta=1    nB=5  | EVAL6 -0.05% (w=1/6) | b8 +0.02% (w=3/5)
+  m1_ctx_sac_s0      base=pid   eta=none nB=21 | EVAL6 -29.06% (w=0/6) | b8 +2.52% (w=2/5)
+  m2_ugr_sac_s0      base=pid   eta=0    nB=21 | EVAL6 +0.87% (w=4/6) | b8 +45.90% (w=3/5)
+  m2_ugr_sac_s0      base=pid   eta=1    nB=21 | EVAL6 +5.07% (w=4/6) | b8 +55.60% (w=4/5)
+  m2_ugr_sac_s1      base=pid   eta=0    nB=21 | EVAL6 +13.80% (w=5/6) | b8 +43.31% (w=3/5)
+  m2_ugr_sac_s1      base=pid   eta=1    nB=21 | EVAL6 +9.54% (w=5/6) | b8 +45.65% (w=3/5)
+  s1_ugr_5bldg_s0    base=pid   eta=0    nB=5  | EVAL6 +26.64% (w=6/6) | b8 +49.40% (w=4/5)
+  s1_ugr_5bldg_s0    base=pid   eta=1    nB=5  | EVAL6 +20.44% (w=6/6) | b8 +56.46% (w=5/5)
+  s1_ugr_5bldg_s1    base=pid   eta=0    nB=5  | EVAL6 +12.10% (w=5/6) | b8 +48.54% (w=4/5)
+  s1_ugr_5bldg_s1    base=pid   eta=1    nB=5  | EVAL6 +16.34% (w=6/6) | b8 +47.83% (w=4/5)
+  wu_sac_s0          base=wu    eta=none nB=5  | EVAL6 -17.96% (w=0/6) | b8 -13.74% (w=0/5)
+  wu_ugr_s0          base=wu    eta=0    nB=5  | EVAL6 -6.86% (w=0/6) | b8 -8.76% (w=0/5)
+  wu_ugr_s0          base=wu    eta=1    nB=5  | EVAL6 -5.54% (w=0/6) | b8 -4.36% (w=0/5)
+wrote C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\runs\rlstudy\dir1_ugr\summary.csv, C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\runs\rlstudy\dir1_ugr\fig_dir1_ablation.png

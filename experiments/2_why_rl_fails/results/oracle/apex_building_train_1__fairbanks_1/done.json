@@ -1,0 +1,17 @@
+{
+ "slug": "apex_building_train_1__fairbanks_1",
+ "base": "apex",
+ "sid": "building_train_1/fairbanks_1",
+ "base7": 0.038246281623309016,
+ "oracle7": 0.038246281623309016,
+ "gain7_pct": 0.0,
+ "gain13_pct": 0.0,
+ "gain47_pct": 0.0,
+ "base_comfort": 0.00010985607868409244,
+ "oracle_comfort": 0.00010985607868409244,
+ "base_energy": 0.010730006119119739,
+ "oracle_energy": 0.010730006119119739,
+ "base_carbon": 0.027406420035247764,
+ "oracle_carbon": 0.027406420035247764,
+ "minutes": 139.56075392166773
+}

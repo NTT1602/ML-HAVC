@@ -1,0 +1,65 @@
+{
+ "tag": "tr_apexpaired_102400",
+ "set": "train6",
+ "bill": "shipped",
+ "policy": "rl",
+ "ckpt": "C:\\Users\\admin\\Documents\\sb2026\\reference\\sb26-stop-heating\\runs\\alexft\\root\\data\\skynet\\apex_paired\\ckpt_102400.pt",
+ "days": 7,
+ "score": 0.008510695282934098,
+ "rows": [
+  {
+   "sid": "building_train_1/fairbanks_1",
+   "steps": 2016,
+   "score": 0.038204020095981325,
+   "comfort": 0.00010961397796140784,
+   "energy": 0.010715743848039149,
+   "carbon": 0.027378662900002095,
+   "wall": 265.9795560836792
+  },
+  {
+   "sid": "building_train_1/denver_7",
+   "steps": 2016,
+   "score": 0.0015126680372979594,
+   "comfort": 0.0002609969391481481,
+   "energy": 0.0007159905037188815,
+   "carbon": 0.0005356806248582463,
+   "wall": 267.60893845558167
+  },
+  {
+   "sid": "building_train_5/fairbanks_5",
+   "steps": 2016,
+   "score": 0.0013844085000679722,
+   "comfort": 4.347412782678145e-06,
+   "energy": 0.0011141017077919348,
+   "carbon": 0.000265959400469436,
+   "wall": 378.22888374328613
+  },
+  {
+   "sid": "building_gen_005/fairbanks_g2",
+   "steps": 2016,
+   "score": 0.00482750519953533,
+   "comfort": 0.00017689142304507313,
+   "energy": 0.0012313574831474424,
+   "carbon": 0.0034192563530606726,
+   "wall": 323.18182587623596
+  },
+  {
+   "sid": "building_gen_014/denver_g4",
+   "steps": 2016,
+   "score": 0.0035402506186532237,
+   "comfort": 2.4686348233169728e-05,
+   "energy": 0.0028521053179163583,
+   "carbon": 0.0006634590026249159,
+   "wall": 386.51158118247986
+  },
+  {
+   "sid": "building_gen_010/fairbanks_g4",
+   "steps": 2016,
+   "score": 0.0015953192460687754,
+   "comfort": 1.3964471457624187e-05,
+   "energy": 0.00124396791673063,
+   "carbon": 0.00033738687862488564,
+   "wall": 513.8902082443237
+  }
+ ]
+}

@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-11-04T23:25:02Z",
+  "generated_utc": "2026-11-22T12:40:02Z",
   "generator": {
     "module": "sbx.make_pool",
     "sim_generated_in": "shipped",
@@ -1047,25 +1047,6 @@
       "building_hold_007/minneapolis_g1",
       "building_hold_007/atlanta_g5",
       "building_hold_007/singapore_g1"
-    ],
-    "ext_hold": [
-      "building_hold_000/anchorage_1",
-      "building_hold_001/auckland_2",
-      "building_hold_002/bangkok_3",
-      "building_hold_003/beijing_1",
-      "building_hold_004/chicago_2",
-      "building_hold_005/dubai_3",
-      "building_hold_006/helsinki_1",
-      "building_hold_007/houston_2",
-      "building_train_1/lasvegas_3",
-      "building_train_8/london_1",
-      "building_hold_000/miami_2",
-      "building_hold_001/montreal_3",
-      "building_hold_002/moscow_1",
-      "building_hold_003/reykjavik_2",
-      "building_hold_004/sanfrancisco_3",
-      "building_hold_005/seattle_1",
-      "building_hold_006/tokyo_2"
     ]
   },
   "scenarios": {
@@ -1073,681 +1054,579 @@
       "set": "gen_train",
       "num_zones": 2,
       "num_ahus": 9,
-      "config_sha": "bf92813b8411c696d8f0a450398982bd9e03ad6f5b57b6dbb80406ea38b4588e"
+      "config_sha": "663d9c9a2715baf21d60dcd71ebb42b9cfc4d0c37b1bdb6c22dc7236f6ea0ad2"
     },
     "building_gen_000/denver_g2": {
       "set": "gen_train",
       "num_zones": 2,
       "num_ahus": 9,
-      "config_sha": "f19a26febc419fef2f31516f331269fda72fae9c6cade634134dbe5a8d8e49e9"
+      "config_sha": "06c89b5e53355a0c95a7314a25ac450e29453237287f20ba8d36ba60b455679a"
     },
     "building_gen_000/atlanta_g4": {
       "set": "gen_train",
       "num_zones": 2,
       "num_ahus": 9,
-      "config_sha": "044f655843ab33cfa6784e15587c96c745074f79b3f47017dc0b743789de5fbb"
+      "config_sha": "7b9064c982a55aabbf4bed06da0e3b3bbae38e635139951cf257248268ebcb21"
     },
     "building_gen_000/phoenix_g6": {
       "set": "gen_train",
       "num_zones": 2,
       "num_ahus": 9,
-      "config_sha": "4e1eb12004d80d7f9a61e5013dd458751deab888b0e2fc6260cfda186a93d1f7"
+      "config_sha": "433da8968421ee8c7362a6c37d61edb24b6ed92a2031617f2e2a04a806104a57"
     },
     "building_gen_001/singapore_g2": {
       "set": "gen_train",
       "num_zones": 2,
       "num_ahus": 6,
-      "config_sha": "4dc169ee5d8cc1bc07a53f371e8d5c854066b8cb10679d25971772a84be6ae74"
+      "config_sha": "b91b9d4db88120f66063b979e9ad303c9311b6dfed5241ae545bc03d69fad067"
     },
     "building_gen_001/fairbanks_g4": {
       "set": "gen_train",
       "num_zones": 2,
       "num_ahus": 6,
-      "config_sha": "42dae6d7514727728df80e58eed677dee0c362117a27972c1fae912835277de0"
+      "config_sha": "5313bcf949410b66f71c1edf50d814a362772e3e96e8e9dee7a92cf6cead9fe9"
     },
     "building_gen_001/denver_g6": {
       "set": "gen_train",
       "num_zones": 2,
       "num_ahus": 6,
-      "config_sha": "26490bd376c28299860d261b3a7a1b075cef80fe255bd4e5edca8e4b482d29d2"
+      "config_sha": "e4a6d9ff804996d4d11b5a2c86b5ef5fb72c1d5cf98ef835fc3d09135c4ac31f"
     },
     "building_gen_001/atlanta_g0": {
       "set": "gen_train",
       "num_zones": 2,
       "num_ahus": 6,
-      "config_sha": "6f5c5917c1771e76fc7577eb0f80ff435ba06b0433c8fa3458932abcc7b73102"
+      "config_sha": "3632c55e319b6c90257a51de750c6fbcd2c4829dc64e57110cb49d82bd9e8f3f"
     },
     "building_gen_002/phoenix_g4": {
       "set": "gen_train",
       "num_zones": 2,
       "num_ahus": 8,
-      "config_sha": "0deda91351303a66ba88f5c3f41cf5d8f5ef4b3977c0dbe712339cb7618f4df5"
+      "config_sha": "e40aa61cdb9322645689697cfdd0bd3cf85d4aea7e872d33c63fb4a302b6c0c2"
     },
     "building_gen_002/singapore_g6": {
       "set": "gen_train",
       "num_zones": 2,
       "num_ahus": 8,
-      "config_sha": "1a5f8f3505e6f04509649bfe6550007bc354566fb83d3ede4121f0fdb08cb7af"
+      "config_sha": "acbe25be7c8de53c889cc7fb328e059af7aa7f7a4c8fc7766570ff526a897c5f"
     },
     "building_gen_002/fairbanks_g0": {
       "set": "gen_train",
       "num_zones": 2,
       "num_ahus": 8,
-      "config_sha": "222c00ae3b943642235cae854328a77bd3a1112976b86432ece0de4f254e22ca"
+      "config_sha": "68e3d68e16eaaad2bd438f6e4efd9f34cba44be55d49297158756ab10a4da503"
     },
     "building_gen_002/denver_g2": {
       "set": "gen_train",
       "num_zones": 2,
       "num_ahus": 8,
-      "config_sha": "e5f8f195c041134f48784c10f1b7804a20614ddfb1811c07af9d2c3a0faf6667"
+      "config_sha": "4b1e7b2749fe753aa134380f99b1dab05d709704c229c7a95f1e3742fa1e59af"
     },
     "building_gen_003/atlanta_g6": {
       "set": "gen_train",
       "num_zones": 2,
       "num_ahus": 8,
-      "config_sha": "f50194ddd1f4fb073db5836bbad3c96f98fdcd1e9da26db8601b0a8cae060fa7"
+      "config_sha": "39d72b1f1b58d6a6d1339912de74b5129068c464a636a2da007722c050dbc7b5"
     },
     "building_gen_003/phoenix_g0": {
       "set": "gen_train",
       "num_zones": 2,
       "num_ahus": 8,
-      "config_sha": "0eb2cee9bfa73fde17216618fc01f7b99b537a5e209029703f2c57268d28d9d5"
+      "config_sha": "65e6a004233f958d457990608803cce67a8fb9875bf5034e045e5caaa738bb33"
     },
     "building_gen_003/singapore_g2": {
       "set": "gen_train",
       "num_zones": 2,
       "num_ahus": 8,
-      "config_sha": "f66249b1cf3e2c8b7a76ee45565d3f085b22d210ad53147982ccf632cdfdce88"
+      "config_sha": "867f9f8ea0194b177510ca8ac4d06bcca60470e94139267596485250566a2dc7"
     },
     "building_gen_003/fairbanks_g4": {
       "set": "gen_train",
       "num_zones": 2,
       "num_ahus": 8,
-      "config_sha": "48151006c8734bb36377420e40d64d1437fe5505673b2245fe66f27c00148b77"
+      "config_sha": "8c9795eceedb5b9b2b36398e9fe44f7caf4c55fb2dc71eae46d1ed9f3d56b0ec"
     },
     "building_gen_004/denver_g0": {
       "set": "gen_train",
       "num_zones": 2,
       "num_ahus": 3,
-      "config_sha": "e789e55e1d53d7bd5d0c9fb11a3f2790f690b5b741a7eba77d2256e22edaa2c2"
+      "config_sha": "5083d057626f3c993e0555d114612ffd762e25f8e95208b7d2095dffff97d988"
     },
     "building_gen_004/atlanta_g2": {
       "set": "gen_train",
       "num_zones": 2,
       "num_ahus": 3,
-      "config_sha": "d439207a029db69de5b9382480e08d148d8febad8c37699bb8bb57cb2b931174"
+      "config_sha": "0e35a233d658a09a4fcf8c8b9f0de9a77252d083ec023b461bf30ad1f4343f19"
     },
     "building_gen_004/phoenix_g4": {
       "set": "gen_train",
       "num_zones": 2,
       "num_ahus": 3,
-      "config_sha": "034e6cf4fc6e9f40ff656dca78c9e82aa4a47755e4f167e62a75e329956d0670"
+      "config_sha": "f17339082497a0346c00da110d2e35c4d37c8d7317e5f1a45ec05c4857c94ee3"
     },
     "building_gen_004/singapore_g6": {
       "set": "gen_train",
       "num_zones": 2,
       "num_ahus": 3,
-      "config_sha": "00f9dcf62e8ae0f3e9c83ab156934c818e70c5f7046cf60e692a06f6a5a204ac"
+      "config_sha": "36d372701202bd4abd9134116490bd2c9184e598b98df227478e45c63c06f1d4"
     },
     "building_gen_005/fairbanks_g2": {
       "set": "gen_train",
       "num_zones": 2,
       "num_ahus": 7,
-      "config_sha": "9d15dcad36f1803dce8c9bafcb01b81da46824f176f500cccfba854cf84818c2"
+      "config_sha": "94d825a042896e9fbed2b78a121d936b6d75ba102b70ca623cf28c048d379439"
     },
     "building_gen_005/denver_g4": {
       "set": "gen_train",
       "num_zones": 2,
       "num_ahus": 7,
-      "config_sha": "a4fd7538366ac08a0229e80b2b2523fb3874654993bcc2de3e37104e64a844ea"
+      "config_sha": "a85095cd4dc105745f6bf6756de5998f4f26b829c673106cdf17d1711d0cafbd"
     },
     "building_gen_005/atlanta_g6": {
       "set": "gen_train",
       "num_zones": 2,
       "num_ahus": 7,
-      "config_sha": "73f724ec9d39d5b895e9b54c0984d3de1eb7796e09d9cfa4ea0b634008b40854"
+      "config_sha": "9564de58ae9b7c2a8c40fce05fb1ec696010ab6854890d60a71ce3cb4d817728"
     },
     "building_gen_005/phoenix_g0": {
       "set": "gen_train",
       "num_zones": 2,
       "num_ahus": 7,
-      "config_sha": "62a44a4426c5c45cbbe7ea91aa059449d04997aeab6f6876ef6326d54d05d8e7"
+      "config_sha": "3b40c41a0232940748b2ee6d49bcb514c2f652bcf7bd1880958b37e0cd703bd0"
     },
     "building_gen_006/singapore_g4": {
       "set": "gen_train",
       "num_zones": 2,
       "num_ahus": 6,
-      "config_sha": "f00e1282bafc390c4699b192a5f73611d3c032fce40f652588cc229281a5dec8"
+      "config_sha": "1177b0c6c3b9f91f6d3166aa3af15b1d8cc186ba075452b82f75a4122b641e0b"
     },
     "building_gen_006/fairbanks_g6": {
       "set": "gen_train",
       "num_zones": 2,
       "num_ahus": 6,
-      "config_sha": "b74571555407a978610182fed6c34dcf1262239d6303040c83f8a0f360a54c23"
+      "config_sha": "78d488533a3667a0851ab005ebeabd35b7e288cfe6f7edb456672adea856b526"
     },
     "building_gen_006/denver_g0": {
       "set": "gen_train",
       "num_zones": 2,
       "num_ahus": 6,
-      "config_sha": "25a811e986cf3bb6f9f8c6ca5a44834fd34257c0a5405684c03b348958cb4d6d"
+      "config_sha": "842c47b3bc2a30d99e8e412d5e3a12da306f0a1c79a57bfd52e4eed6e450f56d"
     },
     "building_gen_006/atlanta_g2": {
       "set": "gen_train",
       "num_zones": 2,
       "num_ahus": 6,
-      "config_sha": "95e7940fa03e96be9310a0758d9878121e6537c37f2efa48f106a604d0d846db"
+      "config_sha": "9adc337995533ac890ffb77153751b75a452ad55c761d3f2c4c36b80a6d10c8b"
     },
     "building_gen_007/phoenix_g6": {
       "set": "gen_train",
       "num_zones": 2,
       "num_ahus": 5,
-      "config_sha": "bfe8c16b3ef1e420882b9568f637ac0a8f4958381478f11bab310f69b538cffb"
+      "config_sha": "6b481bead2597735093370dd015ebe48c5df1033836d91c96fb979a719395ad9"
     },
     "building_gen_007/singapore_g0": {
       "set": "gen_train",
       "num_zones": 2,
       "num_ahus": 5,
-      "config_sha": "f7c196058e857283e80ac45ed7f4e159e50bd52fde0c2ac639f74d131129d8b4"
+      "config_sha": "2ac590fbb8fb5f83484c5be7b7e9919634191ce0bbe6f3d669a0c194a9da10d8"
     },
     "building_gen_007/fairbanks_g2": {
       "set": "gen_train",
       "num_zones": 2,
       "num_ahus": 5,
-      "config_sha": "8b8f8943cb9027fc5d2a6c44eb2c78a3984ce85c23357f759581f67bfaacc420"
+      "config_sha": "70ac7e5b8c7eb6d66fa35455b09f17cd56af67ea20528216162e6a0221fdeffb"
     },
     "building_gen_007/denver_g4": {
       "set": "gen_train",
       "num_zones": 2,
       "num_ahus": 5,
-      "config_sha": "5ae79f3324e56a2b8a159296bbeeeb4f4253f61af1a2556c2000419e7743ffd0"
+      "config_sha": "7ae57a6b9875b476bb144f9a3dc89b9a0184bc67f41411b74c760fe85cf75bfa"
     },
     "building_gen_008/atlanta_g0": {
       "set": "gen_train",
       "num_zones": 2,
       "num_ahus": 5,
-      "config_sha": "62e8291f0bd339dbfb38631cf8c67b3fc88d97eea2815831f91206846269b4c2"
+      "config_sha": "d5de807be1192a459cf5784dc9c4e1992664f19badf414390c2968078979a8dc"
     },
     "building_gen_008/phoenix_g2": {
       "set": "gen_train",
       "num_zones": 2,
       "num_ahus": 5,
-      "config_sha": "e68cf333473f2928694cef7052cbf12de769a91ccda9a404c04d5e63112b5ffc"
+      "config_sha": "7a5a6c96b87cbfe4397287311e3be548cad4fc2f9033c31110264ed61667ffb3"
     },
     "building_gen_008/singapore_g4": {
       "set": "gen_train",
       "num_zones": 2,
       "num_ahus": 5,
-      "config_sha": "e22481e58382290de41a5a06d55a1ccfd710dd76795159b8f40d1015a8708dda"
+      "config_sha": "ec62d8c8ebb3025e6e30d30b32802966805e7be32aa19de31f0e22a9acb011be"
     },
     "building_gen_008/fairbanks_g6": {
       "set": "gen_train",
       "num_zones": 2,
       "num_ahus": 5,
-      "config_sha": "b0d0f7d1e9ec52e36ddff90c2fdedff5bd9dce01bc1c2f62e2b1dba5bc812f5e"
+      "config_sha": "179fc206980f11f35ac7fa23bfa74e1f70b2ddc48d4f264a5b0e87837ef3d76f"
     },
     "building_gen_009/denver_g2": {
       "set": "gen_train",
       "num_zones": 2,
       "num_ahus": 5,
-      "config_sha": "ac5a16d185027032f26240b7a669656b9581c64cb694edf61ef8b4a22e89746b"
+      "config_sha": "4b74ad7e8faa175bf3e5ea0a7e37167f2fa699c0a003b4f61da40fff06c68cd8"
     },
     "building_gen_009/atlanta_g4": {
       "set": "gen_train",
       "num_zones": 2,
       "num_ahus": 5,
-      "config_sha": "23692e01c37701586804f0524872582ed49d8020312585355955a9d156654f5c"
+      "config_sha": "e9bfe4d1318752af007188269ee9f3327a08da0c48766568584a20d17d2b80c5"
     },
     "building_gen_009/phoenix_g6": {
       "set": "gen_train",
       "num_zones": 2,
       "num_ahus": 5,
-      "config_sha": "8b5a5b5328a4ddbc2cb2f6a18b1bbe08eff51c1cd698938c36b1de4af81bd706"
+      "config_sha": "1ef17923ef5781d64e42a04e53a2c73faa56e818af8d8d59d068672bc26708bd"
     },
     "building_gen_009/singapore_g0": {
       "set": "gen_train",
       "num_zones": 2,
       "num_ahus": 5,
-      "config_sha": "600e75dc08e926f64e1aaf40ee1957041b90a4912bad270fbf08ec43d45f5be9"
+      "config_sha": "8ce7b3aaa13c698dbc4883b2203371c6efa73c716f3dbb118b6dd63ebc585ccc"
     },
     "building_gen_010/fairbanks_g4": {
       "set": "gen_train",
       "num_zones": 2,
       "num_ahus": 8,
-      "config_sha": "f35504ddfc4a458b88d69657b2b1cb43448266b0bc26512524683f50136891f4"
+      "config_sha": "957b4a9fdd9d0afc1482d31e750770547f2a121a5c805a41c9efecb635ff2f66"
     },
     "building_gen_010/denver_g6": {
       "set": "gen_train",
       "num_zones": 2,
       "num_ahus": 8,
-      "config_sha": "640827d74d6fb7b1a302d1a39ef32b257dba29cc97e71e7551aadd5f11fe39bd"
+      "config_sha": "76cb1c72fa679c177f43ad986c1a4762e65bf8b7ff046f71f1c7cc126c9c608e"
     },
     "building_gen_010/atlanta_g0": {
       "set": "gen_train",
       "num_zones": 2,
       "num_ahus": 8,
-      "config_sha": "f47338aac76f236925d8007f6bf3ef95517b935b228f87f894e43dd1d3243ca9"
+      "config_sha": "53939cc361a1b1e740a37a519abd26849e9c682c68c4acfbc299720a7c8d3015"
     },
     "building_gen_010/phoenix_g2": {
       "set": "gen_train",
       "num_zones": 2,
       "num_ahus": 8,
-      "config_sha": "dadc64e32ef5e27b1ad9e6ed5a58116a2b6faddf8030e0ef69d636a4eb15b94b"
+      "config_sha": "e8bb59f5f79c9e43a0d8473ff938b0a57c5c9027df7902002c9ceceb363126c5"
     },
     "building_gen_011/singapore_g6": {
       "set": "gen_train",
       "num_zones": 2,
       "num_ahus": 6,
-      "config_sha": "19c7c03b6812002dfc6196a6ad3c65d34b4381e2c4917e5d83144bc8ddfbe69e"
+      "config_sha": "c149b546ab56abc0c596a2f3baa5b89cfacfaf353eef59d16cdf08589220b472"
     },
     "building_gen_011/fairbanks_g0": {
       "set": "gen_train",
       "num_zones": 2,
       "num_ahus": 6,
-      "config_sha": "f512a2d5e87ce5c2adca93b1b5512a30e7f89be776a7cba506090bd555bece95"
+      "config_sha": "1554fca6ee6c4375af94f241c2884844a9d326f7ada0bfee046389f87f835201"
     },
     "building_gen_011/denver_g2": {
       "set": "gen_train",
       "num_zones": 2,
       "num_ahus": 6,
-      "config_sha": "b715d7fdd2d03d5062d4454874c8a5c6d7d4d8c565a8dba2d768fc09e38e76c8"
+      "config_sha": "6e46761e9853221a749d8657aad96bbfb3961e0d654c0acb4fea24b00a5681a8"
     },
     "building_gen_011/atlanta_g4": {
       "set": "gen_train",
       "num_zones": 2,
       "num_ahus": 6,
-      "config_sha": "b7a146c773008f9fcbf6ee5c99ba46df400a1a68c32149cd1b389357e2dd38d1"
+      "config_sha": "d343e26e4b25ef14279ebcc2b956c6307e53039109538bf4efc92f3786201da6"
     },
     "building_gen_012/phoenix_g0": {
       "set": "gen_train",
       "num_zones": 2,
       "num_ahus": 5,
-      "config_sha": "3ff3e2127bea1abf825d16d589fabc3bfba71953b7ac5938ed9375f9417ad5c6"
+      "config_sha": "251661a78dabc0c90c7505c36b80ebbc5bf1db494197c50a9a7e841bfd34a293"
     },
     "building_gen_012/singapore_g2": {
       "set": "gen_train",
       "num_zones": 2,
       "num_ahus": 5,
-      "config_sha": "1ce444319162cc70545bafcc201f1ae91c9aec07f5281caa23ffc41395d9eafd"
+      "config_sha": "7ece6f5f5474c997f0b67d3398ff158c5ffc81dffb74ff367e0265ecd4fa5fc3"
     },
     "building_gen_012/fairbanks_g4": {
       "set": "gen_train",
       "num_zones": 2,
       "num_ahus": 5,
-      "config_sha": "e6269fb02bb49ddb4a7291995c7d12d79128f463ef9ecbaa42527e26603c7b31"
+      "config_sha": "5c1c5650709ab6bcbec47b879f619424a48aa25b0a313381d76f8a297356a8bf"
     },
     "building_gen_012/denver_g6": {
       "set": "gen_train",
       "num_zones": 2,
       "num_ahus": 5,
-      "config_sha": "026c59de64c83a30ac245114c156948791d41b8837534efdab9e873566108404"
+      "config_sha": "bfda6d52165955ec9ce934f705714a7dd9ae9314d809adfe5afee8efa6165488"
     },
     "building_gen_013/atlanta_g2": {
       "set": "gen_train",
       "num_zones": 2,
       "num_ahus": 8,
-      "config_sha": "5f6665f3b01fae70e3e25c06ee7e2df4e751c3eb5617b66a46da50d9ecb40def"
+      "config_sha": "9b6efb3f0d27585e7dd2081113ddc73e5f867d6823188ae20ed4e931e9039ace"
     },
     "building_gen_013/phoenix_g4": {
       "set": "gen_train",
       "num_zones": 2,
       "num_ahus": 8,
-      "config_sha": "8df440b70b0c1f46ee45aef93b3fd768b828dc883d344592262ab9f5207d2c5d"
+      "config_sha": "5afb961b65bde9ac14ac6520e4674863f97568d9f8afae9fdf7a96234a8c8ec1"
     },
     "building_gen_013/singapore_g6": {
       "set": "gen_train",
       "num_zones": 2,
       "num_ahus": 8,
-      "config_sha": "3d1bf07c19092a023c80336d32f8972325d9e9670c561d505c5a671f21f76eee"
+      "config_sha": "19eab0ac54c82df417181257513eac5ae5a3231f697bba8310cb21a85ca9b6c0"
     },
     "building_gen_013/fairbanks_g0": {
       "set": "gen_train",
       "num_zones": 2,
       "num_ahus": 8,
-      "config_sha": "21a3dc0acc508f2f785f78f8ffcadf448c9938d6edecfce9efc0fe93016008f3"
+      "config_sha": "7e2dbcdf1e6c681b930f52340768bc99419b7b346494d5da344b79f4beee440d"
     },
     "building_gen_014/denver_g4": {
       "set": "gen_train",
       "num_zones": 2,
       "num_ahus": 7,
-      "config_sha": "cafa5231c328363ab6bb00525861e50fb92acc48624897b92421bd026febd389"
+      "config_sha": "cb34e6fc66226a5df31d691d9d39a374b6a58b55fa55d43100a0b8972dc6cf0c"
     },
     "building_gen_014/atlanta_g6": {
       "set": "gen_train",
       "num_zones": 2,
       "num_ahus": 7,
-      "config_sha": "457713a1bfcaf98669f006d1d5d5729102ccba502cf54d32b2fa7eb272db81bd"
+      "config_sha": "efb4ffa43cd86d2f82424dff05e6a6be8aae248023c46ba2dfe7db35b12a5c18"
     },
     "building_gen_014/phoenix_g0": {
       "set": "gen_train",
       "num_zones": 2,
       "num_ahus": 7,
-      "config_sha": "122e5d3677c7aa2f95808ba866d9c650424a67a3f8f93ddb5461b3593ec43adb"
+      "config_sha": "fa471b20e92d4a26f261100cd8892c46e4adfea8d84fb8fd579ffb6aa1a3ac89"
     },
     "building_gen_014/singapore_g2": {
       "set": "gen_train",
       "num_zones": 2,
       "num_ahus": 7,
-      "config_sha": "98e0a4ffb540341f194a299f8b95bab6a4af761d6b4ee1c3ae6addc46582b8b3"
+      "config_sha": "3e98a1d8529f06c9a36c94432dfd31a9716cbd653994c41245883e8caed2cd59"
     },
     "building_gen_015/fairbanks_g6": {
       "set": "gen_train",
       "num_zones": 2,
       "num_ahus": 8,
-      "config_sha": "1fc4562ace439487e07b89603ed122a7fd73aeffe5243a410e64b8c303ac4998"
+      "config_sha": "5d6559ab7814a3ab669340fe1d1e79c1dce109781f301f172b2ebdab100df640"
     },
     "building_gen_015/denver_g0": {
       "set": "gen_train",
       "num_zones": 2,
       "num_ahus": 8,
-      "config_sha": "84b13edca268254107607681ef3374764e088c599ad83548e2713de1653e3fd7"
+      "config_sha": "e19d18078fc1e087c2a025fd2c7f7e171739a455813c7fe28714d7e3845c03df"
     },
     "building_gen_015/atlanta_g2": {
       "set": "gen_train",
       "num_zones": 2,
       "num_ahus": 8,
-      "config_sha": "d37e97cf7343236d9feb0b3f6bf47b770268ba6b178f44a59352bb69e0d23ad3"
+      "config_sha": "8bb5ca0af3a86ea87df36e100480be0ec04c0b1da625865f395e8a02721f02e0"
     },
     "building_gen_015/phoenix_g4": {
       "set": "gen_train",
       "num_zones": 2,
       "num_ahus": 8,
-      "config_sha": "2bfbd292161e5b937b2289f1ee2e81f1c12b7a9c28ca414459994c7a61d515da"
+      "config_sha": "f5484ba7e69dd02f400f301219da09ab4b06cf7b69d2f4646dddc073d3d820d5"
     },
     "building_hold_000/minneapolis_g1": {
       "set": "gen_hold",
       "num_zones": 2,
       "num_ahus": 5,
-      "config_sha": "1944645afb018a0872a1ae8757f3919a88c520d0dbc4aa66d9584728237f026c"
+      "config_sha": "f1a9dc0963f4bc33ba69562cfa738818b2f256507b00b03ca78cbc478e2711b3"
     },
     "building_hold_000/minneapolis_g5": {
       "set": "gen_hold",
       "num_zones": 2,
       "num_ahus": 5,
-      "config_sha": "d970d46ff5dc956ad5c2e5fb873cd6c55e85929deaadd35942350fedcec2eb55"
+      "config_sha": "8cc0c44b2b1948779bc9290123417d2bfb68818bfe4af4e0b3a4c1c7b8ff1bdd"
     },
     "building_hold_000/fairbanks_g1": {
       "set": "gen_hold",
       "num_zones": 2,
       "num_ahus": 5,
-      "config_sha": "31170b4ee521133e6356a9dd5f9b1382a2eb1dc1d6c9796b3ecbf86892c9dd4a"
+      "config_sha": "646844bee40932983f775897e977f2c4ca6c6121d0dfea82209c98873b64304d"
     },
     "building_hold_000/atlanta_g5": {
       "set": "gen_hold",
       "num_zones": 2,
       "num_ahus": 5,
-      "config_sha": "2ec62e2313ced25895303353732c24593211cf089c20da2de535126a0bcdbcf7"
+      "config_sha": "08a33cfec958a6f0466c3797aecddb7dcaf3eeee7b5c0cd3d427be849a84dedd"
     },
     "building_hold_001/minneapolis_g5": {
       "set": "gen_hold",
       "num_zones": 2,
       "num_ahus": 8,
-      "config_sha": "54fdd19feea0e332f0c41153502ad94e14cf69b40200bc7d24dd08f67e3c43da"
+      "config_sha": "85e3a2512917e372aabe57c8ad6121a98a8141ffbb103b3e33adb3863ff0030b"
     },
     "building_hold_001/minneapolis_g1": {
       "set": "gen_hold",
       "num_zones": 2,
       "num_ahus": 8,
-      "config_sha": "63fa28cfdfc9cd9e2f6ad6bf09cddd031b837ca7bcc9d7755b619fd45b98d1da"
+      "config_sha": "b125e96b8b8ba7106a5e520581196e0dba3f60c39efea6777355984e77aa9b8a"
     },
     "building_hold_001/denver_g5": {
       "set": "gen_hold",
       "num_zones": 2,
       "num_ahus": 8,
-      "config_sha": "8f83680ab7406b8398f63bd8c6a257301d4cb521bd6d1922f88412d635288c09"
+      "config_sha": "0d138fbc73586f00cb27151deea0a19b76613f9f5a30d64f39ea255c518c50bd"
     },
     "building_hold_001/phoenix_g1": {
       "set": "gen_hold",
       "num_zones": 2,
       "num_ahus": 8,
-      "config_sha": "6f2b2103ca2625cd5eec3e0b5fe5e725d31aaf52fa6ecb86a7dd9a2f9cceb2ec"
+      "config_sha": "0411af901db074474b004a1ac62afe740fe5bf72120d3d1c19032ac8633310fb"
     },
     "building_hold_002/minneapolis_g1": {
       "set": "gen_hold",
       "num_zones": 2,
       "num_ahus": 6,
-      "config_sha": "e08db0321b7d01dde9f3b906bd50db0f29cfce564acc2c8bd340a75725cdad24"
+      "config_sha": "ca2dc6295373a2f774b64d98cde7c792da5484fac31eb3ddcdfdfbc6e4f5725f"
     },
     "building_hold_002/minneapolis_g5": {
       "set": "gen_hold",
       "num_zones": 2,
       "num_ahus": 6,
-      "config_sha": "ce0ed27aa45afbafbe6bb5c3c9ce8bf933ec7b43b5fefbe1d769c81f872bede4"
+      "config_sha": "0e4fca58fd4c3cb509e4da08dd3f404c09cfc6a669cb24741d3b95ffd32f3e6f"
     },
     "building_hold_002/atlanta_g1": {
       "set": "gen_hold",
       "num_zones": 2,
       "num_ahus": 6,
-      "config_sha": "efdbbc2393e8c3d1765ee0d84378ebdb33ac4b66ccccb8e78438250849fc46f2"
+      "config_sha": "4e68c5a3b3c6336ffe9cc247be4197a293d87a773d593448841bac887e55aa88"
     },
     "building_hold_002/singapore_g5": {
       "set": "gen_hold",
       "num_zones": 2,
       "num_ahus": 6,
-      "config_sha": "646431a3ca0646b442b02960cacef2798a525225e414b18a3cd9aa5449c2710a"
+      "config_sha": "f1b378653cf1f386b567ceb75234b26e5829283430d7f380df429d33d4a11641"
     },
     "building_hold_003/minneapolis_g5": {
       "set": "gen_hold",
       "num_zones": 2,
       "num_ahus": 5,
-      "config_sha": "29a5ef63e6bd89c2de0c5eb508a2aa16fe75f74a09b5c45659e44fc2f71386ea"
+      "config_sha": "6da788f250d090e22fa84df9c370a41042715e9cadf78d63a709c6f2e6d00b6f"
     },
     "building_hold_003/minneapolis_g1": {
       "set": "gen_hold",
       "num_zones": 2,
       "num_ahus": 5,
-      "config_sha": "7bfe89e04bc9329c6343b1c5868a75f39f73e43f03ea6b4d05e7d083f69ce9e1"
+      "config_sha": "3929c89704071d3d56d21aaddeaa8ec2d0400dc6b4bb92350c3fd60327e7cc8f"
     },
     "building_hold_003/phoenix_g5": {
       "set": "gen_hold",
       "num_zones": 2,
       "num_ahus": 5,
-      "config_sha": "610d235616f6a19b10d53d906da4e999884fdc441099257891a12443546216e3"
+      "config_sha": "b53aa59ccc79f015c2ea02f68830b00d894c783f61ca858fc3404bdfcdb108a1"
     },
     "building_hold_003/fairbanks_g1": {
       "set": "gen_hold",
       "num_zones": 2,
       "num_ahus": 5,
-      "config_sha": "143ec08aee4ca4e53de1af4a435ae5263631ceecaf473c71c0b62cb51aa85d4f"
+      "config_sha": "4c2b34b276118a5f6f270710eb962622add1e8c65436733b718a7d01ae1aa5a6"
     },
     "building_hold_004/minneapolis_g1": {
       "set": "gen_hold",
       "num_zones": 2,
       "num_ahus": 5,
-      "config_sha": "b51499fe52fafcdb91e95815135ce5f2cd465e287ef79b124feb8ccd6dbf07db"
+      "config_sha": "8a214ad7d52bb8333d9b2d71a59dd106d5e72a36ffcc657560dd1ca609934a19"
     },
     "building_hold_004/minneapolis_g5": {
       "set": "gen_hold",
       "num_zones": 2,
       "num_ahus": 5,
-      "config_sha": "9ff7ff9211573e173153e4c3e949ae87afc71a84e01af31760a53c9c60b6ab34"
+      "config_sha": "7305519d5a8037fe11e137bc753f6d4ec62b4fb715dc88b60d05a41a93cd0d49"
     },
     "building_hold_004/singapore_g1": {
       "set": "gen_hold",
       "num_zones": 2,
       "num_ahus": 5,
-      "config_sha": "5b8c416d79e18c12c2922e451bb28900bec8de707ab804a2652d58f7530880b5"
+      "config_sha": "4e906724c4600d26d3591e8e171f7f2462c747664dece26b1720ad7f05d0db54"
     },
     "building_hold_004/denver_g5": {
       "set": "gen_hold",
       "num_zones": 2,
       "num_ahus": 5,
-      "config_sha": "1538115d980b5ca39f223b8f8cf0c3f46c30466fc8b613639f1842c6effd51b8"
+      "config_sha": "5572b28b0464a3845d21f8b9b69410855c3b13738af8a471bbca870a43777ec0"
     },
     "building_hold_005/minneapolis_g5": {
       "set": "gen_hold",
       "num_zones": 2,
       "num_ahus": 6,
-      "config_sha": "98c8047b57ba2b218e9688efe39af04e70af72cbfd035c07c7686dfbf6941e77"
+      "config_sha": "20782019be4dee56249d62251889bc7256fbebe9bf2071405ab512df69dc70c0"
     },
     "building_hold_005/minneapolis_g1": {
       "set": "gen_hold",
       "num_zones": 2,
       "num_ahus": 6,
-      "config_sha": "5dfc3de149a0ccbe50779971a78ee65749af1a5d8875f888b9a860d183ef0e0d"
+      "config_sha": "11d9cbd78d956cd2c4197db2d031cf58a909ced621ca1d6d46a9d1f2ec782b3e"
     },
     "building_hold_005/fairbanks_g5": {
       "set": "gen_hold",
       "num_zones": 2,
       "num_ahus": 6,
-      "config_sha": "42b26bd5f5f98e378b1d5418385b75116eb12841fd8253cfcfbadb86c96e21d4"
+      "config_sha": "d19c27e2f07869c16378567a8f60fad0ac1d94a9fb0ded1b702130caacd875f5"
     },
     "building_hold_005/atlanta_g1": {
       "set": "gen_hold",
       "num_zones": 2,
       "num_ahus": 6,
-      "config_sha": "43d24273f8013f115ef69c79cfac39b95383363197a7a4df773e3eee9e32e094"
+      "config_sha": "e4ce29c0f7f8e4799f106d939218d7b6aa3e3be39c32d3641a22a7de12652f5c"
     },
     "building_hold_006/minneapolis_g1": {
       "set": "gen_hold",
       "num_zones": 2,
       "num_ahus": 7,
-      "config_sha": "e8695878db6307cb6d7a62d3a9e448129ac3d840084741c4262f6918a5939778"
+      "config_sha": "f2d0d001988687da43b9962fe46e2149ff2831909bbb76b21919d43846a39103"
     },
     "building_hold_006/minneapolis_g5": {
       "set": "gen_hold",
       "num_zones": 2,
       "num_ahus": 7,
-      "config_sha": "35788893b812588ebbc144ca9f828ad57d816d237facd5917043e19983e5754c"
+      "config_sha": "02322efa47f8fde3c39ea01a30f0293f5138946ddf4f0760c1afb2db73b436ef"
     },
     "building_hold_006/denver_g1": {
       "set": "gen_hold",
       "num_zones": 2,
       "num_ahus": 7,
-      "config_sha": "2ccf0b12e7d6c126910a3132d03453775d2e521ac9f4628e33ade18d785976d0"
+      "config_sha": "cfa2ad6a0a7f23453685ac5f94f5bf25839df6dcafd75f1ca815fdf82aeafe3b"
     },
     "building_hold_006/phoenix_g5": {
       "set": "gen_hold",
       "num_zones": 2,
       "num_ahus": 7,
-      "config_sha": "5ec12d409bf0a4c5a9db1cb9abc69f74f501b6ec7ae1952cd2321de9650a0d0d"
+      "config_sha": "41141bac38e83fe56d45c8898aaeb8f124c878380d8b35e1b7d2c0aae036ae7a"
     },
     "building_hold_007/minneapolis_g5": {
       "set": "gen_hold",
       "num_zones": 2,
       "num_ahus": 5,
-      "config_sha": "9bd0304157329db93c4909ef7615062c1d80ea77beec589573bcc83fe84a9008"
+      "config_sha": "f5f8a628ea549cad418d749d41f7825487da01839d854e0e3f038a31112c6900"
     },
     "building_hold_007/minneapolis_g1": {
       "set": "gen_hold",
       "num_zones": 2,
       "num_ahus": 5,
-      "config_sha": "8e14df13727a7553cbd0fbd230f3c2b26cbc6115ee97f78e799c4e834e7edb25"
+      "config_sha": "959770756399708d2d2126580d65d43e276de5ef2f1658c0c7cdd14985a7a301"
     },
     "building_hold_007/atlanta_g5": {
       "set": "gen_hold",
       "num_zones": 2,
       "num_ahus": 5,
-      "config_sha": "6b31556bb7a28af6b9edb82b5595ba14beb8a5cbe386dd7f8fe90afdac2a6cc7"
+      "config_sha": "a9d9056adf0935a2cf5da4de5e4b6b0179586a133b70e978180381df5369f1ce"
     },
     "building_hold_007/singapore_g1": {
       "set": "gen_hold",
       "num_zones": 2,
       "num_ahus": 5,
-      "config_sha": "8d61029c7f33881a49d3fc671c34e46ac86eca709d054e0f5e2ddd3f0faa5e11"
-    },
-    "building_hold_000/anchorage_1": {
-      "set": "ext_hold",
-      "num_zones": 2,
-      "num_ahus": 5,
-      "config_sha": "ac11702f774254c24cda0c19b3fd0992a37a384cd9f43796c4070e56e34e8214"
-    },
-    "building_hold_001/auckland_2": {
-      "set": "ext_hold",
-      "num_zones": 2,
-      "num_ahus": 8,
-      "config_sha": "3873a2363b52f55cf5406bba49232d2bd33f92cc03c6120e5b2b809c4308ff5e"
-    },
-    "building_hold_002/bangkok_3": {
-      "set": "ext_hold",
-      "num_zones": 2,
-      "num_ahus": 6,
-      "config_sha": "a7a89e1639f29742ac1dab857feea73fe0bc59389a2b3b580d3d23bf72c4ac6b"
-    },
-    "building_hold_003/beijing_1": {
-      "set": "ext_hold",
-      "num_zones": 2,
-      "num_ahus": 5,
-      "config_sha": "69b9aeb16d20961fe8e3ac0a221db42c2c9562e065996536e88f59beaa7a0226"
-    },
-    "building_hold_004/chicago_2": {
-      "set": "ext_hold",
-      "num_zones": 2,
-      "num_ahus": 5,
-      "config_sha": "a74e68f2b2de92b948e0cccd16c4b2d2bc16e1bf398e686ac7d81a0bf7a34328"
-    },
-    "building_hold_005/dubai_3": {
-      "set": "ext_hold",
-      "num_zones": 2,
-      "num_ahus": 6,
-      "config_sha": "39d2834a03060db4c0503caf6648d3a6d4966d5f2b3887d9fdd4c012e427bf87"
-    },
-    "building_hold_006/helsinki_1": {
-      "set": "ext_hold",
-      "num_zones": 2,
-      "num_ahus": 7,
-      "config_sha": "e37877336876360d700c781d89f47c16f415c3d79d38c5df3aa0aed80b00c1f4"
-    },
-    "building_hold_007/houston_2": {
-      "set": "ext_hold",
-      "num_zones": 2,
-      "num_ahus": 5,
-      "config_sha": "82461541b454b7a4c5045eeb439598192aa1b75985fe80610e576d3c54fae8c5"
-    },
-    "building_train_1/lasvegas_3": {
-      "set": "ext_hold",
-      "num_zones": 2,
-      "num_ahus": 4,
-      "config_sha": "91beecdb0c2bb200c3cedc1686999cefb8ed4c30b82cbd1c385d11242f24c3cc"
-    },
-    "building_train_8/london_1": {
-      "set": "ext_hold",
-      "num_zones": 2,
-      "num_ahus": 3,
-      "config_sha": "52d919f71e5c5fa523f4b90d4e2d19e72f0ffef219e1b6504ea009535bd85d1d"
-    },
-    "building_hold_000/miami_2": {
-      "set": "ext_hold",
-      "num_zones": 2,
-      "num_ahus": 5,
-      "config_sha": "3e36de4f55215dae3b7149ca6ac7fe828ec459dafd39f369b69b398201f96670"
-    },
-    "building_hold_001/montreal_3": {
-      "set": "ext_hold",
-      "num_zones": 2,
-      "num_ahus": 8,
-      "config_sha": "5bf2744f2607cfa0c197bd74b1c98fd3354742c655911644a9632c28bd49ea83"
-    },
-    "building_hold_002/moscow_1": {
-      "set": "ext_hold",
-      "num_zones": 2,
-      "num_ahus": 6,
-      "config_sha": "f8a12d08d6b1c6ee375abb76eaabd68f736be71a85a6ab2fd705d8c06b0301a3"
-    },
-    "building_hold_003/reykjavik_2": {
-      "set": "ext_hold",
-      "num_zones": 2,
-      "num_ahus": 5,
-      "config_sha": "1e1c5d1a7d6e85aacd17aefd87a9b61aba6195f811f6291815c2e70c7072c24e"
-    },
-    "building_hold_004/sanfrancisco_3": {
-      "set": "ext_hold",
-      "num_zones": 2,
-      "num_ahus": 5,
-      "config_sha": "c10ada4391c6015ce3e2744ae9d0614974723595f02dd14943ba2b7b0e6fb93a"
-    },
-    "building_hold_005/seattle_1": {
-      "set": "ext_hold",
-      "num_zones": 2,
-      "num_ahus": 6,
-      "config_sha": "cb6bcc7339b33c366d6cb7f2a8466c20595bb84be696a7d031d4acbc5067be29"
-    },
-    "building_hold_006/tokyo_2": {
-      "set": "ext_hold",
-      "num_zones": 2,
-      "num_ahus": 7,
-      "config_sha": "a2892fdecb32ea424099d9499cd207f95588ea8e9b381552c98c68eedeb5ec50"
+      "config_sha": "54da793ff91614a1e1f24357d938e6c2599b825fbf49147ee600b701e9c16cce"
     }
   },
-  "mirrored_files": 196,
-  "wall_seconds": 435.1
+  "mirrored_files": 162,
+  "wall_seconds": 54.2
 }

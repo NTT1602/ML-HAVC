@@ -1,0 +1,40 @@
+{
+ "tag": "b8_rule",
+ "set": "b8",
+ "policy": "rule",
+ "ckpt": "C:\\Users\\admin\\Documents\\sb2026\\reference\\sb26-stop-heating\\ext\\alex_residual_rl\\skynet.pt",
+ "days": 7,
+ "score": 0.008207937925180795,
+ "rows": [
+  {
+   "sid": "building_train_8/denver_6",
+   "steps": 2016,
+   "score": 0.00480425076050062,
+   "wall": 191.48547744750977
+  },
+  {
+   "sid": "building_train_8/atlanta_1",
+   "steps": 2016,
+   "score": 0.003639539813485094,
+   "wall": 192.03741884231567
+  },
+  {
+   "sid": "building_train_8/fairbanks_8",
+   "steps": 2016,
+   "score": 0.016294267153069895,
+   "wall": 193.4885733127594
+  },
+  {
+   "sid": "building_train_8/phoenix_4",
+   "steps": 2016,
+   "score": 0.010047061319392736,
+   "wall": 194.63566327095032
+  },
+  {
+   "sid": "building_train_8/singapore_7",
+   "steps": 2016,
+   "score": 0.006254570579455633,
+   "wall": 180.93063855171204
+  }
+ ]
+}

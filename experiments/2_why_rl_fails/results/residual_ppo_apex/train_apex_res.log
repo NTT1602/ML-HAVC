@@ -1,0 +1,124 @@
+INIT params only from C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\runs\alexft\init_ft258k_zerohead.pt
+generated scenarios: 64 (building_gen_000/atlanta_g4, building_gen_000/denver_g2, building_gen_000/fairbanks_g0, building_gen_000/phoenix_g6, building_gen_001/atlanta_g0, building_gen_001/denver_g6, building_gen_001/fairbanks_g4, building_gen_001/singapore_g2, building_gen_002/denver_g2, building_gen_002/fairbanks_g0, building_gen_002/phoenix_g4, building_gen_002/singapore_g6, building_gen_003/atlanta_g6, building_gen_003/fairbanks_g4, building_gen_003/phoenix_g0, building_gen_003/singapore_g2, building_gen_004/atlanta_g2, building_gen_004/denver_g0, building_gen_004/phoenix_g4, building_gen_004/singapore_g6, building_gen_005/atlanta_g6, building_gen_005/denver_g4, building_gen_005/fairbanks_g2, building_gen_005/phoenix_g0, building_gen_006/atlanta_g2, building_gen_006/denver_g0, building_gen_006/fairbanks_g6, building_gen_006/singapore_g4, building_gen_007/denver_g4, building_gen_007/fairbanks_g2, building_gen_007/phoenix_g6, building_gen_007/singapore_g0, building_gen_008/atlanta_g0, building_gen_008/fairbanks_g6, building_gen_008/phoenix_g2, building_gen_008/singapore_g4, building_gen_009/atlanta_g4, building_gen_009/denver_g2, building_gen_009/phoenix_g6, building_gen_009/singapore_g0, building_gen_010/atlanta_g0, building_gen_010/denver_g6, building_gen_010/fairbanks_g4, building_gen_010/phoenix_g2, building_gen_011/atlanta_g4, building_gen_011/denver_g2, building_gen_011/fairbanks_g0, building_gen_011/singapore_g6, building_gen_012/denver_g6, building_gen_012/fairbanks_g4, building_gen_012/phoenix_g0, building_gen_012/singapore_g2, building_gen_013/atlanta_g2, building_gen_013/fairbanks_g0, building_gen_013/phoenix_g4, building_gen_013/singapore_g6, building_gen_014/atlanta_g6, building_gen_014/denver_g4, building_gen_014/phoenix_g0, building_gen_014/singapore_g2, building_gen_015/atlanta_g2, building_gen_015/denver_g0, building_gen_015/fairbanks_g6, building_gen_015/phoenix_g4)
+run apex_res | 177,173 params | scale 1.0 | workers 6: w0 15 scen ; w1 15 scen ; w2 15 scen ; w3 15 scen ; w4 15 scen ; w5 14 scen
+base params {'controller': 'apex', 'bill': 'honest'}
+u 1 | 12,288 steps | lr 7.8e-05 | 21.8 sps | r -0.01409 | ev 0.947 | ent -19.55 | clip 0.107 | overrides/1k 37.43 | log_std z [-1.606, -1.771, -1.122]
+u 2 | 24,576 steps | lr 7.7e-05 | 21.2 sps | r -0.00939 | ev 0.968 | ent -19.62 | clip 0.125 | overrides/1k 41.34 | log_std z [-1.608, -1.771, -1.122]
+u 3 | 36,864 steps | lr 7.5e-05 | 19.3 sps | r -0.01340 | ev 0.960 | ent -19.46 | clip 0.073 | overrides/1k 38.82 | log_std z [-1.607, -1.77, -1.122]
+   EPISODE C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\sims\corrected\smart_buildings\training_scenarios\building_gen_001/fairbanks_g4 score 0.00522 (8640 steps)
+   EPISODE C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\sims\corrected\smart_buildings\training_scenarios\building_gen_001/denver_g6 score 0.01854 (8640 steps)
+u 4 | 49,152 steps | lr 7.3e-05 | 18.3 sps | r -0.01374 | ev 0.971 | ent -18.18 | clip 0.087 | overrides/1k 41.5 | log_std z [-1.607, -1.771, -1.123]
+u 5 | 61,440 steps | lr 7.2e-05 | 19.5 sps | r -0.01770 | ev 0.980 | ent -17.78 | clip 0.064 | overrides/1k 36.3 | log_std z [-1.608, -1.772, -1.123]
+   EPISODE building_train_4/fairbanks_4 score 0.00435 (8640 steps)
+   EPISODE C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\sims\corrected\smart_buildings\training_scenarios\building_gen_006/denver_g0 score 0.02782 (8640 steps)
+u 6 | 73,728 steps | lr 7.0e-05 | 17.4 sps | r -0.01329 | ev 0.985 | ent -17.01 | clip 0.083 | overrides/1k 32.8 | log_std z [-1.607, -1.772, -1.123]
+u 7 | 86,016 steps | lr 6.9e-05 | 16.2 sps | r -0.02463 | ev 0.961 | ent -17.88 | clip 0.047 | overrides/1k 33.28 | log_std z [-1.606, -1.772, -1.123]
+   EPISODE C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\sims\corrected\smart_buildings\training_scenarios\building_gen_008/fairbanks_g6 score 0.03560 (8640 steps)
+   EPISODE C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\sims\corrected\smart_buildings\training_scenarios\building_gen_008/atlanta_g0 score 0.00692 (8640 steps)
+u 8 | 98,304 steps | lr 6.7e-05 | 17.2 sps | r -0.04092 | ev 0.969 | ent -18.30 | clip 0.044 | overrides/1k 36.87 | log_std z [-1.607, -1.772, -1.123]
+   EPISODE C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\sims\corrected\smart_buildings\training_scenarios\building_gen_003/atlanta_g6 score 0.00792 (8640 steps)
+   EPISODE C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\sims\corrected\smart_buildings\training_scenarios\building_gen_005/fairbanks_g2 score 0.00895 (8640 steps)
+   EPISODE C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\sims\corrected\smart_buildings\training_scenarios\building_gen_003/fairbanks_g4 score 0.00475 (8640 steps)
+   EPISODE C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\sims\corrected\smart_buildings\training_scenarios\building_gen_004/atlanta_g2 score 0.01179 (8640 steps)
+u 9 | 110,592 steps | lr 6.5e-05 | 16.7 sps | r -0.04067 | ev 0.976 | ent -20.12 | clip 0.048 | overrides/1k 36.54 | log_std z [-1.607, -1.773, -1.123]
+u 10 | 122,880 steps | lr 6.4e-05 | 15.1 sps | r -0.03196 | ev 0.969 | ent -20.73 | clip 0.047 | overrides/1k 38.9 | log_std z [-1.606, -1.773, -1.122]
+   EPISODE building_train_1/fairbanks_1 score 0.08591 (8640 steps)
+u 11 | 135,168 steps | lr 6.2e-05 | 18.5 sps | r -0.02770 | ev 0.992 | ent -22.72 | clip 0.070 | overrides/1k 34.67 | log_std z [-1.606, -1.774, -1.122]
+   EPISODE building_train_1/phoenix_5 score 0.02462 (8640 steps)
+u 12 | 147,456 steps | lr 6.0e-05 | 17.3 sps | r -0.01744 | ev 0.957 | ent -23.33 | clip 0.085 | overrides/1k 39.31 | log_std z [-1.606, -1.773, -1.123]
+   EPISODE C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\sims\corrected\smart_buildings\training_scenarios\building_gen_005/denver_g4 score 0.00688 (8640 steps)
+   EPISODE building_train_2/phoenix_6 score 0.01282 (8640 steps)
+u 13 | 159,744 steps | lr 5.9e-05 | 34.5 sps | r -0.01751 | ev 0.978 | ent -21.26 | clip 0.083 | overrides/1k 33.94 | log_std z [-1.607, -1.772, -1.122]
+   EPISODE C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\sims\corrected\smart_buildings\training_scenarios\building_gen_011/fairbanks_g0 score 0.05711 (8640 steps)
+   EPISODE building_train_2/fairbanks_2 score 0.02593 (8640 steps)
+   EPISODE C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\sims\corrected\smart_buildings\training_scenarios\building_gen_000/fairbanks_g0 score 0.04452 (8640 steps)
+u 14 | 172,032 steps | lr 5.7e-05 | 26.0 sps | r -0.01095 | ev 0.977 | ent -22.15 | clip 0.138 | overrides/1k 31.09 | log_std z [-1.605, -1.771, -1.121]
+RESUMED C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\runs\alexft\root\data\skynet\apex_res\latest.pt: update 13, 159,744 steps, cursors [2, 4, 3, 2, 3, 3], next eval at 150,000; the rollout in flight and each worker's position inside its scenario are NOT restored (restart at day 0)
+generated scenarios: 64 (building_gen_000/atlanta_g4, building_gen_000/denver_g2, building_gen_000/fairbanks_g0, building_gen_000/phoenix_g6, building_gen_001/atlanta_g0, building_gen_001/denver_g6, building_gen_001/fairbanks_g4, building_gen_001/singapore_g2, building_gen_002/denver_g2, building_gen_002/fairbanks_g0, building_gen_002/phoenix_g4, building_gen_002/singapore_g6, building_gen_003/atlanta_g6, building_gen_003/fairbanks_g4, building_gen_003/phoenix_g0, building_gen_003/singapore_g2, building_gen_004/atlanta_g2, building_gen_004/denver_g0, building_gen_004/phoenix_g4, building_gen_004/singapore_g6, building_gen_005/atlanta_g6, building_gen_005/denver_g4, building_gen_005/fairbanks_g2, building_gen_005/phoenix_g0, building_gen_006/atlanta_g2, building_gen_006/denver_g0, building_gen_006/fairbanks_g6, building_gen_006/singapore_g4, building_gen_007/denver_g4, building_gen_007/fairbanks_g2, building_gen_007/phoenix_g6, building_gen_007/singapore_g0, building_gen_008/atlanta_g0, building_gen_008/fairbanks_g6, building_gen_008/phoenix_g2, building_gen_008/singapore_g4, building_gen_009/atlanta_g4, building_gen_009/denver_g2, building_gen_009/phoenix_g6, building_gen_009/singapore_g0, building_gen_010/atlanta_g0, building_gen_010/denver_g6, building_gen_010/fairbanks_g4, building_gen_010/phoenix_g2, building_gen_011/atlanta_g4, building_gen_011/denver_g2, building_gen_011/fairbanks_g0, building_gen_011/singapore_g6, building_gen_012/denver_g6, building_gen_012/fairbanks_g4, building_gen_012/phoenix_g0, building_gen_012/singapore_g2, building_gen_013/atlanta_g2, building_gen_013/fairbanks_g0, building_gen_013/phoenix_g4, building_gen_013/singapore_g6, building_gen_014/atlanta_g6, building_gen_014/denver_g4, building_gen_014/phoenix_g0, building_gen_014/singapore_g2, building_gen_015/atlanta_g2, building_gen_015/denver_g0, building_gen_015/fairbanks_g6, building_gen_015/phoenix_g4)
+run apex_res | 177,173 params | scale 1.0 | workers 6: w0 15 scen ; w1 15 scen ; w2 15 scen ; w3 15 scen ; w4 15 scen ; w5 14 scen
+base params {'controller': 'apex', 'bill': 'honest'}
+u 14 | 172,032 steps | lr 5.7e-05 | 14.3 sps | r -0.00863 | ev 0.971 | ent -22.35 | clip 0.163 | overrides/1k 31.98 | log_std z [-1.606, -1.773, -1.123]
+u 15 | 184,320 steps | lr 5.5e-05 | 13.4 sps | r -0.01075 | ev 0.972 | ent -22.48 | clip 0.110 | overrides/1k 30.92 | log_std z [-1.607, -1.774, -1.123]
+u 16 | 196,608 steps | lr 5.4e-05 | 10.4 sps | r -0.01119 | ev 0.976 | ent -22.56 | clip 0.101 | overrides/1k 32.63 | log_std z [-1.608, -1.774, -1.123]
+u 17 | 208,896 steps | lr 5.2e-05 | 12.1 sps | r -0.00995 | ev 0.964 | ent -22.57 | clip 0.076 | overrides/1k 32.8 | log_std z [-1.609, -1.774, -1.122]
+   EPISODE C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\sims\corrected\smart_buildings\training_scenarios\building_gen_006/atlanta_g2 score 0.00960 (8640 steps)
+   EPISODE C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\sims\corrected\smart_buildings\training_scenarios\building_gen_014/atlanta_g6 score 0.00623 (8640 steps)
+   EPISODE C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\sims\corrected\smart_buildings\training_scenarios\building_gen_006/singapore_g4 score 0.01385 (8640 steps)
+u 18 | 221,184 steps | lr 5.1e-05 | 16.4 sps | r -0.00870 | ev 0.975 | ent -21.95 | clip 0.095 | overrides/1k 32.31 | log_std z [-1.609, -1.773, -1.121]
+   EPISODE C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\sims\corrected\smart_buildings\training_scenarios\building_gen_000/denver_g2 score 0.00574 (8640 steps)
+   EPISODE C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\sims\corrected\smart_buildings\training_scenarios\building_gen_002/phoenix_g4 score 0.01777 (8640 steps)
+u 19 | 233,472 steps | lr 4.9e-05 | 17.8 sps | r -0.00987 | ev 0.982 | ent -21.76 | clip 0.095 | overrides/1k 35.48 | log_std z [-1.608, -1.773, -1.119]
+   EPISODE C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\sims\corrected\smart_buildings\training_scenarios\building_gen_010/atlanta_g0 score 0.00648 (8640 steps)
+u 20 | 245,760 steps | lr 4.7e-05 | 18.4 sps | r -0.01004 | ev 0.983 | ent -21.95 | clip 0.077 | overrides/1k 37.92 | log_std z [-1.609, -1.775, -1.12]
+u 21 | 258,048 steps | lr 4.6e-05 | 18.1 sps | r -0.00801 | ev 0.965 | ent -22.26 | clip 0.059 | overrides/1k 37.35 | log_std z [-1.608, -1.777, -1.12]
+   EPISODE building_train_4/denver_2 score 0.01168 (8640 steps)
+   EPISODE building_train_4/singapore_3 score 0.01188 (8640 steps)
+u 22 | 270,336 steps | lr 4.4e-05 | 19.5 sps | r -0.01073 | ev 0.960 | ent -18.66 | clip 0.030 | overrides/1k 36.46 | log_std z [-1.608, -1.777, -1.121]
+   EPISODE C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\sims\corrected\smart_buildings\training_scenarios\building_gen_005/atlanta_g6 score 0.00906 (8640 steps)
+   EPISODE C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\sims\corrected\smart_buildings\training_scenarios\building_gen_014/denver_g4 score 0.00731 (8640 steps)
+u 23 | 282,624 steps | lr 4.2e-05 | 20.4 sps | r -0.01404 | ev 0.986 | ent -16.40 | clip 0.059 | overrides/1k 31.74 | log_std z [-1.608, -1.777, -1.121]
+   EPISODE building_train_5/phoenix_1 score 0.00642 (8640 steps)
+u 24 | 294,912 steps | lr 4.1e-05 | 21.7 sps | r -0.01303 | ev 0.976 | ent -13.74 | clip 0.043 | overrides/1k 33.37 | log_std z [-1.609, -1.776, -1.12]
+   EPISODE building_train_2/atlanta_3 score 0.00635 (8640 steps)
+u 25 | 307,200 steps | lr 3.9e-05 | 21.0 sps | r -0.01259 | ev 0.971 | ent -14.36 | clip 0.046 | overrides/1k 31.58 | log_std z [-1.609, -1.776, -1.12]
+   EPISODE building_train_1/denver_7 score 0.00483 (8640 steps)
+   EPISODE C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\sims\corrected\smart_buildings\training_scenarios\building_gen_008/phoenix_g2 score 0.01846 (8640 steps)
+   EPISODE C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\sims\corrected\smart_buildings\training_scenarios\building_gen_004/denver_g0 score 0.01539 (8640 steps)
+u 26 | 319,488 steps | lr 3.7e-05 | 21.4 sps | r -0.01247 | ev 0.989 | ent -16.17 | clip 0.063 | overrides/1k 34.59 | log_std z [-1.609, -1.776, -1.12]
+u 27 | 331,776 steps | lr 3.6e-05 | 21.1 sps | r -0.01039 | ev 0.972 | ent -17.36 | clip 0.049 | overrides/1k 34.34 | log_std z [-1.61, -1.775, -1.12]
+   EPISODE C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\sims\corrected\smart_buildings\training_scenarios\building_gen_004/phoenix_g4 score 0.02135 (8640 steps)
+u 28 | 344,064 steps | lr 3.4e-05 | 24.2 sps | r -0.00830 | ev 0.977 | ent -15.44 | clip 0.050 | overrides/1k 32.23 | log_std z [-1.612, -1.775, -1.121]
+   EPISODE C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\sims\corrected\smart_buildings\training_scenarios\building_gen_013/phoenix_g4 score 0.01452 (8640 steps)
+   EPISODE C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\sims\corrected\smart_buildings\training_scenarios\building_gen_012/fairbanks_g4 score 0.00394 (8640 steps)
+u 29 | 356,352 steps | lr 3.2e-05 | 25.6 sps | r -0.01188 | ev 0.954 | ent -15.48 | clip 0.042 | overrides/1k 32.8 | log_std z [-1.611, -1.775, -1.121]
+   EPISODE C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\sims\corrected\smart_buildings\training_scenarios\building_gen_001/singapore_g2 score 0.01172 (8640 steps)
+   EPISODE C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\sims\corrected\smart_buildings\training_scenarios\building_gen_004/singapore_g6 score 0.01325 (8640 steps)
+u 30 | 368,640 steps | lr 3.1e-05 | 26.3 sps | r -0.00924 | ev 0.977 | ent -15.72 | clip 0.054 | overrides/1k 31.17 | log_std z [-1.611, -1.776, -1.122]
+u 31 | 380,928 steps | lr 2.9e-05 | 21.2 sps | r -0.00897 | ev 0.961 | ent -17.19 | clip 0.044 | overrides/1k 35.32 | log_std z [-1.612, -1.776, -1.121]
+   EPISODE building_train_7/denver_5 score 0.00944 (8640 steps)
+   EPISODE C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\sims\corrected\smart_buildings\training_scenarios\building_gen_015/atlanta_g2 score 0.00815 (8640 steps)
+   EPISODE C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\sims\corrected\smart_buildings\training_scenarios\building_gen_009/atlanta_g4 score 0.01015 (8640 steps)
+u 32 | 393,216 steps | lr 2.8e-05 | 18.9 sps | r -0.00899 | ev 0.960 | ent -22.45 | clip 0.049 | overrides/1k 31.66 | log_std z [-1.612, -1.776, -1.121]
+   EPISODE building_train_1/atlanta_2 score 0.00706 (8640 steps)
+   EPISODE building_train_7/phoenix_3 score 0.01207 (8640 steps)
+u 33 | 405,504 steps | lr 2.6e-05 | 18.4 sps | r -0.01092 | ev 0.968 | ent -23.19 | clip 0.042 | overrides/1k 29.79 | log_std z [-1.612, -1.775, -1.123]
+u 34 | 417,792 steps | lr 2.4e-05 | 18.6 sps | r -0.00972 | ev 0.976 | ent -22.61 | clip 0.036 | overrides/1k 33.45 | log_std z [-1.613, -1.776, -1.123]
+   EPISODE C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\sims\corrected\smart_buildings\training_scenarios\building_gen_001/atlanta_g0 score 0.01028 (8640 steps)
+u 35 | 430,080 steps | lr 2.3e-05 | 19.4 sps | r -0.01115 | ev 0.967 | ent -20.93 | clip 0.014 | overrides/1k 34.99 | log_std z [-1.613, -1.775, -1.122]
+   EPISODE building_train_4/phoenix_8 score 0.00462 (8640 steps)
+   EPISODE C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\sims\corrected\smart_buildings\training_scenarios\building_gen_002/singapore_g6 score 0.01095 (8640 steps)
+u 36 | 442,368 steps | lr 2.1e-05 | 17.6 sps | r -0.02477 | ev 0.964 | ent -20.94 | clip 0.013 | overrides/1k 30.52 | log_std z [-1.613, -1.775, -1.122]
+   EPISODE building_train_5/denver_3 score 0.01020 (8640 steps)
+   EPISODE C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\sims\corrected\smart_buildings\training_scenarios\building_gen_013/atlanta_g2 score 0.00872 (8640 steps)
+   EPISODE building_train_7/singapore_6 score 0.01189 (8640 steps)
+   EPISODE building_train_5/singapore_4 score 0.01139 (8640 steps)
+u 37 | 454,656 steps | lr 1.9e-05 | 14.7 sps | r -0.01836 | ev 0.982 | ent -22.44 | clip 0.022 | overrides/1k 33.69 | log_std z [-1.613, -1.775, -1.122]
+u 38 | 466,944 steps | lr 1.8e-05 | 14.8 sps | r -0.01200 | ev 0.960 | ent -22.44 | clip 0.013 | overrides/1k 31.58 | log_std z [-1.613, -1.775, -1.122]
+u 39 | 479,232 steps | lr 1.6e-05 | 13.8 sps | r -0.01340 | ev 0.987 | ent -24.01 | clip 0.022 | overrides/1k 29.7 | log_std z [-1.613, -1.775, -1.122]
+   EPISODE C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\sims\corrected\smart_buildings\training_scenarios\building_gen_007/singapore_g0 score 0.01096 (8640 steps)
+u 40 | 491,520 steps | lr 1.4e-05 | 14.7 sps | r -0.01231 | ev 0.969 | ent -25.03 | clip 0.013 | overrides/1k 31.66 | log_std z [-1.613, -1.776, -1.122]
+   EPISODE C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\sims\corrected\smart_buildings\training_scenarios\building_gen_002/fairbanks_g0 score 0.05452 (8640 steps)
+   EPISODE building_train_4/atlanta_5 score 0.01156 (8640 steps)
+u 41 | 503,808 steps | lr 1.3e-05 | 16.0 sps | r -0.00869 | ev 0.975 | ent -23.94 | clip 0.029 | overrides/1k 29.62 | log_std z [-1.612, -1.776, -1.122]
+   EPISODE C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\sims\corrected\smart_buildings\training_scenarios\building_gen_002/denver_g2 score 0.00673 (8640 steps)
+   EPISODE C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\sims\corrected\smart_buildings\training_scenarios\building_gen_003/singapore_g2 score 0.01517 (8640 steps)
+u 42 | 516,096 steps | lr 1.1e-05 | 16.8 sps | r -0.00868 | ev 0.988 | ent -23.45 | clip 0.027 | overrides/1k 26.77 | log_std z [-1.613, -1.776, -1.123]
+   EPISODE C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\sims\corrected\smart_buildings\training_scenarios\building_gen_003/phoenix_g0 score 0.00656 (8640 steps)
+u 43 | 528,384 steps | lr 9.5e-06 | 18.5 sps | r -0.00930 | ev 0.981 | ent -21.99 | clip 0.026 | overrides/1k 30.52 | log_std z [-1.613, -1.776, -1.123]
+   EPISODE C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\sims\corrected\smart_buildings\training_scenarios\building_gen_011/singapore_g6 score 0.01001 (8640 steps)
+u 44 | 540,672 steps | lr 7.9e-06 | 20.6 sps | r -0.01242 | ev 0.980 | ent -18.51 | clip 0.004 | overrides/1k 30.44 | log_std z [-1.613, -1.776, -1.123]
+   EPISODE C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\sims\corrected\smart_buildings\training_scenarios\building_gen_005/phoenix_g0 score 0.00552 (8640 steps)
+   EPISODE C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\sims\corrected\smart_buildings\training_scenarios\building_gen_015/denver_g0 score 0.01863 (8640 steps)
+   EPISODE C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\sims\corrected\smart_buildings\training_scenarios\building_gen_000/phoenix_g6 score 0.00465 (8640 steps)
+u 45 | 552,960 steps | lr 6.3e-06 | 20.6 sps | r -0.01046 | ev 0.961 | ent -17.24 | clip 0.001 | overrides/1k 28.24 | log_std z [-1.613, -1.776, -1.123]
+   EPISODE building_train_7/fairbanks_7 score 0.01572 (8640 steps)
+u 46 | 565,248 steps | lr 4.6e-06 | 17.6 sps | r -0.01100 | ev 0.981 | ent -19.60 | clip 0.004 | overrides/1k 30.27 | log_std z [-1.612, -1.776, -1.122]
+   EPISODE C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\sims\corrected\smart_buildings\training_scenarios\building_gen_014/phoenix_g0 score 0.00527 (8640 steps)
+u 47 | 577,536 steps | lr 3.0e-06 | 17.7 sps | r -0.01203 | ev 0.986 | ent -19.91 | clip 0.000 | overrides/1k 25.39 | log_std z [-1.613, -1.776, -1.122]
+u 48 | 589,824 steps | lr 1.4e-06 | 16.8 sps | r -0.00931 | ev 0.972 | ent -23.10 | clip 0.000 | overrides/1k 27.43 | log_std z [-1.613, -1.776, -1.122]
+   EPISODE C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\sims\corrected\smart_buildings\training_scenarios\building_gen_009/singapore_g0 score 0.01114 (8640 steps)
+   EPISODE C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\sims\corrected\smart_buildings\training_scenarios\building_gen_013/singapore_g6 score 0.01002 (8640 steps)
+   EPISODE C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\sims\corrected\smart_buildings\training_scenarios\building_gen_007/phoenix_g6 score 0.00433 (8640 steps)
+   EPISODE C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\sims\corrected\smart_buildings\training_scenarios\building_gen_008/singapore_g4 score 0.01267 (8640 steps)
+u 49 | 602,112 steps | lr 0.0e+00 | 17.2 sps | r -0.00928 | ev 0.991 | ent -24.29 | clip 0.000 | overrides/1k 24.09 | log_std z [-1.613, -1.776, -1.122]
+DONE

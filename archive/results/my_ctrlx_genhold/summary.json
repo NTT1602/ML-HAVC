@@ -1,0 +1,452 @@
+{
+  "tag": "my_ctrlx_genhold",
+  "policy": "policies.ctrl_x:CtrlX",
+  "policy_labels": [
+    "policies.ctrl_x:CtrlX"
+  ],
+  "params": {},
+  "sim": "corrected",
+  "steps": 8641,
+  "start_offset_days": 0,
+  "occupancy_seed": null,
+  "oracle": [],
+  "oracle_horizon": null,
+  "oracle_file": null,
+  "oracle_record": null,
+  "components_mode": "parity",
+  "cenv_components": [],
+  "fast": true,
+  "out_dir": "C:\\Users\\admin\\Documents\\sb2026\\reference\\sb26-stop-heating\\results\\my_ctrlx_genhold",
+  "leaderboard_score": 0.004720980957289716,
+  "mean_abs_total_reward_per_step": 0.004720980957289716,
+  "mean_total_reward": -40.79399645194043,
+  "mean_per_step_reward": -0.004720980957289716,
+  "n_scenarios": 32,
+  "n_failed": 0,
+  "sum_comfort_all": -15.091420724657299,
+  "sum_energy_all": -625.2574329642201,
+  "sum_carbon_all": -665.0590521037603,
+  "by_weather": {
+    "atlanta_g1": {
+      "n_scenarios": 2,
+      "leaderboard_score": 0.002164013457297133,
+      "mean_total_reward": -18.699240284504526,
+      "mean_per_step_reward": -0.002164013457297133
+    },
+    "atlanta_g5": {
+      "n_scenarios": 2,
+      "leaderboard_score": 0.003173526848888961,
+      "mean_total_reward": -27.422445501249513,
+      "mean_per_step_reward": -0.003173526848888961
+    },
+    "denver_g1": {
+      "n_scenarios": 1,
+      "leaderboard_score": 0.0021941542534307476,
+      "mean_total_reward": -18.95968690389509,
+      "mean_per_step_reward": -0.0021941542534307476
+    },
+    "denver_g5": {
+      "n_scenarios": 2,
+      "leaderboard_score": 0.001323149083878089,
+      "mean_total_reward": -11.433331233790568,
+      "mean_per_step_reward": -0.001323149083878089
+    },
+    "fairbanks_g1": {
+      "n_scenarios": 2,
+      "leaderboard_score": 0.020577667753928514,
+      "mean_total_reward": -177.8116270616963,
+      "mean_per_step_reward": -0.020577667753928514
+    },
+    "fairbanks_g5": {
+      "n_scenarios": 1,
+      "leaderboard_score": 0.0030288975373156477,
+      "mean_total_reward": -26.172703619944514,
+      "mean_per_step_reward": -0.0030288975373156477
+    },
+    "minneapolis_g1": {
+      "n_scenarios": 8,
+      "leaderboard_score": 0.00553213228718074,
+      "mean_total_reward": -47.80315509352877,
+      "mean_per_step_reward": -0.00553213228718074
+    },
+    "minneapolis_g5": {
+      "n_scenarios": 8,
+      "leaderboard_score": 0.0020197024137966354,
+      "mean_total_reward": -17.452248557616727,
+      "mean_per_step_reward": -0.0020197024137966354
+    },
+    "phoenix_g1": {
+      "n_scenarios": 1,
+      "leaderboard_score": 0.004594640373011466,
+      "mean_total_reward": -39.70228746319208,
+      "mean_per_step_reward": -0.004594640373011466
+    },
+    "phoenix_g5": {
+      "n_scenarios": 2,
+      "leaderboard_score": 0.004979948387823171,
+      "mean_total_reward": -43.03173401918002,
+      "mean_per_step_reward": -0.004979948387823171
+    },
+    "singapore_g1": {
+      "n_scenarios": 2,
+      "leaderboard_score": 0.005667167384049269,
+      "mean_total_reward": -48.969993365569735,
+      "mean_per_step_reward": -0.005667167384049269
+    },
+    "singapore_g5": {
+      "n_scenarios": 1,
+      "leaderboard_score": 0.0050680750299637615,
+      "mean_total_reward": -43.793236333916866,
+      "mean_per_step_reward": -0.0050680750299637615
+    }
+  },
+  "by_building": {
+    "building_hold_000": {
+      "n_scenarios": 4,
+      "leaderboard_score": 0.008266381763038864,
+      "mean_total_reward": -71.42980481441884,
+      "mean_per_step_reward": -0.008266381763038864
+    },
+    "building_hold_001": {
+      "n_scenarios": 4,
+      "leaderboard_score": 0.0024155756332190997,
+      "mean_total_reward": -20.87298904664624,
+      "mean_per_step_reward": -0.0024155756332190997
+    },
+    "building_hold_002": {
+      "n_scenarios": 4,
+      "leaderboard_score": 0.0038295774758227213,
+      "mean_total_reward": -33.09137896858414,
+      "mean_per_step_reward": -0.0038295774758227213
+    },
+    "building_hold_003": {
+      "n_scenarios": 4,
+      "leaderboard_score": 0.01051488097473439,
+      "mean_total_reward": -90.85908650267987,
+      "mean_per_step_reward": -0.01051488097473439
+    },
+    "building_hold_004": {
+      "n_scenarios": 4,
+      "leaderboard_score": 0.0027354480939299763,
+      "mean_total_reward": -23.637006979648923,
+      "mean_per_step_reward": -0.0027354480939299763
+    },
+    "building_hold_005": {
+      "n_scenarios": 4,
+      "leaderboard_score": 0.0030427893723911463,
+      "mean_total_reward": -26.292742966831895,
+      "mean_per_step_reward": -0.0030427893723911463
+    },
+    "building_hold_006": {
+      "n_scenarios": 4,
+      "leaderboard_score": 0.002787582671290031,
+      "mean_total_reward": -24.08750186261716,
+      "mean_per_step_reward": -0.002787582671290031
+    },
+    "building_hold_007": {
+      "n_scenarios": 4,
+      "leaderboard_score": 0.004175611673891493,
+      "mean_total_reward": -36.08146047409639,
+      "mean_per_step_reward": -0.004175611673891493
+    }
+  },
+  "timing": {
+    "wall_seconds_total": 5963.015331506729,
+    "cpu_seconds_total": 32326.5,
+    "wall_seconds_sum_scenarios": 45906.94965648651,
+    "mean_cpu_seconds_per_scenario": 1010.203125,
+    "steps_per_second_cpu": 8.5537252718358,
+    "steps_per_second_step_cpu": 9.659386053010785
+  },
+  "scenarios": [
+    {
+      "scenario": "building_hold_000/atlanta_g5",
+      "steps": 8641,
+      "total_reward": -27.650605977924897,
+      "mean_per_step_reward": -0.003199931255401562,
+      "cpu_seconds": 1026.21875,
+      "wall_seconds": 2019.774956703186,
+      "steps_per_second_cpu": 8.420232041170559
+    },
+    {
+      "scenario": "building_hold_000/fairbanks_g1",
+      "steps": 8641,
+      "total_reward": -161.8495350539174,
+      "mean_per_step_reward": -0.01873041720332339,
+      "cpu_seconds": 1028.40625,
+      "wall_seconds": 2020.4837357997894,
+      "steps_per_second_cpu": 8.402321553374456
+    },
+    {
+      "scenario": "building_hold_000/minneapolis_g1",
+      "steps": 8641,
+      "total_reward": -72.93821473725257,
+      "mean_per_step_reward": -0.008440946040649527,
+      "cpu_seconds": 1030.796875,
+      "wall_seconds": 2025.1399340629578,
+      "steps_per_second_cpu": 8.382834881993602
+    },
+    {
+      "scenario": "building_hold_000/minneapolis_g5",
+      "steps": 8641,
+      "total_reward": -23.280863488580508,
+      "mean_per_step_reward": -0.0026942325527809867,
+      "cpu_seconds": 1031.765625,
+      "wall_seconds": 2020.9225125312805,
+      "steps_per_second_cpu": 8.374964033134948
+    },
+    {
+      "scenario": "building_hold_001/denver_g5",
+      "steps": 8641,
+      "total_reward": -11.300356921394723,
+      "mean_per_step_reward": -0.0013077603195688836,
+      "cpu_seconds": 1548.203125,
+      "wall_seconds": 2908.0573868751526,
+      "steps_per_second_cpu": 5.581308977140838
+    },
+    {
+      "scenario": "building_hold_001/minneapolis_g1",
+      "steps": 8641,
+      "total_reward": -18.748525298658024,
+      "mean_per_step_reward": -0.002169717081201021,
+      "cpu_seconds": 1552.125,
+      "wall_seconds": 2909.29603600502,
+      "steps_per_second_cpu": 5.567206249496658
+    },
+    {
+      "scenario": "building_hold_001/minneapolis_g5",
+      "steps": 8641,
+      "total_reward": -13.740786503340132,
+      "mean_per_step_reward": -0.0015901847590950274,
+      "cpu_seconds": 1551.171875,
+      "wall_seconds": 2909.505176782608,
+      "steps_per_second_cpu": 5.57062704608411
+    },
+    {
+      "scenario": "building_hold_001/phoenix_g1",
+      "steps": 8641,
+      "total_reward": -39.70228746319208,
+      "mean_per_step_reward": -0.004594640373011466,
+      "cpu_seconds": 1547.625,
+      "wall_seconds": 2907.8532667160034,
+      "steps_per_second_cpu": 5.583393910023423
+    },
+    {
+      "scenario": "building_hold_002/atlanta_g1",
+      "steps": 8641,
+      "total_reward": -19.4937066702405,
+      "mean_per_step_reward": -0.0022559549439000693,
+      "cpu_seconds": 995.71875,
+      "wall_seconds": 1447.5312790870667,
+      "steps_per_second_cpu": 8.678153344004016
+    },
+    {
+      "scenario": "building_hold_002/minneapolis_g1",
+      "steps": 8641,
+      "total_reward": -51.92753929464925,
+      "mean_per_step_reward": -0.006009436326194798,
+      "cpu_seconds": 1000.390625,
+      "wall_seconds": 1450.5081143379211,
+      "steps_per_second_cpu": 8.63762592737212
+    },
+    {
+      "scenario": "building_hold_002/minneapolis_g5",
+      "steps": 8641,
+      "total_reward": -17.151033575529937,
+      "mean_per_step_reward": -0.0019848436032322576,
+      "cpu_seconds": 998.34375,
+      "wall_seconds": 1447.7704961299896,
+      "steps_per_second_cpu": 8.655335399255016
+    },
+    {
+      "scenario": "building_hold_002/singapore_g5",
+      "steps": 8641,
+      "total_reward": -43.793236333916866,
+      "mean_per_step_reward": -0.0050680750299637615,
+      "cpu_seconds": 994.828125,
+      "wall_seconds": 1442.583711862564,
+      "steps_per_second_cpu": 8.685922505457915
+    },
+    {
+      "scenario": "building_hold_003/fairbanks_g1",
+      "steps": 8641,
+      "total_reward": -193.7737190694752,
+      "mean_per_step_reward": -0.02242491830453364,
+      "cpu_seconds": 1149.84375,
+      "wall_seconds": 1306.1634933948517,
+      "steps_per_second_cpu": 7.514934094306292
+    },
+    {
+      "scenario": "building_hold_003/minneapolis_g1",
+      "steps": 8641,
+      "total_reward": -88.11402062593152,
+      "mean_per_step_reward": -0.01019720178520212,
+      "cpu_seconds": 1149.796875,
+      "wall_seconds": 1306.0276205539703,
+      "steps_per_second_cpu": 7.515240463668855
+    },
+    {
+      "scenario": "building_hold_003/minneapolis_g5",
+      "steps": 8641,
+      "total_reward": -26.511826536656145,
+      "mean_per_step_reward": -0.0030681433325606,
+      "cpu_seconds": 1154.359375,
+      "wall_seconds": 1308.7062916755676,
+      "steps_per_second_cpu": 7.485537162116434
+    },
+    {
+      "scenario": "building_hold_003/phoenix_g5",
+      "steps": 8641,
+      "total_reward": -55.03677977865664,
+      "mean_per_step_reward": -0.006369260476641203,
+      "cpu_seconds": 1153.328125,
+      "wall_seconds": 1308.4433393478394,
+      "steps_per_second_cpu": 7.492230365924701
+    },
+    {
+      "scenario": "building_hold_004/denver_g5",
+      "steps": 8641,
+      "total_reward": -11.566305546186413,
+      "mean_per_step_reward": -0.0013385378481872946,
+      "cpu_seconds": 631.875,
+      "wall_seconds": 712.7994287014008,
+      "steps_per_second_cpu": 13.67517309594461
+    },
+    {
+      "scenario": "building_hold_004/minneapolis_g1",
+      "steps": 8641,
+      "total_reward": -31.672390917415413,
+      "mean_per_step_reward": -0.0036653617541274634,
+      "cpu_seconds": 629.46875,
+      "wall_seconds": 710.4253761768341,
+      "steps_per_second_cpu": 13.727448741498288
+    },
+    {
+      "scenario": "building_hold_004/minneapolis_g5",
+      "steps": 8641,
+      "total_reward": -11.528129387848026,
+      "mean_per_step_reward": -0.0013341198226881179,
+      "cpu_seconds": 631.3125,
+      "wall_seconds": 712.3333764076233,
+      "steps_per_second_cpu": 13.687357687357688
+    },
+    {
+      "scenario": "building_hold_004/singapore_g1",
+      "steps": 8641,
+      "total_reward": -39.78120206714584,
+      "mean_per_step_reward": -0.0046037729507170284,
+      "cpu_seconds": 628.921875,
+      "wall_seconds": 708.8319771289825,
+      "steps_per_second_cpu": 13.739385356885544
+    },
+    {
+      "scenario": "building_hold_005/atlanta_g1",
+      "steps": 8641,
+      "total_reward": -17.904773898768553,
+      "mean_per_step_reward": -0.002072071970694197,
+      "cpu_seconds": 910.3125,
+      "wall_seconds": 1045.9866499900818,
+      "steps_per_second_cpu": 9.492344661860624
+    },
+    {
+      "scenario": "building_hold_005/fairbanks_g5",
+      "steps": 8641,
+      "total_reward": -26.172703619944514,
+      "mean_per_step_reward": -0.0030288975373156477,
+      "cpu_seconds": 911.296875,
+      "wall_seconds": 1048.346646785736,
+      "steps_per_second_cpu": 9.482091113282925
+    },
+    {
+      "scenario": "building_hold_005/minneapolis_g1",
+      "steps": 8641,
+      "total_reward": -46.306661968259505,
+      "mean_per_step_reward": -0.005358947108929465,
+      "cpu_seconds": 912.90625,
+      "wall_seconds": 1047.565658569336,
+      "steps_per_second_cpu": 9.465375004278917
+    },
+    {
+      "scenario": "building_hold_005/minneapolis_g5",
+      "steps": 8641,
+      "total_reward": -14.786832380355008,
+      "mean_per_step_reward": -0.0017112408726252758,
+      "cpu_seconds": 909.328125,
+      "wall_seconds": 1048.1305623054504,
+      "steps_per_second_cpu": 9.502620409986768
+    },
+    {
+      "scenario": "building_hold_006/denver_g1",
+      "steps": 8641,
+      "total_reward": -18.95968690389509,
+      "mean_per_step_reward": -0.0021941542534307476,
+      "cpu_seconds": 1142.6875,
+      "wall_seconds": 1315.1380541324615,
+      "steps_per_second_cpu": 7.561997484001531
+    },
+    {
+      "scenario": "building_hold_006/minneapolis_g1",
+      "steps": 8641,
+      "total_reward": -32.9012071770012,
+      "mean_per_step_reward": -0.0038075693990280287,
+      "cpu_seconds": 1140.53125,
+      "wall_seconds": 1314.2693934440613,
+      "steps_per_second_cpu": 7.576293941967833
+    },
+    {
+      "scenario": "building_hold_006/minneapolis_g5",
+      "steps": 8641,
+      "total_reward": -13.462425109868946,
+      "mean_per_step_reward": -0.0015579707336962094,
+      "cpu_seconds": 1139.765625,
+      "wall_seconds": 1313.8243787288666,
+      "steps_per_second_cpu": 7.581383233943382
+    },
+    {
+      "scenario": "building_hold_006/phoenix_g5",
+      "steps": 8641,
+      "total_reward": -31.026688259703405,
+      "mean_per_step_reward": -0.003590636299005139,
+      "cpu_seconds": 1135.921875,
+      "wall_seconds": 1312.54487657547,
+      "steps_per_second_cpu": 7.607037235725389
+    },
+    {
+      "scenario": "building_hold_007/atlanta_g5",
+      "steps": 8641,
+      "total_reward": -27.19428502457413,
+      "mean_per_step_reward": -0.0031471224423763604,
+      "cpu_seconds": 672.609375,
+      "wall_seconds": 719.8808522224426,
+      "steps_per_second_cpu": 12.846981206588147
+    },
+    {
+      "scenario": "building_hold_007/minneapolis_g1",
+      "steps": 8641,
+      "total_reward": -39.81668072906268,
+      "mean_per_step_reward": -0.004607878802113492,
+      "cpu_seconds": 672.96875,
+      "wall_seconds": 720.1114346981049,
+      "steps_per_second_cpu": 12.840120733689343
+    },
+    {
+      "scenario": "building_hold_007/minneapolis_g5",
+      "steps": 8641,
+      "total_reward": -19.156091478755116,
+      "mean_per_step_reward": -0.0022168836336946087,
+      "cpu_seconds": 673.359375,
+      "wall_seconds": 720.6221127510071,
+      "steps_per_second_cpu": 12.832672003712728
+    },
+    {
+      "scenario": "building_hold_007/singapore_g1",
+      "steps": 8641,
+      "total_reward": -58.15878466399363,
+      "mean_per_step_reward": -0.00673056181738151,
+      "cpu_seconds": 670.3125,
+      "wall_seconds": 717.3715260028839,
+      "steps_per_second_cpu": 12.891002331002332
+    }
+  ],
+  "failures": []
+}

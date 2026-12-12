@@ -27,16 +27,18 @@ refs/papers/
 refs/template.zip
 
 # Bulky downloaded kernel outputs (re-runnable).
-results/remote_parity/
+archive/results/remote_parity/
 results/**/records/
+archive/results/**/records/
 results/**/_gin/
+archive/results/**/_gin/
 
 # LaTeX build log.
-paper/main.log
+archive/paper/main.log
 
 # Recorded simulator snapshots (2.7 GB; re-record with fastsim/record.py) and the
 # C library build output (rebuilt by cenv/build.py on first use).
-fastsim/data/
+archive/fastsim/data/
 cenv/_build/
 
 # Heavy binary artefacts are never committed: tools that hash every untracked,
@@ -51,3 +53,16 @@ cenv/_build/
 *.tar
 *.tar.gz
 *.tgz
+
+# LaTeX build output of the report.
+report/*.aux
+report/*.log
+report/*.out
+report/*.fls
+report/*.fdb_latexmk
+
+# Raw run outputs (checkpoints, traces; ~160 MB). Summaries are copied into experiments/*/results.
+runs/
+# Notebook caches of the study lessons.
+learn/cache/
+learn/out/

@@ -1,0 +1,47 @@
+{
+ "tag": "tr_apexres_454656",
+ "set": "train6",
+ "bill": "shipped",
+ "policy": "rl",
+ "ckpt": "C:\\Users\\admin\\Documents\\sb2026\\reference\\sb26-stop-heating\\runs\\alexft\\root\\data\\skynet\\apex_res\\ckpt_454656.pt",
+ "days": 7,
+ "score": 0.008880391434838252,
+ "rows": [
+  {
+   "sid": "building_train_1/fairbanks_1",
+   "steps": 2016,
+   "score": 0.03980349861886781,
+   "wall": 147.317321062088
+  },
+  {
+   "sid": "building_train_1/denver_7",
+   "steps": 2016,
+   "score": 0.0015852135773615922,
+   "wall": 147.92021465301514
+  },
+  {
+   "sid": "building_train_5/fairbanks_5",
+   "steps": 2016,
+   "score": 0.0014288337831640237,
+   "wall": 195.90630507469177
+  },
+  {
+   "sid": "building_gen_005/fairbanks_g2",
+   "steps": 2016,
+   "score": 0.005259839908039814,
+   "wall": 168.76336026191711
+  },
+  {
+   "sid": "building_gen_014/denver_g4",
+   "steps": 2016,
+   "score": 0.0035595283863823993,
+   "wall": 200.43932700157166
+  },
+  {
+   "sid": "building_gen_010/fairbanks_g4",
+   "steps": 2016,
+   "score": 0.001645434335213871,
+   "wall": 267.5773341655731
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+[alexft] trc_apex       building_train_1/denver_7            score 0.00128  (143s)
+[alexft] trc_apex       building_train_1/fairbanks_1         score 0.03825  (144s)
+[alexft] trc_apex       building_train_5/fairbanks_5         score 0.00138  (192s)
+[alexft] trc_apex       building_gen_005/fairbanks_g2        score 0.00478  (165s)
+[alexft] trc_apex       building_gen_014/denver_g4           score 0.00354  (198s)
+[alexft] trc_apex       building_gen_010/fairbanks_g4        score 0.00159  (268s)
+[alexft] trc_apex: pooled score 0.00847 over 6 scenarios

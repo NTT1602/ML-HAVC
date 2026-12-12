@@ -1,0 +1,9 @@
+2026-12-08 10:00:47 train: C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\rl\alexft_train.py --run apex_paired --steps 400000 --workers 5 --base apex --init C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\runs\alexft\init_ft258k_zerohead.pt --snap-every 100000 --reward paired --log-std -2.5
+2026-12-08 14:49:48 train: C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\rl\alexft_train.py --run apex_paired --steps 400000 --workers 5 --base apex --init C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\runs\alexft\init_ft258k_zerohead.pt --snap-every 100000 --reward paired --log-std -2.5 --resume
+2026-12-08 15:11:54 train exit 1
+2026-12-08 15:11:54 no final.pt; evaluating the snapshots that exist
+2026-12-08 15:11:54 eval apexpaired_102400
+2026-12-08 15:24:09 eval b8_apexpaired_102400
+2026-12-08 15:30:19 eval tr_apexpaired_102400
+2026-12-08 15:44:14 eval apexpaired_204800
+2026-12-08 15:56:42 eval b8_apexpaired_204800

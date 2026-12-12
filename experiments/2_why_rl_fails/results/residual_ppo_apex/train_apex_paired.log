@@ -1,0 +1,174 @@
+INIT params only from C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\runs\alexft\init_ft258k_zerohead.pt
+generated scenarios: 64 (building_gen_000/atlanta_g4, building_gen_000/denver_g2, building_gen_000/fairbanks_g0, building_gen_000/phoenix_g6, building_gen_001/atlanta_g0, building_gen_001/denver_g6, building_gen_001/fairbanks_g4, building_gen_001/singapore_g2, building_gen_002/denver_g2, building_gen_002/fairbanks_g0, building_gen_002/phoenix_g4, building_gen_002/singapore_g6, building_gen_003/atlanta_g6, building_gen_003/fairbanks_g4, building_gen_003/phoenix_g0, building_gen_003/singapore_g2, building_gen_004/atlanta_g2, building_gen_004/denver_g0, building_gen_004/phoenix_g4, building_gen_004/singapore_g6, building_gen_005/atlanta_g6, building_gen_005/denver_g4, building_gen_005/fairbanks_g2, building_gen_005/phoenix_g0, building_gen_006/atlanta_g2, building_gen_006/denver_g0, building_gen_006/fairbanks_g6, building_gen_006/singapore_g4, building_gen_007/denver_g4, building_gen_007/fairbanks_g2, building_gen_007/phoenix_g6, building_gen_007/singapore_g0, building_gen_008/atlanta_g0, building_gen_008/fairbanks_g6, building_gen_008/phoenix_g2, building_gen_008/singapore_g4, building_gen_009/atlanta_g4, building_gen_009/denver_g2, building_gen_009/phoenix_g6, building_gen_009/singapore_g0, building_gen_010/atlanta_g0, building_gen_010/denver_g6, building_gen_010/fairbanks_g4, building_gen_010/phoenix_g2, building_gen_011/atlanta_g4, building_gen_011/denver_g2, building_gen_011/fairbanks_g0, building_gen_011/singapore_g6, building_gen_012/denver_g6, building_gen_012/fairbanks_g4, building_gen_012/phoenix_g0, building_gen_012/singapore_g2, building_gen_013/atlanta_g2, building_gen_013/fairbanks_g0, building_gen_013/phoenix_g4, building_gen_013/singapore_g6, building_gen_014/atlanta_g6, building_gen_014/denver_g4, building_gen_014/phoenix_g0, building_gen_014/singapore_g2, building_gen_015/atlanta_g2, building_gen_015/denver_g0, building_gen_015/fairbanks_g6, building_gen_015/phoenix_g4)
+run apex_paired | 177,173 params | scale 1.0 | workers 5: w0 18 scen ; w1 18 scen ; w2 18 scen ; w3 18 scen ; w4 17 scen
+base params {'controller': 'apex', 'bill': 'honest'}
+exploration log-std set to -2.5
+u 1 | 10,240 steps | lr 7.8e-05 | 12.5 sps | r -0.00245 | ev 0.952 | ent -229.11 | clip 0.221 | overrides/1k 0.0 | log_std z [-2.5, -2.5, -2.5]
+u 2 | 20,480 steps | lr 7.6e-05 | 11.0 sps | r -0.00218 | ev 0.954 | ent -229.41 | clip 0.188 | overrides/1k 0.0 | log_std z [-2.501, -2.498, -2.499]
+u 3 | 30,720 steps | lr 7.4e-05 | 10.7 sps | r -0.00331 | ev 0.946 | ent -222.54 | clip 0.158 | overrides/1k 0.0 | log_std z [-2.501, -2.498, -2.499]
+   EPISODE C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\sims\corrected\smart_buildings\training_scenarios\building_gen_001/fairbanks_g4 score 0.00339 (8640 steps)
+u 4 | 40,960 steps | lr 7.2e-05 | 10.6 sps | r -0.00392 | ev 0.940 | ent -209.78 | clip 0.174 | overrides/1k 0.0 | log_std z [-2.5, -2.498, -2.498]
+   EPISODE building_train_4/fairbanks_4 score 0.00284 (8640 steps)
+u 5 | 51,200 steps | lr 7.0e-05 | 16.9 sps | r -0.00673 | ev 0.958 | ent -215.63 | clip 0.167 | overrides/1k 0.0 | log_std z [-2.5, -2.498, -2.499]
+   EPISODE C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\sims\corrected\smart_buildings\training_scenarios\building_gen_006/denver_g0 score 0.01929 (8640 steps)
+u 6 | 61,440 steps | lr 6.8e-05 | 22.6 sps | r -0.00586 | ev 0.962 | ent -224.30 | clip 0.160 | overrides/1k 0.0 | log_std z [-2.501, -2.498, -2.498]
+   EPISODE building_train_1/phoenix_5 score 0.01916 (8640 steps)
+u 7 | 71,680 steps | lr 6.6e-05 | 26.3 sps | r -0.00417 | ev 0.963 | ent -218.43 | clip 0.163 | overrides/1k 0.0 | log_std z [-2.5, -2.498, -2.497]
+   EPISODE C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\sims\corrected\smart_buildings\training_scenarios\building_gen_003/atlanta_g6 score 0.00548 (8640 steps)
+   EPISODE C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\sims\corrected\smart_buildings\training_scenarios\building_gen_003/fairbanks_g4 score 0.00343 (8640 steps)
+u 8 | 81,920 steps | lr 6.4e-05 | 30.0 sps | r -0.00477 | ev 0.957 | ent -220.29 | clip 0.143 | overrides/1k 0.0 | log_std z [-2.499, -2.498, -2.497]
+   EPISODE C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\sims\corrected\smart_buildings\training_scenarios\building_gen_008/fairbanks_g6 score 0.02211 (8640 steps)
+u 9 | 92,160 steps | lr 6.2e-05 | 30.0 sps | r -0.00375 | ev 0.966 | ent -222.26 | clip 0.153 | overrides/1k 0.0 | log_std z [-2.5, -2.497, -2.497]
+u 10 | 102,400 steps | lr 6.0e-05 | 29.1 sps | r -0.00307 | ev 0.963 | ent -228.22 | clip 0.142 | overrides/1k 0.0 | log_std z [-2.5, -2.498, -2.496]
+   EPISODE C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\sims\corrected\smart_buildings\training_scenarios\building_gen_001/denver_g6 score 0.01103 (8640 steps)
+   EPISODE C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\sims\corrected\smart_buildings\training_scenarios\building_gen_008/atlanta_g0 score 0.00447 (8640 steps)
+   EPISODE C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\sims\corrected\smart_buildings\training_scenarios\building_gen_000/fairbanks_g0 score 0.02621 (8640 steps)
+u 11 | 112,640 steps | lr 5.7e-05 | 29.5 sps | r -0.00461 | ev 0.986 | ent -202.98 | clip 0.144 | overrides/1k 0.0 | log_std z [-2.499, -2.498, -2.496]
+   EPISODE C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\sims\corrected\smart_buildings\training_scenarios\building_gen_005/fairbanks_g2 score 0.00599 (8640 steps)
+u 12 | 122,880 steps | lr 5.5e-05 | 29.9 sps | r -0.00594 | ev 0.985 | ent -194.18 | clip 0.150 | overrides/1k 0.0 | log_std z [-2.499, -2.497, -2.495]
+u 13 | 133,120 steps | lr 5.3e-05 | 29.0 sps | r -0.00474 | ev 0.981 | ent -203.61 | clip 0.132 | overrides/1k 0.0 | log_std z [-2.5, -2.498, -2.494]
+   EPISODE C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\sims\corrected\smart_buildings\training_scenarios\building_gen_006/atlanta_g2 score 0.00804 (8640 steps)
+u 14 | 143,360 steps | lr 5.1e-05 | 24.4 sps | r -0.00401 | ev 0.951 | ent -234.11 | clip 0.151 | overrides/1k 0.0 | log_std z [-2.501, -2.499, -2.495]
+   EPISODE C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\sims\corrected\smart_buildings\training_scenarios\building_gen_004/atlanta_g2 score 0.01017 (8640 steps)
+   EPISODE C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\sims\corrected\smart_buildings\training_scenarios\building_gen_005/denver_g4 score 0.00539 (8640 steps)
+   EPISODE building_train_1/fairbanks_1 score 0.05330 (8640 steps)
+u 15 | 153,600 steps | lr 4.9e-05 | 23.7 sps | r -0.00334 | ev 0.977 | ent -249.40 | clip 0.137 | overrides/1k 0.0 | log_std z [-2.501, -2.498, -2.495]
+u 16 | 163,840 steps | lr 4.7e-05 | 25.3 sps | r -0.00545 | ev 0.987 | ent -230.30 | clip 0.142 | overrides/1k 0.0 | log_std z [-2.501, -2.498, -2.495]
+   EPISODE building_train_2/fairbanks_2 score 0.01551 (8640 steps)
+u 17 | 174,080 steps | lr 4.5e-05 | 25.3 sps | r -0.00371 | ev 0.982 | ent -227.95 | clip 0.129 | overrides/1k 0.0 | log_std z [-2.501, -2.499, -2.495]
+   EPISODE building_train_4/singapore_3 score 0.00993 (8640 steps)
+u 18 | 184,320 steps | lr 4.3e-05 | 24.0 sps | r -0.00304 | ev 0.968 | ent -237.82 | clip 0.141 | overrides/1k 0.0 | log_std z [-2.501, -2.499, -2.494]
+   EPISODE C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\sims\corrected\smart_buildings\training_scenarios\building_gen_014/atlanta_g6 score 0.00408 (8640 steps)
+   EPISODE building_train_2/phoenix_6 score 0.01041 (8640 steps)
+   EPISODE building_train_4/denver_2 score 0.00756 (8640 steps)
+u 19 | 194,560 steps | lr 4.1e-05 | 23.9 sps | r -0.00342 | ev 0.969 | ent -243.99 | clip 0.148 | overrides/1k 0.0 | log_std z [-2.502, -2.5, -2.494]
+   EPISODE C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\sims\corrected\smart_buildings\training_scenarios\building_gen_011/fairbanks_g0 score 0.03599 (8640 steps)
+u 20 | 204,800 steps | lr 3.9e-05 | 23.0 sps | r -0.00289 | ev 0.981 | ent -255.63 | clip 0.115 | overrides/1k 0.0 | log_std z [-2.502, -2.502, -2.494]
+u 21 | 215,040 steps | lr 3.7e-05 | 20.6 sps | r -0.00371 | ev 0.969 | ent -268.73 | clip 0.143 | overrides/1k 0.0 | log_std z [-2.502, -2.501, -2.494]
+   EPISODE C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\sims\corrected\smart_buildings\training_scenarios\building_gen_005/atlanta_g6 score 0.00601 (8640 steps)
+u 22 | 225,280 steps | lr 3.5e-05 | 12.3 sps | r -0.00280 | ev 0.969 | ent -280.97 | clip 0.111 | overrides/1k 0.0 | log_std z [-2.503, -2.501, -2.494]
+   EPISODE C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\sims\corrected\smart_buildings\training_scenarios\building_gen_006/singapore_g4 score 0.01134 (8640 steps)
+u 23 | 235,520 steps | lr 3.3e-05 | 13.2 sps | r -0.00273 | ev 0.956 | ent -286.76 | clip 0.099 | overrides/1k 0.0 | log_std z [-2.504, -2.5, -2.494]
+   EPISODE C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\sims\corrected\smart_buildings\training_scenarios\building_gen_002/phoenix_g4 score 0.01433 (8640 steps)
+   EPISODE C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\sims\corrected\smart_buildings\training_scenarios\building_gen_010/atlanta_g0 score 0.00442 (8640 steps)
+u 24 | 245,760 steps | lr 3.1e-05 | 11.1 sps | r -0.00291 | ev 0.964 | ent -259.28 | clip 0.092 | overrides/1k 0.0 | log_std z [-2.504, -2.5, -2.495]
+   EPISODE C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\sims\corrected\smart_buildings\training_scenarios\building_gen_013/phoenix_g4 score 0.01217 (8640 steps)
+RESUMED C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\runs\alexft\root\data\skynet\apex_paired\latest.pt: update 20, 204,800 steps, cursors [4, 5, 4, 4, 4], next eval at 200,000; the rollout in flight and each worker's position inside its scenario are NOT restored (restart at day 0)
+generated scenarios: 64 (building_gen_000/atlanta_g4, building_gen_000/denver_g2, building_gen_000/fairbanks_g0, building_gen_000/phoenix_g6, building_gen_001/atlanta_g0, building_gen_001/denver_g6, building_gen_001/fairbanks_g4, building_gen_001/singapore_g2, building_gen_002/denver_g2, building_gen_002/fairbanks_g0, building_gen_002/phoenix_g4, building_gen_002/singapore_g6, building_gen_003/atlanta_g6, building_gen_003/fairbanks_g4, building_gen_003/phoenix_g0, building_gen_003/singapore_g2, building_gen_004/atlanta_g2, building_gen_004/denver_g0, building_gen_004/phoenix_g4, building_gen_004/singapore_g6, building_gen_005/atlanta_g6, building_gen_005/denver_g4, building_gen_005/fairbanks_g2, building_gen_005/phoenix_g0, building_gen_006/atlanta_g2, building_gen_006/denver_g0, building_gen_006/fairbanks_g6, building_gen_006/singapore_g4, building_gen_007/denver_g4, building_gen_007/fairbanks_g2, building_gen_007/phoenix_g6, building_gen_007/singapore_g0, building_gen_008/atlanta_g0, building_gen_008/fairbanks_g6, building_gen_008/phoenix_g2, building_gen_008/singapore_g4, building_gen_009/atlanta_g4, building_gen_009/denver_g2, building_gen_009/phoenix_g6, building_gen_009/singapore_g0, building_gen_010/atlanta_g0, building_gen_010/denver_g6, building_gen_010/fairbanks_g4, building_gen_010/phoenix_g2, building_gen_011/atlanta_g4, building_gen_011/denver_g2, building_gen_011/fairbanks_g0, building_gen_011/singapore_g6, building_gen_012/denver_g6, building_gen_012/fairbanks_g4, building_gen_012/phoenix_g0, building_gen_012/singapore_g2, building_gen_013/atlanta_g2, building_gen_013/fairbanks_g0, building_gen_013/phoenix_g4, building_gen_013/singapore_g6, building_gen_014/atlanta_g6, building_gen_014/denver_g4, building_gen_014/phoenix_g0, building_gen_014/singapore_g2, building_gen_015/atlanta_g2, building_gen_015/denver_g0, building_gen_015/fairbanks_g6, building_gen_015/phoenix_g4)
+run apex_paired | 177,173 params | scale 1.0 | workers 5: w0 18 scen ; w1 18 scen ; w2 18 scen ; w3 18 scen ; w4 17 scen
+base params {'controller': 'apex', 'bill': 'honest'}
+Process SpawnProcess-3:
+Process SpawnProcess-2:
+Process SpawnProcess-4:
+Traceback (most recent call last):
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "C:\Users\admin\AppData\Local\Programs\Python\Python312\Lib\multiprocessing\process.py", line 314, in _bootstrap
+    self.run()
+  File "C:\Users\admin\AppData\Local\Programs\Python\Python312\Lib\multiprocessing\process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\runs\alexft\root\skynet\env.py", line 126, in _worker
+    conn.send(rollout(arg))
+              ^^^^^^^^^^^^
+  File "C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\runs\alexft\root\skynet\env.py", line 104, in rollout
+    nf, r, done, info = step((act[0], act[1], act[2], scale))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\runs\alexft\root\skynet\env.py", line 75, in step
+    sf = state["sfloor"]; state["sobs"], sr, *_ = state["senv"].step(sf.finish(*sf.propose(state["sobs"])))
+                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\sims\corrected\smart_buildings\smart_control\environment\environment.py", line 1715, in step
+    self.building.wait_time()
+  File "C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\sims\corrected\smart_buildings\smart_control\simulator\simulator_building.py", line 288, in wait_time
+    self.simulator.execute_step_sim()
+  File "C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\sims\corrected\smart_buildings\smart_control\simulator\simulator_flexible_floor_plan.py", line 471, in execute_step_sim
+    self.finite_differences_timestep(
+  File "C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\sims\corrected\smart_buildings\smart_control\simulator\simulator.py", line 119, in finite_differences_timestep
+    self.building.temp = self._solver.solve(
+                         ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\sims\corrected\smart_buildings\smart_control\simulator\finite_difference_solver.py", line 1008, in solve
+    self._capacitance_rate
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 1.16 MiB for an array with shape (151632,) and data type float64
+  File "C:\Users\admin\AppData\Local\Programs\Python\Python312\Lib\multiprocessing\process.py", line 314, in _bootstrap
+    self.run()
+  File "C:\Users\admin\AppData\Local\Programs\Python\Python312\Lib\multiprocessing\process.py", line 314, in _bootstrap
+    self.run()
+  File "C:\Users\admin\AppData\Local\Programs\Python\Python312\Lib\multiprocessing\process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\runs\alexft\root\skynet\env.py", line 126, in _worker
+    conn.send(rollout(arg))
+              ^^^^^^^^^^^^
+  File "C:\Users\admin\AppData\Local\Programs\Python\Python312\Lib\multiprocessing\process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\runs\alexft\root\skynet\env.py", line 104, in rollout
+    nf, r, done, info = step((act[0], act[1], act[2], scale))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\runs\alexft\root\skynet\env.py", line 126, in _worker
+    conn.send(rollout(arg))
+              ^^^^^^^^^^^^
+  File "C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\runs\alexft\root\skynet\env.py", line 75, in step
+    sf = state["sfloor"]; state["sobs"], sr, *_ = state["senv"].step(sf.finish(*sf.propose(state["sobs"])))
+                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\sims\corrected\smart_buildings\smart_control\environment\environment.py", line 1715, in step
+    self.building.wait_time()
+  File "C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\sims\corrected\smart_buildings\smart_control\simulator\simulator_building.py", line 288, in wait_time
+    self.simulator.execute_step_sim()
+  File "C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\runs\alexft\root\skynet\env.py", line 104, in rollout
+    nf, r, done, info = step((act[0], act[1], act[2], scale))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\sims\corrected\smart_buildings\smart_control\simulator\simulator_flexible_floor_plan.py", line 471, in execute_step_sim
+    self.finite_differences_timestep(
+  File "C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\sims\corrected\smart_buildings\smart_control\simulator\simulator.py", line 119, in finite_differences_timestep
+    self.building.temp = self._solver.solve(
+                         ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\runs\alexft\root\skynet\env.py", line 75, in step
+    sf = state["sfloor"]; state["sobs"], sr, *_ = state["senv"].step(sf.finish(*sf.propose(state["sobs"])))
+                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\sims\corrected\smart_buildings\smart_control\simulator\finite_difference_solver.py", line 1015, in solve
+    solved = factorization.solve(forcing)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\sims\corrected\smart_buildings\smart_control\environment\environment.py", line 1715, in step
+    self.building.wait_time()
+  File "C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\sims\corrected\smart_buildings\smart_control\simulator\simulator_building.py", line 288, in wait_time
+    self.simulator.execute_step_sim()
+  File "C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\sims\corrected\smart_buildings\smart_control\simulator\simulator_flexible_floor_plan.py", line 471, in execute_step_sim
+    self.finite_differences_timestep(
+  File "C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\sims\corrected\smart_buildings\smart_control\simulator\simulator.py", line 119, in finite_differences_timestep
+    self.building.temp = self._solver.solve(
+                         ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\sims\corrected\smart_buildings\smart_control\simulator\finite_difference_solver.py", line 1017, in solve
+    solved = self._add_air_side(
+             ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\sims\corrected\smart_buildings\smart_control\simulator\finite_difference_solver.py", line 1103, in _add_air_side
+    return uncoupled + factorization.solve(self._applied @ power)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: SUPERLU_MALLOC failed for buf in doubleMalloc()
+ at line 693 in file ../scipy/sparse/linalg/_dsolve/SuperLU/SRC/dmemory.c
+
+RuntimeError: SUPERLU_MALLOC failed for buf in doubleCalloc()
+ at line 705 in file ../scipy/sparse/linalg/_dsolve/SuperLU/SRC/dmemory.c
+
+Traceback (most recent call last):
+  File "C:\Users\admin\AppData\Local\Programs\Python\Python312\Lib\multiprocessing\connection.py", line 317, in _recv_bytes
+    ov, err = _winapi.ReadFile(self._handle, bsize,
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [WinError 109] The pipe has been ended
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\rl\alexft_train.py", line 54, in <module>
+    main()
+  File "C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\rl\alexft_train.py", line 50, in main
+    st.main()
+  File "C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\runs\alexft\root\skynet_train.py", line 162, in main
+    res = W.rollout({k: v.detach().clone() for k, v in net.state_dict().items()}, net.cfg, a.n_steps * a.workers, a.scale, a.hold, seeds)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\runs\alexft\root\skynet\env.py", line 155, in rollout
+    return [c.recv() for c in self.conns]
+            ^^^^^^^^
+  File "C:\Users\admin\AppData\Local\Programs\Python\Python312\Lib\multiprocessing\connection.py", line 250, in recv
+    buf = self._recv_bytes()
+          ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\admin\AppData\Local\Programs\Python\Python312\Lib\multiprocessing\connection.py", line 337, in _recv_bytes
+    raise EOFError
+EOFError

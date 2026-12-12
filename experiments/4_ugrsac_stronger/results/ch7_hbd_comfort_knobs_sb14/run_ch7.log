@@ -1,0 +1,92 @@
+[ch7] queued Wed Dec  9 23:06:50 SEAST 2026
+[ch7] waiting for RAM: 1 GB free, need 3.0 (23:06)
+[ch7] queued Wed Dec  9 23:08:46 SEAST 2026
+[ch7] waiting for RAM: 0.6 GB free, need 3.0 (23:08)
+[ch7] waiting for RAM: 1 GB free, need 3.0 (23:19)
+[ch7] waiting for RAM: 0.7 GB free, need 3.0 (23:30)
+[ch7] start Wed Dec  9 23:32:20 SEAST 2026 with 3 GB free
+[train] sac on base hbd: 8000 decisions, 2 envs, v2: new scenario every 2 days -> C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\runs\rlstudy\ch7_hbdknobs\sac_s0
+[train] warm-up: first 1000 decisions play u = 0 (the base)
+[train] 800/8000 decisions  17.9 min  training score x100 (last 32 days, with exploration) 0.405
+[train] 1600/8000 decisions  42.2 min  training score x100 (last 50 days, with exploration) 0.478
+[train] checkpoint ckpt_002000.zip  2000 steps  53.1 min
+[train] 2400/8000 decisions  63.8 min  training score x100 (last 50 days, with exploration) 0.591
+[train] 3200/8000 decisions  88.3 min  training score x100 (last 50 days, with exploration) 0.472
+[train] 4000/8000 decisions  106.4 min  training score x100 (last 50 days, with exploration) 0.395
+[train] checkpoint ckpt_004000.zip  4000 steps  106.4 min
+[train] 4800/8000 decisions  125.8 min  training score x100 (last 50 days, with exploration) 0.469
+[train] 5600/8000 decisions  147.2 min  training score x100 (last 50 days, with exploration) 0.594
+[train] checkpoint ckpt_006000.zip  6000 steps  157.0 min
+[train] 6400/8000 decisions  165.2 min  training score x100 (last 50 days, with exploration) 0.500
+[train] 7200/8000 decisions  179.9 min  training score x100 (last 50 days, with exploration) 0.377
+[train] 8000/8000 decisions  198.8 min  training score x100 (last 50 days, with exploration) 0.424
+[train] checkpoint ckpt_008000.zip  8000 steps  198.8 min
+[train] done in 198.9 min
+[eval]           zero building_hold_000/fairbanks_g1     score 0.01843  (192s)
+[eval]           zero building_hold_003/fairbanks_g1     score 0.02251  (231s)
+[eval]           zero building_hold_003/minneapolis_g1   score 0.00745  (231s)
+[eval]           zero building_hold_000/minneapolis_g1   score 0.00639  (193s)
+[eval]           zero building_hold_007/singapore_g1     score 0.00640  (198s)
+[eval]           zero building_hold_003/phoenix_g5       score 0.00902  (225s)
+[eval] 6 runs in 11.8 min
+[eval]          s2000 building_hold_000/fairbanks_g1     score 0.01843  (203s)
+[eval]          s2000 building_hold_003/fairbanks_g1     score 0.02246  (243s)
+[eval]          s2000 building_hold_000/minneapolis_g1   score 0.00638  (201s)
+[eval]          s2000 building_hold_003/minneapolis_g1   score 0.00742  (241s)
+[eval]          s2000 building_hold_007/singapore_g1     score 0.00641  (211s)
+[eval]          s2000 building_hold_003/phoenix_g5       score 0.00903  (241s)
+[eval]          s4000 building_hold_000/fairbanks_g1     score 0.01880  (197s)
+[eval]          s4000 building_hold_003/fairbanks_g1     score 0.02317  (234s)
+[eval]          s4000 building_hold_000/minneapolis_g1   score 0.00642  (200s)
+[eval]          s4000 building_hold_003/minneapolis_g1   score 0.00747  (236s)
+[eval]          s4000 building_hold_007/singapore_g1     score 0.00647  (201s)
+[eval]          s4000 building_hold_003/phoenix_g5       score 0.00911  (232s)
+[eval]          s6000 building_hold_003/fairbanks_g1     score 0.02265  (237s)
+[eval]          s6000 building_hold_000/fairbanks_g1     score 0.01855  (195s)
+[eval]          s6000 building_hold_000/minneapolis_g1   score 0.00642  (193s)
+[eval]          s6000 building_hold_003/minneapolis_g1   score 0.00747  (232s)
+[eval]          s6000 building_hold_007/singapore_g1     score 0.00647  (201s)
+[eval]          s6000 building_hold_003/phoenix_g5       score 0.00911  (235s)
+[eval]          s8000 building_hold_003/fairbanks_g1     score 0.02264  (233s)
+[eval]          s8000 building_hold_000/fairbanks_g1     score 0.01898  (193s)
+[eval]          s8000 building_hold_000/minneapolis_g1   score 0.00639  (200s)
+[eval]          s8000 building_hold_003/minneapolis_g1   score 0.00742  (240s)
+[eval]          s8000 building_hold_007/singapore_g1     score 0.00644  (208s)
+[eval]          s8000 building_hold_003/phoenix_g5       score 0.00899  (238s)
+[eval] 24 runs in 49.1 min
+[eval] sac_s0 @ 2000 decisions: +0.10% vs base hbd (score 0.01169 vs 0.01170)
+[eval] sac_s0 @ 4000 decisions: -1.77% vs base hbd (score 0.01191 vs 0.01170)
+[eval] sac_s0 @ 6000 decisions: -0.67% vs base hbd (score 0.01178 vs 0.01170)
+[eval] sac_s0 @ 8000 decisions: -0.95% vs base hbd (score 0.01181 vs 0.01170)
+[eval]           zero building_train_8/denver_6          score 0.00346  (101s)
+[eval]           zero building_train_8/atlanta_1         score 0.00183  (101s)
+[eval]           zero building_train_8/fairbanks_8       score 0.01339  (113s)
+[eval]           zero building_train_8/phoenix_4         score 0.00839  (114s)
+[eval]           zero building_train_8/singapore_7       score 0.00532  (151s)
+[eval] 5 runs in 6.7 min
+[eval]          s2000 building_train_8/atlanta_1         score 0.00183  (155s)
+[eval]          s2000 building_train_8/denver_6          score 0.00348  (156s)
+[eval]          s2000 building_train_8/phoenix_4         score 0.00843  (130s)
+[eval]          s2000 building_train_8/fairbanks_8       score 0.01343  (131s)
+[eval]          s4000 building_train_8/atlanta_1         score 0.00184  (75s)
+[eval]          s2000 building_train_8/singapore_7       score 0.00533  (76s)
+[eval]          s4000 building_train_8/denver_6          score 0.00353  (86s)
+[eval]          s4000 building_train_8/fairbanks_8       score 0.01343  (86s)
+[eval]          s4000 building_train_8/singapore_7       score 0.00539  (92s)
+[eval]          s4000 building_train_8/phoenix_4         score 0.00856  (93s)
+[eval]          s6000 building_train_8/atlanta_1         score 0.00184  (92s)
+[eval]          s6000 building_train_8/denver_6          score 0.00352  (92s)
+[eval]          s6000 building_train_8/fairbanks_8       score 0.01340  (93s)
+[eval]          s6000 building_train_8/phoenix_4         score 0.00854  (94s)
+[eval]          s6000 building_train_8/singapore_7       score 0.00539  (92s)
+[eval]          s8000 building_train_8/atlanta_1         score 0.00184  (92s)
+[eval]          s8000 building_train_8/denver_6          score 0.00349  (94s)
+[eval]          s8000 building_train_8/fairbanks_8       score 0.01343  (94s)
+[eval]          s8000 building_train_8/phoenix_4         score 0.00851  (95s)
+[eval]          s8000 building_train_8/singapore_7       score 0.00534  (95s)
+[eval] 20 runs in 19.6 min
+[eval] sac_s0 @ 2000 decisions: -0.33% vs base hbd (score 0.00650 vs 0.00648)
+[eval] sac_s0 @ 4000 decisions: -1.13% vs base hbd (score 0.00655 vs 0.00648)
+[eval] sac_s0 @ 6000 decisions: -0.97% vs base hbd (score 0.00654 vs 0.00648)
+[eval] sac_s0 @ 8000 decisions: -0.67% vs base hbd (score 0.00652 vs 0.00648)
+[ch7] ALL DONE Thu Dec 10 04:18:40 SEAST 2026

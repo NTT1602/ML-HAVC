@@ -1,0 +1,30 @@
+[
+ {
+  "path": "runs\\rlstudy\\dir1_ugr\\s1_ugr_5bldg_s1\\ckpt_004000.zip",
+  "steps": 4000,
+  "minutes": 32.16161117553711,
+  "sigma_75": 3.0069,
+  "sigma_scale": 2.8109
+ },
+ {
+  "path": "runs\\rlstudy\\dir1_ugr\\s1_ugr_5bldg_s1\\ckpt_008000.zip",
+  "steps": 8000,
+  "minutes": 61.53679163058599,
+  "sigma_75": 3.0725,
+  "sigma_scale": 2.641
+ },
+ {
+  "path": "runs\\rlstudy\\dir1_ugr\\s1_ugr_5bldg_s1\\ckpt_012000.zip",
+  "steps": 12000,
+  "minutes": 81.24262814124425,
+  "sigma_75": 2.9923,
+  "sigma_scale": 2.3762
+ },
+ {
+  "path": "runs\\rlstudy\\dir1_ugr\\s1_ugr_5bldg_s1\\ckpt_016000.zip",
+  "steps": 16000,
+  "minutes": 109.69489770730337,
+  "sigma_75": 2.9447,
+  "sigma_scale": 2.2877
+ }
+]

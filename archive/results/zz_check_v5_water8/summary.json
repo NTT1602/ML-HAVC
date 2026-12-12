@@ -1,0 +1,67 @@
+{
+  "tag": "zz_check_v5_water8",
+  "policy": "policies.ctrl_x_fixed:CtrlXFixed",
+  "policy_labels": [
+    "policies.ctrl_x_fixed:CtrlXFixed"
+  ],
+  "params": {
+    "fixed_water_K": -8.0
+  },
+  "sim": "corrected",
+  "steps": 288,
+  "start_offset_days": 0,
+  "occupancy_seed": null,
+  "oracle": [],
+  "oracle_horizon": null,
+  "oracle_file": null,
+  "oracle_record": null,
+  "components_mode": "parity",
+  "cenv_components": [],
+  "fast": true,
+  "out_dir": "C:\\Users\\admin\\Documents\\sb2026\\reference\\sb26-stop-heating\\results\\zz_check_v5_water8",
+  "leaderboard_score": 0.002621809873744496,
+  "mean_abs_total_reward_per_step": 0.002621809873744496,
+  "mean_total_reward": -0.7550812436384149,
+  "mean_per_step_reward": -0.002621809873744496,
+  "n_scenarios": 1,
+  "n_failed": 0,
+  "sum_comfort_all": 0.0,
+  "sum_energy_all": -0.22642250831495978,
+  "sum_carbon_all": -0.5286587370988352,
+  "by_weather": {
+    "fairbanks_1": {
+      "n_scenarios": 1,
+      "leaderboard_score": 0.002621809873744496,
+      "mean_total_reward": -0.7550812436384149,
+      "mean_per_step_reward": -0.002621809873744496
+    }
+  },
+  "by_building": {
+    "building_train_1": {
+      "n_scenarios": 1,
+      "leaderboard_score": 0.002621809873744496,
+      "mean_total_reward": -0.7550812436384149,
+      "mean_per_step_reward": -0.002621809873744496
+    }
+  },
+  "timing": {
+    "wall_seconds_total": 53.766277551651,
+    "cpu_seconds_total": 49.21875,
+    "wall_seconds_sum_scenarios": 53.67966675758362,
+    "mean_cpu_seconds_per_scenario": 49.21875,
+    "steps_per_second_cpu": 5.851428571428571,
+    "steps_per_second_step_cpu": 10.605293440736478
+  },
+  "scenarios": [
+    {
+      "scenario": "building_train_1/fairbanks_1",
+      "steps": 288,
+      "total_reward": -0.7550812436384149,
+      "mean_per_step_reward": -0.002621809873744496,
+      "cpu_seconds": 49.21875,
+      "wall_seconds": 53.67966675758362,
+      "steps_per_second_cpu": 5.851428571428571
+    }
+  ],
+  "failures": []
+}

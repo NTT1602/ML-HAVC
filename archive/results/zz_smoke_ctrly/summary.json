@@ -1,0 +1,70 @@
+{
+  "tag": "zz_smoke_ctrly",
+  "policy": "policies.ctrl_y:CtrlY",
+  "policy_labels": [
+    "policies.ctrl_y:CtrlY"
+  ],
+  "params": {
+    "y_mode": "start",
+    "y_post": "ramp",
+    "y_safety": 0.7,
+    "y_slack_hours": 0.0
+  },
+  "sim": "corrected",
+  "steps": 288,
+  "start_offset_days": 0,
+  "occupancy_seed": null,
+  "oracle": [],
+  "oracle_horizon": null,
+  "oracle_file": null,
+  "oracle_record": null,
+  "components_mode": "parity",
+  "cenv_components": [],
+  "fast": true,
+  "out_dir": "C:\\Users\\admin\\Documents\\sb2026\\reference\\sb26-stop-heating\\results\\zz_smoke_ctrly",
+  "leaderboard_score": 0.013794023372876532,
+  "mean_abs_total_reward_per_step": 0.013794023372876532,
+  "mean_total_reward": -3.9726787313884415,
+  "mean_per_step_reward": -0.013794023372876532,
+  "n_scenarios": 1,
+  "n_failed": 0,
+  "sum_comfort_all": -0.011326904299930884,
+  "sum_energy_all": -1.1415793832999372,
+  "sum_carbon_all": -2.819772517707272,
+  "by_weather": {
+    "fairbanks_g1": {
+      "n_scenarios": 1,
+      "leaderboard_score": 0.013794023372876532,
+      "mean_total_reward": -3.9726787313884415,
+      "mean_per_step_reward": -0.013794023372876532
+    }
+  },
+  "by_building": {
+    "building_hold_000": {
+      "n_scenarios": 1,
+      "leaderboard_score": 0.013794023372876532,
+      "mean_total_reward": -3.9726787313884415,
+      "mean_per_step_reward": -0.013794023372876532
+    }
+  },
+  "timing": {
+    "wall_seconds_total": 34.15444493293762,
+    "cpu_seconds_total": 18.125,
+    "wall_seconds_sum_scenarios": 34.108694314956665,
+    "mean_cpu_seconds_per_scenario": 18.125,
+    "steps_per_second_cpu": 15.889655172413793,
+    "steps_per_second_step_cpu": 29.35031847133758
+  },
+  "scenarios": [
+    {
+      "scenario": "building_hold_000/fairbanks_g1",
+      "steps": 288,
+      "total_reward": -3.9726787313884415,
+      "mean_per_step_reward": -0.013794023372876532,
+      "cpu_seconds": 18.125,
+      "wall_seconds": 34.108694314956665,
+      "steps_per_second_cpu": 15.889655172413793
+    }
+  ],
+  "failures": []
+}

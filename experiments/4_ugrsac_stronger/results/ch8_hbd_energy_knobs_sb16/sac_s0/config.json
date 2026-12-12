@@ -1,0 +1,18 @@
+{
+ "base": "hbd_e",
+ "algo": "sac",
+ "steps": 8000,
+ "n_envs": 2,
+ "seed": 0,
+ "ckpts": 4,
+ "out": "runs/rlstudy/ch8_energyknobs/sac_s0",
+ "resample_days": 2,
+ "comfort_budget": 0.0,
+ "lambda_eta": 0.1,
+ "lambda_max": 20.0,
+ "prefill": 1000,
+ "bc_alpha": 0.0,
+ "context": true,
+ "hold_b8": true,
+ "note": "chapter 8: SAC on HBD energy knobs + building context"
+}

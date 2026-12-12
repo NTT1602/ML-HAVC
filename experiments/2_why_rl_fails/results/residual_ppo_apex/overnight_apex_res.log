@@ -1,0 +1,15 @@
+2026-12-07 19:21:44 train: C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\rl\alexft_train.py --run apex_res --steps 600000 --workers 6 --base apex --init C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\runs\alexft\init_ft258k_zerohead.pt --snap-every 150000
+2026-12-07 22:40:47 train: C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\rl\alexft_train.py --run apex_res --steps 600000 --workers 6 --base apex --init C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\runs\alexft\init_ft258k_zerohead.pt --snap-every 150000 --resume
+2026-12-08 05:42:25 train exit 0
+2026-12-08 05:42:25 eval apexres_159744
+2026-12-08 06:13:37 eval b8_apexres_159744
+2026-12-08 06:28:18 eval apexres_172032
+2026-12-08 07:02:07 eval b8_apexres_172032
+2026-12-08 07:16:23 eval apexres_307200
+2026-12-08 07:49:44 eval b8_apexres_307200
+2026-12-08 08:04:27 eval apexres_454656
+2026-12-08 08:32:58 eval b8_apexres_454656
+2026-12-08 08:41:24 eval apexres_602112
+2026-12-08 08:54:50 eval b8_apexres_602112
+2026-12-08 08:58:53 eval apexres_final
+2026-12-08 09:05:16 eval b8_apexres_final

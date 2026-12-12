@@ -1,0 +1,54 @@
+[ch8] queued Wed Dec  9 23:48:41 SEAST 2026
+[ch8] re-queued 03:40 via runs/rlstudy/night_driver.sh (after ch7 packaging)
+[ch8] queued Thu Dec 10 04:22:42 SEAST 2026
+[ch8] chapter 7 finished 04:22
+[ch8] waiting for RAM: 0.1 GB free, need 3.0 (04:22)
+[ch8] waiting for RAM: 0.4 GB free, need 3.0 (04:33)
+[ch8] waiting for RAM: 0.4 GB free, need 3.0 (04:43)
+[ch8] waiting for RAM: 0.3 GB free, need 3.0 (04:53)
+[ch8] waiting for RAM: 0 GB free, need 3.0 (05:03)
+[ch8] waiting for RAM: 1.1 GB free, need 3.0 (05:14)
+[ch8] waiting for RAM: 0.3 GB free, need 3.0 (05:24)
+[ch8] waiting for RAM: 1.5 GB free, need 3.0 (05:34)
+[ch8] waiting for RAM: 0.3 GB free, need 3.0 (05:44)
+[ch8] waiting for RAM: 0.5 GB free, need 3.0 (05:55)
+[ch8] waiting for RAM: 1.4 GB free, need 3.0 (06:05)
+[ch8] waiting for RAM: 0.8 GB free, need 3.0 (06:15)
+[ch8] waiting for RAM: 0.4 GB free, need 3.0 (06:25)
+[ch8] waiting for RAM: 1.4 GB free, need 3.0 (06:36)
+[ch8] waiting for RAM: 1.5 GB free, need 3.0 (06:46)
+[ch8] waiting for RAM: 1.1 GB free, need 3.0 (06:56)
+[ch8] waiting for RAM: 2.5 GB free, need 3.0 (07:06)
+[ch8] waiting for RAM: 2.4 GB free, need 3.0 (07:17)
+[ch8] waiting for RAM: 2.5 GB free, need 3.0 (07:27)
+[ch8] waiting for RAM: 2.4 GB free, need 3.0 (07:37)
+[ch8] waiting for RAM: 2.5 GB free, need 3.0 (07:47)
+[ch8] waiting for RAM: 2.5 GB free, need 3.0 (07:57)
+[ch8] waiting for RAM: 2.5 GB free, need 3.0 (08:07)
+[ch8] waiting for RAM: 2.5 GB free, need 3.0 (08:17)
+[ch8] waiting for RAM: 2.2 GB free, need 3.0 (08:27)
+[ch8] waiting for RAM: 2.5 GB free, need 3.0 (08:38)
+[ch8] waiting for RAM: 2.5 GB free, need 3.0 (08:48)
+[ch8] waiting for RAM: 2.3 GB free, need 3.0 (08:58)
+[ch8] waiting for RAM: 2.9 GB free, need 3.0 (09:08)
+[ch8] waiting for RAM: 2.7 GB free, need 3.0 (09:18)
+[ch8] start Thu Dec 10 09:20:46 SEAST 2026 with 3.4 GB free
+[identity] building_hold_003/fairbanks_g1 (offset=2d, 288 steps, 71.6s): act_diff_steps=0, worst_cont=0.000e+00 -> IDENTICAL
+[hooks] building_hold_003/fairbanks_g1 (offset=2d, 288 steps): changed steps price=0, margin=173, lead=0
+[ch8] reference hbd_e_d7.json <- hbd_d7.json
+[ch8] reference hbd_e_d7_b8.json <- hbd_d7_b8.json
+[train] sac on base hbd_e: 8000 decisions, 2 envs, v2: new scenario every 2 days -> C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\runs\rlstudy\ch8_energyknobs\sac_s0
+[train] warm-up: first 1000 decisions play u = 0 (the base)
+[ch8] training FAILED
+[ch8] training STOPPED by hand 09:23: hook check showed ELECTRIC_WEIGHT and SETBACK_COLD changed 0/288 steps on fairbanks_g1; checking knob ranges before restarting
+[ch8] restarted 09:27 with u2 = HOT_WATER_IDLE + 3 u2 (setback knob never changed an action, see knob_activity.log)
+[ch8] queued Thu Dec 10 09:27:49 SEAST 2026
+[ch8] chapter 7 finished 09:27
+[ch8] waiting for RAM: 2.9 GB free, need 3.0 (09:27)
+[ch8] start Thu Dec 10 09:30:52 SEAST 2026 with 3 GB free
+[identity] building_hold_003/fairbanks_g1 (offset=2d, 288 steps, 20.5s): act_diff_steps=0, worst_cont=0.000e+00 -> IDENTICAL
+[hooks] building_hold_003/fairbanks_g1 (offset=2d, 288 steps): changed steps price=0, margin=173, lead=107
+[train] sac on base hbd_e: 8000 decisions, 2 envs, v2: new scenario every 2 days -> C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\runs\rlstudy\ch8_energyknobs\sac_s0
+[train] warm-up: first 1000 decisions play u = 0 (the base)
+[train] 800/8000 decisions  4.8 min  training score x100 (last 32 days, with exploration) 0.405
+[ch8] STOPPED by user request 09:43 during training (no result)

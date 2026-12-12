@@ -1,0 +1,523 @@
+{
+ "windows": 24,
+ "score": 0.029454424396948384,
+ "base_score": 0.024763504947382383,
+ "comfort": 0.017491646455332726,
+ "base_comfort": 0.013637379715619014,
+ "energy": 0.008906521423777939,
+ "base_energy": 0.006773840879947284,
+ "carbon": 0.0030562573758749108,
+ "base_carbon": 0.00435228505566069,
+ "pct": -18.94287363413737,
+ "by_climate": {
+  "atlanta": {
+   "windows": 3,
+   "pct": -30.507923162400058
+  },
+  "denver": {
+   "windows": 2,
+   "pct": -92.54501363521787
+  },
+  "fairbanks": {
+   "windows": 4,
+   "pct": 44.90882193362279
+  },
+  "phoenix": {
+   "windows": 8,
+   "pct": -41.51214134746052
+  },
+  "singapore": {
+   "windows": 7,
+   "pct": -35.61924240171515
+  }
+ },
+ "u_mean": [
+  -0.6134628978454405,
+  -0.10035623434103198,
+  -0.004670995856738756
+ ],
+ "run": "runs/rlstudy/story/ch3_constraint/sac_s0",
+ "rows": [
+  {
+   "base": "pid",
+   "sid": "building_gen_001/fairbanks_g4",
+   "offset": 7,
+   "days": 2,
+   "steps": 576,
+   "reward": -13.15284160504234,
+   "comfort": -13.083878102754657,
+   "energy": -0.05650103338786076,
+   "carbon": -0.01246296079133858,
+   "score": 0.02283479445319851,
+   "wall": 63.01964521408081,
+   "load": 15.342972755432129,
+   "u_mean": [
+    -0.941451703508695,
+    0.05832148467501005,
+    0.23428876946369806
+   ],
+   "run": "runs/rlstudy/story/ch3_constraint/sac_s0"
+  },
+  {
+   "base": "pid",
+   "sid": "building_gen_010/phoenix_g2",
+   "offset": 23,
+   "days": 2,
+   "steps": 576,
+   "reward": -36.69695143809622,
+   "comfort": -17.811638906058167,
+   "energy": -15.351777481430618,
+   "carbon": -3.5335359920913585,
+   "score": 0.06370998513558372,
+   "wall": 149.18688249588013,
+   "load": 23.712452173233032,
+   "u_mean": [
+    -0.44540107250213623,
+    -0.17563823983073235,
+    -0.1711843435962995
+   ],
+   "run": "runs/rlstudy/story/ch3_constraint/sac_s0"
+  },
+  {
+   "base": "pid",
+   "sid": "building_train_5/phoenix_1",
+   "offset": 22,
+   "days": 2,
+   "steps": 576,
+   "reward": -13.271779218055599,
+   "comfort": -10.814241608584968,
+   "energy": -1.8123771910246316,
+   "carbon": -0.6451608908631133,
+   "score": 0.02304128336467986,
+   "wall": 95.59678983688354,
+   "load": 15.025347471237183,
+   "u_mean": [
+    -0.6891275917490324,
+    0.2132072572906812,
+    -0.360029020657142
+   ],
+   "run": "runs/rlstudy/story/ch3_constraint/sac_s0"
+  },
+  {
+   "base": "pid",
+   "sid": "building_train_7/denver_5",
+   "offset": 7,
+   "days": 2,
+   "steps": 576,
+   "reward": -12.17024711490376,
+   "comfort": -8.242438603165668,
+   "energy": -3.1110175102728226,
+   "carbon": -0.8167913290962215,
+   "score": 0.02112890124115236,
+   "wall": 42.69104623794556,
+   "load": 7.231405258178711,
+   "u_mean": [
+    -0.8118407291670641,
+    0.20601978277166685,
+    -0.044745838890473046
+   ],
+   "run": "runs/rlstudy/story/ch3_constraint/sac_s0"
+  },
+  {
+   "base": "pid",
+   "sid": "building_train_1/singapore_8",
+   "offset": 4,
+   "days": 2,
+   "steps": 576,
+   "reward": -20.346570774192514,
+   "comfort": -10.136195554327717,
+   "energy": -8.199429498627662,
+   "carbon": -2.0109462772148103,
+   "score": 0.03532390759408423,
+   "wall": 67.8276755809784,
+   "load": 18.073774814605713,
+   "u_mean": [
+    -0.4593710737923781,
+    -0.2088920809328556,
+    -0.2505154361327489
+   ],
+   "run": "runs/rlstudy/story/ch3_constraint/sac_s0"
+  },
+  {
+   "base": "pid",
+   "sid": "building_train_8/fairbanks_8",
+   "offset": 20,
+   "days": 2,
+   "steps": 576,
+   "reward": -9.947128523412175,
+   "comfort": -0.8010637124802145,
+   "energy": -2.8850116480746055,
+   "carbon": -6.261053284677015,
+   "score": 0.01726932035314614,
+   "wall": 36.339471101760864,
+   "load": 6.546973943710327,
+   "u_mean": [
+    -0.9825221076607704,
+    -0.7754509635269642,
+    0.08178694546222687
+   ],
+   "run": "runs/rlstudy/story/ch3_constraint/sac_s0"
+  },
+  {
+   "base": "pid",
+   "sid": "building_gen_000/phoenix_g6",
+   "offset": 22,
+   "days": 2,
+   "steps": 576,
+   "reward": -22.606892054187483,
+   "comfort": -22.20506319200247,
+   "energy": -0.3232222387185839,
+   "carbon": -0.07860745908174485,
+   "score": 0.039248076482964384,
+   "wall": 129.69670248031616,
+   "load": 19.58195948600769,
+   "u_mean": [
+    -0.9355467731753985,
+    0.4896158538758755,
+    -0.44687896470228833
+   ],
+   "run": "runs/rlstudy/story/ch3_constraint/sac_s0"
+  },
+  {
+   "base": "pid",
+   "sid": "building_train_4/singapore_3",
+   "offset": 6,
+   "days": 2,
+   "steps": 576,
+   "reward": -4.56276304149651,
+   "comfort": 0.0,
+   "energy": -3.6286936564106473,
+   "carbon": -0.934069445235758,
+   "score": 0.007921463613709219,
+   "wall": 88.47212076187134,
+   "load": 15.313302278518677,
+   "u_mean": [
+    -0.14350460718075433,
+    -0.28077103321750957,
+    0.4755649504562219
+   ],
+   "run": "runs/rlstudy/story/ch3_constraint/sac_s0"
+  },
+  {
+   "base": "pid",
+   "sid": "building_gen_004/atlanta_g2",
+   "offset": 21,
+   "days": 2,
+   "steps": 576,
+   "reward": -13.22776718645764,
+   "comfort": -5.898518095575653,
+   "energy": -5.940897555443793,
+   "carbon": -1.3883518599013374,
+   "score": 0.02296487358760007,
+   "wall": 64.67920970916748,
+   "load": 14.59342885017395,
+   "u_mean": [
+    -0.5280247367918491,
+    -0.3066517487168312,
+    0.021867625415325165
+   ],
+   "run": "runs/rlstudy/story/ch3_constraint/sac_s0"
+  },
+  {
+   "base": "pid",
+   "sid": "building_gen_005/atlanta_g6",
+   "offset": 6,
+   "days": 2,
+   "steps": 576,
+   "reward": -0.8608424663543701,
+   "comfort": -0.8608425005611764,
+   "energy": 0.0,
+   "carbon": 0.0,
+   "score": 0.0014945181707541149,
+   "wall": 78.10005784034729,
+   "load": 12.350135087966919,
+   "u_mean": [
+    -0.962114671866099,
+    -0.9164222131172816,
+    0.6686089982589086
+   ],
+   "run": "runs/rlstudy/story/ch3_constraint/sac_s0"
+  },
+  {
+   "base": "pid",
+   "sid": "building_gen_012/phoenix_g0",
+   "offset": 2,
+   "days": 2,
+   "steps": 576,
+   "reward": -14.05458258829458,
+   "comfort": -10.453153990282997,
+   "energy": -2.906114844201679,
+   "carbon": -0.6953141719466904,
+   "score": 0.024400316993566977,
+   "wall": 76.22591996192932,
+   "load": 10.123609066009521,
+   "u_mean": [
+    -0.6133082956075668,
+    0.08818778892358144,
+    -0.4654633117218812
+   ],
+   "run": "runs/rlstudy/story/ch3_constraint/sac_s0"
+  },
+  {
+   "base": "pid",
+   "sid": "building_gen_008/phoenix_g2",
+   "offset": 20,
+   "days": 2,
+   "steps": 576,
+   "reward": -6.305158808689157,
+   "comfort": 0.0,
+   "energy": -5.091366942540621,
+   "carbon": -1.2137919786927958,
+   "score": 0.010946456265085343,
+   "wall": 76.3537769317627,
+   "load": 14.23723840713501,
+   "u_mean": [
+    -0.2000005046526591,
+    -0.3344549549122651,
+    0.5022576389213403
+   ],
+   "run": "runs/rlstudy/story/ch3_constraint/sac_s0"
+  },
+  {
+   "base": "pid",
+   "sid": "building_train_7/phoenix_3",
+   "offset": 25,
+   "days": 2,
+   "steps": 576,
+   "reward": -51.07001803263847,
+   "comfort": -34.45849515935785,
+   "energy": -13.174389845147017,
+   "carbon": -3.437134662428082,
+   "score": 0.08866322575110847,
+   "wall": 40.4466826915741,
+   "load": 12.692140817642212,
+   "u_mean": [
+    -0.5195475096503893,
+    -0.06131643677751223,
+    -0.04129761457443237
+   ],
+   "run": "runs/rlstudy/story/ch3_constraint/sac_s0"
+  },
+  {
+   "base": "pid",
+   "sid": "building_gen_011/singapore_g6",
+   "offset": 8,
+   "days": 2,
+   "steps": 576,
+   "reward": -27.69884711128543,
+   "comfort": -17.463001264805406,
+   "energy": -8.032207881906372,
+   "carbon": -2.2036386537689534,
+   "score": 0.04808827623487054,
+   "wall": 77.85834431648254,
+   "load": 11.249891757965088,
+   "u_mean": [
+    -0.5379626850287119,
+    -0.07055152704318364,
+    -0.252647681782643
+   ],
+   "run": "runs/rlstudy/story/ch3_constraint/sac_s0"
+  },
+  {
+   "base": "pid",
+   "sid": "building_train_8/phoenix_4",
+   "offset": 20,
+   "days": 2,
+   "steps": 576,
+   "reward": -14.459659705404192,
+   "comfort": 0.0,
+   "energy": -11.351973111165284,
+   "carbon": -3.1076867650127853,
+   "score": 0.025103575877437834,
+   "wall": 30.79718852043152,
+   "load": 5.711354494094849,
+   "u_mean": [
+    -0.16273300598065057,
+    -0.3598159911731879,
+    0.5351176497836908
+   ],
+   "run": "runs/rlstudy/story/ch3_constraint/sac_s0"
+  },
+  {
+   "base": "pid",
+   "sid": "building_gen_014/denver_g4",
+   "offset": 20,
+   "days": 2,
+   "steps": 576,
+   "reward": -0.08577205523397424,
+   "comfort": -0.04373657579169965,
+   "energy": -0.033665870652095344,
+   "carbon": -0.008369611885725789,
+   "score": 0.00014890981811453862,
+   "wall": 93.39404106140137,
+   "load": 14.901183366775513,
+   "u_mean": [
+    -0.9027850267787775,
+    0.376510805139939,
+    0.3264801638821761
+   ],
+   "run": "runs/rlstudy/story/ch3_constraint/sac_s0"
+  },
+  {
+   "base": "pid",
+   "sid": "building_gen_002/singapore_g6",
+   "offset": 16,
+   "days": 2,
+   "steps": 576,
+   "reward": -27.501733407701977,
+   "comfort": -16.73993334783847,
+   "energy": -8.511350584711513,
+   "carbon": -2.2504504789781827,
+   "score": 0.047746064943927045,
+   "wall": 117.60755920410156,
+   "load": 24.56942868232727,
+   "u_mean": [
+    -0.4857748746871948,
+    -0.11688879628976186,
+    -0.13283321633934975
+   ],
+   "run": "runs/rlstudy/story/ch3_constraint/sac_s0"
+  },
+  {
+   "base": "pid",
+   "sid": "building_gen_004/singapore_g6",
+   "offset": 2,
+   "days": 2,
+   "steps": 576,
+   "reward": -27.753311355318147,
+   "comfort": -13.182825127830068,
+   "energy": -11.748937702465803,
+   "carbon": -2.821549221944098,
+   "score": 0.048182832214094,
+   "wall": 56.900768756866455,
+   "load": 8.927932500839233,
+   "u_mean": [
+    -0.5276231269041697,
+    -0.21126083160440126,
+    -0.3635767425100009
+   ],
+   "run": "runs/rlstudy/story/ch3_constraint/sac_s0"
+  },
+  {
+   "base": "pid",
+   "sid": "building_train_8/singapore_7",
+   "offset": 24,
+   "days": 2,
+   "steps": 576,
+   "reward": -27.777806058593114,
+   "comfort": -17.747637939690186,
+   "energy": -7.825418841076735,
+   "carbon": -2.2047501729344967,
+   "score": 0.04822535774061305,
+   "wall": 32.81556153297424,
+   "load": 5.688519716262817,
+   "u_mean": [
+    -0.49627939735849697,
+    -0.08092958604296048,
+    -0.21566791459918022
+   ],
+   "run": "runs/rlstudy/story/ch3_constraint/sac_s0"
+  },
+  {
+   "base": "pid",
+   "sid": "building_train_1/fairbanks_1",
+   "offset": 12,
+   "days": 2,
+   "steps": 576,
+   "reward": -22.45283327080324,
+   "comfort": -13.366562395812434,
+   "energy": -3.0799266584020346,
+   "carbon": -6.0063448800021,
+   "score": 0.038980613317366734,
+   "wall": 59.172115325927734,
+   "load": 10.298095703125,
+   "u_mean": [
+    -0.9917980767786503,
+    -0.08258129780491193,
+    -0.37810992325345677
+   ],
+   "run": "runs/rlstudy/story/ch3_constraint/sac_s0"
+  },
+  {
+   "base": "pid",
+   "sid": "building_train_2/atlanta_3",
+   "offset": 12,
+   "days": 2,
+   "steps": 576,
+   "reward": -12.733619382737288,
+   "comfort": -8.441688986649119,
+   "energy": -3.320356415923123,
+   "carbon": -0.9715744807802151,
+   "score": 0.022106978095030014,
+   "wall": 118.3437569141388,
+   "load": 20.892101049423218,
+   "u_mean": [
+    -0.24276411285003027,
+    0.0074424296617507935,
+    0.11351009209950765
+   ],
+   "run": "runs/rlstudy/story/ch3_constraint/sac_s0"
+  },
+  {
+   "base": "pid",
+   "sid": "building_gen_014/phoenix_g0",
+   "offset": 10,
+   "days": 2,
+   "steps": 576,
+   "reward": -13.137884728584368,
+   "comfort": -12.291888750399853,
+   "energy": -0.681025956122475,
+   "carbon": -0.164970545285248,
+   "score": 0.022808827653792305,
+   "wall": 101.90910029411316,
+   "load": 15.215914726257324,
+   "u_mean": [
+    -0.7582455165684223,
+    0.33107563356558484,
+    -0.5644702985882759
+   ],
+   "run": "runs/rlstudy/story/ch3_constraint/sac_s0"
+  },
+  {
+   "base": "pid",
+   "sid": "building_gen_010/fairbanks_g4",
+   "offset": 20,
+   "days": 2,
+   "steps": 576,
+   "reward": -0.15165245913522085,
+   "comfort": -0.12080627861842608,
+   "energy": -0.02476766661511051,
+   "carbon": -0.006078516255720759,
+   "score": 0.00026328551933198067,
+   "wall": 145.07151222229004,
+   "load": 23.968154191970825,
+   "u_mean": [
+    -0.919777819265922,
+    0.1293660638233026,
+    0.4728834852576256
+   ],
+   "run": "runs/rlstudy/story/ch3_constraint/sac_s0"
+  },
+  {
+   "base": "pid",
+   "sid": "building_gen_002/singapore_g6",
+   "offset": 7,
+   "days": 2,
+   "steps": 576,
+   "reward": -15.151300476796678,
+   "comfort": -7.64091050593239,
+   "energy": -6.033322027985149,
+   "carbon": -1.47706832522698,
+   "score": 0.026304341105549786,
+   "wall": 131.4587767124176,
+   "load": 20.94908905029297,
+   "u_mean": [
+    -0.4656045287847519,
+    -0.3266710229218006,
+    0.14295008778572083
+   ],
+   "run": "runs/rlstudy/story/ch3_constraint/sac_s0"
+  }
+ ],
+ "note": "final checkpoint on the chapter-3 calibration windows (training distribution), paired with the base rows of calib_pid_v2.json"
+}

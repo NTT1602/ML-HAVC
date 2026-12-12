@@ -1,0 +1,46 @@
+{
+ "tag": "apexres_454656",
+ "set": "eval6",
+ "policy": "rl",
+ "ckpt": "C:\\Users\\admin\\Documents\\sb2026\\reference\\sb26-stop-heating\\runs\\alexft\\root\\data\\skynet\\apex_res\\ckpt_454656.pt",
+ "days": 7,
+ "score": 0.012237172399026983,
+ "rows": [
+  {
+   "sid": "building_hold_000/fairbanks_g1",
+   "steps": 2016,
+   "score": 0.01922617944807017,
+   "wall": 584.3565185070038
+  },
+  {
+   "sid": "building_hold_003/fairbanks_g1",
+   "steps": 2016,
+   "score": 0.023509867172721882,
+   "wall": 650.491046667099
+  },
+  {
+   "sid": "building_hold_003/minneapolis_g1",
+   "steps": 2016,
+   "score": 0.008108871155618617,
+   "wall": 516.0706126689911
+  },
+  {
+   "sid": "building_hold_000/minneapolis_g1",
+   "steps": 2016,
+   "score": 0.006820555290218296,
+   "wall": 461.8818497657776
+  },
+  {
+   "sid": "building_hold_007/singapore_g1",
+   "steps": 2016,
+   "score": 0.0065139278659545295,
+   "wall": 475.9992709159851
+  },
+  {
+   "sid": "building_hold_003/phoenix_g5",
+   "steps": 2016,
+   "score": 0.009243633461578395,
+   "wall": 519.6841051578522
+  }
+ ]
+}

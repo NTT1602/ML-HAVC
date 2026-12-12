@@ -1,0 +1,45 @@
+{
+ "tag": "rule",
+ "policy": "rule",
+ "ckpt": "C:\\Users\\admin\\Documents\\sb2026\\reference\\sb26-stop-heating\\runs\\alexft\\root\\skynet.pt",
+ "days": 7,
+ "score": 0.01449821891361911,
+ "rows": [
+  {
+   "sid": "building_hold_000/fairbanks_g1",
+   "steps": 2016,
+   "score": 0.0223580634746112,
+   "wall": 168.17914032936096
+  },
+  {
+   "sid": "building_hold_000/minneapolis_g1",
+   "steps": 2016,
+   "score": 0.008680037158416188,
+   "wall": 169.10610437393188
+  },
+  {
+   "sid": "building_hold_007/singapore_g1",
+   "steps": 2016,
+   "score": 0.0073611146381442685,
+   "wall": 175.32993936538696
+  },
+  {
+   "sid": "building_hold_003/phoenix_g5",
+   "steps": 2016,
+   "score": 0.010517429577515624,
+   "wall": 196.46346974372864
+  },
+  {
+   "sid": "building_hold_003/fairbanks_g1",
+   "steps": 2016,
+   "score": 0.027703199722704346,
+   "wall": 196.5568277835846
+  },
+  {
+   "sid": "building_hold_003/minneapolis_g1",
+   "steps": 2016,
+   "score": 0.010369468910323035,
+   "wall": 196.44180750846863
+  }
+ ]
+}

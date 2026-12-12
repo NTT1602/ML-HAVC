@@ -1,0 +1,1 @@
+2026-12-07 19:21:44 train: C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\rl\alexft_train.py --run apex_res --steps 600000 --workers 6 --base apex --init C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\runs\alexft\init_ft258k_zerohead.pt --snap-every 150000

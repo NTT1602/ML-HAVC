@@ -1,0 +1,488 @@
+\documentclass{article}
+
+\PassOptionsToPackage{numbers, compress}{natbib}
+\usepackage[preprint]{neurips_2026}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T5,T1]{fontenc}  % T5: Vietnamese names in the author block
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{xcolor}
+
+\graphicspath{{figs/}}
+
+\newcommand{\cn}[1]{\texttt{#1}}
+\newcommand{\vn}[1]{{\fontencoding{T5}\selectfont #1}}
+% One line per step of a mechanism (Symptom / Cause / Fix / Evidence / Decision)
+\newenvironment{steps}{\begin{description}[font=\normalfont\itshape, leftmargin=1.2em, labelindent=0pt, itemsep=1pt, topsep=2pt, parsep=0pt]}{\end{description}}
+
+% Plain SAC on wu (run wu_sac_s0), filled in when the run finishes
+\newcommand{\wusacE}{$-18.0\%$}
+\newcommand{\wusacB}{$-13.7\%$}
+
+\setcounter{topnumber}{4}
+\setcounter{totalnumber}{5}
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\textfraction}{0.06}
+\renewcommand{\floatpagefraction}{0.75}
+
+\title{When Does Reinforcement Learning Add Value to a Rule-Based HVAC Controller?\\[4pt] And How Can a Strong One Be Improved Directly?}
+
+\author{%
+  \vn{Nguyễn Thế Trường}\\ 24021651 \And
+  \vn{Đặng Quang Vinh}\\ 24021675 \And
+  \vn{Nguyễn Nam Khánh}\\ 24021531 \AND
+  Team KTV --- Course project, Machine Learning
+}
+
+\makeatletter
+\renewcommand{\@notice}{}
+\makeatother
+
+\begin{document}
+
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+We study residual reinforcement learning on top of rule-based HVAC controllers in the NeurIPS 2026 Smart Buildings Challenge, where a policy is scored by its mean cost per 5-minute step over 30 days in buildings and climates it never saw. \textbf{Part 1} is about RL. Plain SAC on the \cn{pid\_water} rule loses $78\%$ to the rule on held-out buildings while beating it on the training distribution, the expected symptom of a shift in building context. We propose \cn{UGR-SAC}, which adds an online building context, an actor initialised at the rule, a conservative critic ensemble, and an uncertainty gate that shrinks the action in unfamiliar buildings. On \cn{pid\_water} it improves on the rule by $+18.4\%$ ($12/12$ scenarios) and $+52.1\%$ ($9/10$) on two independent held-out sets, and beats it on the Kaggle leaderboard. On stronger rules the same algorithm gains nothing: at best it only matches the rule underneath ($-0.05\%$ / $+0.02\%$ on Heat-Balance Dispatch), and every run costs hours. \textbf{Part 2} therefore improves a strong public rule directly. Starting from Heat-Balance Dispatch with a weather-regime layer (leaderboard $0.00946$), we add mechanisms found by reading failure traces: a comfort-margin floor, a Bayesian occupancy filter that releases empty rooms without false releases, boiler settings matched to the corrected simulator, and a deep-cold preheat guard. The controller we submit, \cn{sb19}, scores $0.00934$. A variant built in the last hours, with seven constants re-tuned on scenarios disjoint from our benches (\cn{sb20}, $0.00933$), is within the leaderboard's resolution of it, and we did not submit it because its code is not yet at the standard of the rest.
+\end{abstract}
+
+%======================================================================
+\section{Problem and setup}
+\label{sec:setting}
+%======================================================================
+
+\paragraph{Task.} The challenge scores a policy by its mean cost per 5-minute step over 30 simulated days (\cn{sbsim} \citep{goldfeder2024sbsim}) in held-out buildings and climates:
+\[
+c_t = 0.6\,c^{\text{comfort}}_t + 0.2\,c^{\text{energy}}_t + 0.2\,c^{\text{carbon}}_t \quad(\text{lower is better}).
+\]
+
+\paragraph{Residual interface (Part 1).} Every hour the RL agent sees 18 features that do not depend on building size (hour, workday, comfort mode, outside temperature, zone-temperature deviations from the band, hot-water temperature, previous action) and outputs $u\in[-1,1]^3$, which shifts the comfort band ($\pm4$\,K) and the hot-water setpoint ($\pm10$\,K) of a base controller $\pi_b$ \citep{silver2018residual,johannink2019residual}. At $u=0$ the policy reproduces $\pi_b$ bit for bit.
+
+\paragraph{Evaluation.} Every local result is paired against a reference on the same scenario: $G(\pi)=100\%\cdot\big(J(\pi_{\text{ref}})-J(\pi)\big)/J(\pi_{\text{ref}})$, so \textbf{positive means better than the reference}. Two held-out sets come from different generators: \cn{EVAL6} (6 buildings from an internal generator: 4 cold, 2 hot) and \cn{b8} (one official building in 5 climates, removed from all training). Local runs last 7 days unless marked 30\,d; the leaderboard (LB) scores the full 30 days on hidden scenarios.
+
+\paragraph{Contributions.}
+\begin{enumerate}
+  \item \cn{UGR-SAC}, a residual SAC variant that controls the transfer gap with an online context and an uncertainty gate, and turns a $-78\%$ failure into $+18\%$ / $+52\%$ on unseen buildings (Section~\ref{sec:ugr}).
+  \item A measured account of where RL stops paying: an oracle test of the headroom that is left, and the same RL on five base rules, compared with plain SAC on the same base (Sections~\ref{sec:lens} and~\ref{sec:stronger}).
+  \item The submitted rule-based controller \cn{sb19}, with the ablation and selection data behind each of its mechanisms, and a re-tuned variant \cn{sb20} (Section~\ref{sec:part2}).
+\end{enumerate}
+
+The diagnosis of plain SAC (Section~\ref{sec:diag}) and the gain decomposition (Section~\ref{sec:lens}) are framing: they confirm what is known and organise the design, and we do not claim them as contributions.
+
+%======================================================================
+\section{Part 1: Residual RL and \cn{UGR-SAC}}
+\label{sec:part1}
+%======================================================================
+
+\subsection{Starting point: plain SAC fails through building-context shift}
+\label{sec:diag}
+
+Setup: Stable-Baselines3 SAC, $64\times64$ MLP, $\gamma=0.97$, hourly reward $=-100\times$ mean cost, 24-hour episodes, 8\,000 hourly decisions, base rule \cn{pid\_water}. Table~\ref{tab:sac} condenses four variants that each change one factor.
+
+\begin{table}[t]
+\caption{Plain SAC variants on \cn{EVAL6} (\% vs \cn{pid\_water}, positive is better). ``Train'': 24 windows drawn from the training distribution. $\Delta$: train minus held-out, in points.}
+\label{tab:sac}
+\centering
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Variant & Held-out & Train & $\Delta$ \\
+\midrule
+Plain SAC (2 seeds) & $-78.4\%$ & $+31.9\%$ & $112$ \\
+Resample the scenario every 2 days (more cold days) & $-74.0\%$ & $+24.0\%$ & $98$ \\
+Resampling + RCPO comfort constraint & $-87.4\%$ & $-18.9\%$ & $69$ \\
+Resampling + first 1\,000 steps follow the rule ($u=0$) & $\mathbf{-12.0\%}$ & $+7.7\%$ & $\mathbf{20}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The same policy that loses $74\%$ on held-out buildings wins $24\%$ on the training distribution. In Fairbanks it applies the same $4$\,K heating cut in both cases, and wins $+61\%$ in a colder training building but loses $-88\%$ in a warmer held-out building (Figure~\ref{fig:traingap}). What differs is heating capacity: the rule's own comfort penalty stays below $1.5$ ($\times100$/step) in every cold training building and reaches $4.3$--$6.5$ in the cold held-out ones, and nothing in the 18 features reveals it. This confirms the known domain-shift explanation rather than adding a new one, and none of the cheap fixes in Table~\ref{tab:sac} removes it. Two lessons carry over to the design below. First, the training reward curve says nothing about held-out safety: the last two variants have nearly identical training curves after step 1\,500, yet differ by $62$ points held-out. Second, a constraint budget set at the deterministic rule's level is infeasible for an exploring policy: the RCPO multiplier hits its cap of $20$ by step 1\,728 and destabilises the critic \citep{tessler2019rcpo}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{traingap.png}
+\caption{(a) The same policy beats the rule on the training distribution and loses badly on held-out buildings. (b) $+61\%$ in a January Fairbanks training window (colder), $-88\%$ in a held-out March Fairbanks building (warmer): the difference is the building, not the weather.}
+\label{fig:traingap}
+\end{figure}
+
+\subsection{From three failures to a working lens}
+\label{sec:lens}
+
+Before designing \cn{UGR-SAC} we had seen RL fail in three different ways, on two different base rules:
+\begin{itemize}
+  \item \textbf{Losing the gain in new buildings.} Plain SAC on \cn{pid\_water} wins on the training distribution and loses on held-out buildings (Table~\ref{tab:sac}).
+  \item \textbf{Not finding the gain even in training.} Residual PPO on the strongest public rule, \cn{ApexCrown}, ran 600k steps and still lost $4.9\%$ to the rule on its own training buildings. A variant rewarded against a parallel copy of the rule, with smaller noise, still lost $0.2$--$0.6\%$. With exploration noise switched off, the paired reward is $-2.8\times10^{-7}$, i.e. zero, so the whole loss is the cost of exploring. A probe that adds noise to one actuator group at a time puts $92.8\%$ of that cost on the two continuous air-side groups, $73\%$ of it comfort penalty, because \cn{ApexCrown} holds zones only about $0.08$\,K inside the comfort band (Figure~\ref{fig:d1d2}a).
+  \item \textbf{Nothing to find.} An oracle with no learning and no transfer, CMA-ES over a 24-hour residual schedule (3 actions $\times$ 24 hours $=72$ numbers) optimised directly on the evaluation windows, improves \cn{pid\_water} by $+37.5\%$ on the 3-day window it optimises. On \cn{ApexCrown}, none of its $900$ candidates (3 scenarios $\times$ 25 generations $\times$ 12) beats the rule (Figure~\ref{fig:d1d2}b).
+\end{itemize}
+These are three separate reasons why RL does not help: there is nothing to gain, the optimiser fails to find the gain, or the gain is lost in new buildings. We write the held-out gain of a learned policy $\hat\pi$ so that each reason is one term. With $\pi^\star$ the best residual policy on the training distribution,
+\begin{equation}
+\label{eq:decomp}
+G_{\text{te}}(\hat\pi)\;=\;
+\underbrace{G_{\text{tr}}(\pi^\star)}_{\text{headroom } H}
+\;-\;\underbrace{\big[G_{\text{tr}}(\pi^\star)-G_{\text{tr}}(\hat\pi)\big]}_{\text{optimisation error } E}
+\;-\;\underbrace{\big[G_{\text{tr}}(\hat\pi)-G_{\text{te}}(\hat\pi)\big]}_{\text{transfer gap } \Delta}\,.
+\end{equation}
+The identity is trivial. Its use is that each term can be measured separately ($H$ with the oracle, $E$ on training windows, $\Delta$ as the train/held-out difference), so each failure can be assigned to one term: plain SAC on \cn{pid\_water} is a $\Delta$ failure, residual PPO on \cn{ApexCrown} is an $E$ failure, and the oracle shows $H\approx0$ there. Three qualitative observations turn the identity into design guidance. The probes above support them, but we do not prove them for this simulator, so we use them as heuristics:
+\begin{itemize}
+  \item \textbf{Observation 1 (a small residual can only lose a little).} A residual that changes the rule's action only slightly can gain or lose only slightly, in any building. Shrinking the action where the agent does not recognise the building therefore limits $\Delta$ there, while keeping the gain where the agent has data. This is the idea behind the uncertainty gate of \cn{UGR-SAC}.
+  \item \textbf{Observation 2 (near a comfort threshold, exploration is paid in comfort).} The comfort penalty is a hinge at the band edge. A rule that holds zones a small margin inside the band starts paying as soon as noise is added, roughly in proportion to the noise, not to its square. \cn{ApexCrown}'s margin is about $0.08$\,K, which is why exploring around it is expensive (Figure~\ref{fig:d1d2}a).
+  \item \textbf{Observation 3 (tuning an optimiser's weights is cheap but weak).} When the rule re-solves an optimisation every step, a small change in the weights of its objective only moves the chosen action to another near-optimal one. Exploration then costs little, and for the same reason the agent has little leverage. RL for MPC builds on the same idea \citep{gros2020mpcrl}. A knob that moves a setpoint towards the comfort edge is not a weight and behaves as in Observation 2.
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\begin{subfigure}[b]{0.56\linewidth}
+  \includegraphics[width=\linewidth]{noise_probe.png}
+  \caption{Exploration cost per actuator group.}
+\end{subfigure}\hfill
+\begin{subfigure}[b]{0.42\linewidth}
+  \includegraphics[width=\linewidth]{oracle_summary.png}
+  \caption{Headroom measured by the oracle.}
+\end{subfigure}
+\caption{Probes on \cn{ApexCrown}. (a) Exploring on the air-side actuators costs mostly comfort penalty. (b) The oracle finds large headroom on a weak rule and none on the strongest one.}
+\label{fig:d1d2}
+\end{figure}
+
+\subsection{\cn{UGR-SAC}: Contextual Uncertainty-Gated Residual SAC (main contribution)}
+\label{sec:ugr}
+
+\cn{UGR-SAC} makes four changes to SAC. Each answers one cause found above.
+\begin{enumerate}
+  \item \textbf{Online building context (\cn{ContextV2}), against the context shift.} Five features computed from the observation history with exponential moving averages ($\alpha=1/12$, a memory of about 12 hours): history confidence, heat deficit while occupied, overheating, night-time heat-loss rate, and boiler load. The observation grows to 23 dimensions; training windows last 5 days so the features have time to converge. In cold buildings short of capacity the heat deficit reaches $1.02$--$1.88$ and the loss rate is positive; in hot buildings the two are $0$ and negative.
+  \item \textbf{Actor initialised at the rule, against the collapse after warm-up.} The mean head $\mu(s)$ starts at $0$, the initial standard deviation at $\sigma_0\approx0.22$, the entropy coefficient at $0.1$. After the 1\,000 warm-up steps the policy is still the rule, which avoids the $-112\%$ drop seen when plain SAC leaves the rule.
+  \item \textbf{$K=5$ critics with Huber loss and a lower-confidence-bound target, against overestimation.} The Huber loss clips gradients from outlier comfort penalties. Both the Bellman target and the actor use $Q_{\text{LCB}}=\bar Q-\beta\,\sigma_Q$, with $\sigma_Q$ the standard deviation across critics and $\beta=1$ \citep{chen2021redq,an2021edac}, so actions the critics disagree on are penalised.
+  \item \textbf{An uncertainty gate at inference (Observation~1).} $\sigma_{75}$ and $\sigma_{\text{scale}}$ of $\sigma_Q(s,\mu(s))$ are calibrated on 2\,048 replay states, and the agent acts with
+  \begin{equation}
+  \label{eq:gate}
+  \delta(s)=\exp\!\Big(-\eta\max\!\Big(0,\tfrac{\sigma_Q(s,\mu(s))-\sigma_{75}}{\sigma_{\text{scale}}}\Big)\Big),\quad u(s)=\delta(s)\,\mu(s).
+  \end{equation}
+  In familiar states $\delta=1$; in an unfamiliar building $\delta$ decays and pulls the action back to the rule. $\eta=0$ switches the gate off, so the same checkpoint isolates its effect.
+\end{enumerate}
+
+\paragraph{Runs.} 16\,000 hourly decisions, 4 parallel environments, \cn{b8} held out of training. \textbf{M1} is plain SAC plus \cn{ContextV2} only. \textbf{M2} is \cn{UGR-SAC} on the same 21 training buildings. \textbf{S1} is \cn{UGR-SAC} on the 5 public \cn{dev30} buildings of the challenge.
+
+\begin{table}[t]
+\caption{\cn{UGR-SAC} on \cn{pid\_water} (7 days, paired; base \cn{EVAL6} $=0.06391$, \cn{b8} $=0.06894$). Scenarios won in parentheses; $\bar\delta$: mean gate value.}
+\label{tab:ugr}
+\centering
+\small
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Variant & Buildings & $\eta$ & \cn{EVAL6} & \cn{b8} & $\bar\delta$ E6 / b8 \\
+\midrule
+Plain SAC, start at rule (8k) & 21 & --- & $-12.0\%$ ($2/6$) & --- & --- \\
+M1: SAC + \cn{ContextV2} & 21 & --- & $-29.1\%$ ($0/6$) & $+2.5\%$ ($2/5$) & --- \\
+\midrule
+M2: \cn{UGR-SAC}, seed 0 / 1 & 21 & 0 & $+0.9\%$ / $+13.8\%$ & $+45.9\%$ / $+43.3\%$ & $1.00$ \\
+M2: \cn{UGR-SAC}, seed 0 / 1 & 21 & 1 & $+5.1\%$ / $+9.5\%$ & $+55.6\%$ / $+45.7\%$ & $0.77$ / $0.89$ \\
+S1: \cn{UGR-SAC}, seed 0 / 1 & 5 & 0 & $+26.6\%$ / $+12.1\%$ & $+49.4\%$ / $+48.5\%$ & $1.00$ \\
+S1: \cn{UGR-SAC}, seed 0 / 1 & 5 & 1 & $+20.4\%$ / $+16.3\%$ & $+56.5\%$ / $+47.8\%$ & $0.79$ / $0.84$ \\
+\midrule
+M2, mean of 2 seeds & 21 & 1 & $+7.3\%$ ($9/12$) & $+50.6\%$ ($7/10$) & \\
+\textbf{S1, mean of 2 seeds} & 5 & 1 & $\mathbf{+18.4\%}$ ($12/12$) & $\mathbf{+52.1\%}$ ($9/10$) & \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{dir1_ablation.png}
+\caption{\cn{UGR-SAC} on \cn{pid\_water}. (A) Held-out learning curves on \cn{EVAL6}. (B) Final results on \cn{EVAL6} and \cn{b8} (dots: seeds). (C) Per scenario, S1 seed 0 ($\eta=1$) wins all $11/11$ held-out scenarios, from $+10.4\%$ to $+77.0\%$.}
+\label{fig:ablation}
+\end{figure}
+
+\paragraph{The algorithm matters, not the context alone.} Adding the context to plain SAC (M1) still loses $29.1\%$ on \cn{EVAL6}. Keeping data and budget and changing only the algorithm (M2) gives $+7.3\%$ and $+50.6\%$ (Table~\ref{tab:ugr}, Figure~\ref{fig:ablation}). The context helps only once the critic stops being overconfident outside its data.
+
+\paragraph{The gate shrinks in the right places.} Critic disagreement separates familiar from unfamiliar buildings (Figure~\ref{fig:mechanism}b): $\bar\sigma_Q\approx1.4$--$1.5$ in Singapore and Phoenix ($\delta=1$) and $9.4$--$10.8$ in Fairbanks ($\delta=0.40$--$0.48$). On the same checkpoint, switching the gate on recovers $45$--$53$ points at 4k decisions (seed 0: $-77\%\to-32\%$) and raises \cn{b8} for both M2 seeds. Raising $\eta$ from $0$ to $4$ shrinks M2's worst-scenario loss monotonically from $-28.9\%$ to $-0.5\%$; \cn{b8} peaks at $\eta=1$.
+
+\paragraph{Fewer buildings work better at a fixed budget.} With 16\,000 hours (about 133 five-day windows), S1 sees each of its 5 buildings about 27 times, including many harsh winter windows, while M2 sees each of 21 buildings about 6 times and is still improving at 16k. S1 beats M2 on \cn{EVAL6} for both seeds, and it needs no building generator beyond the challenge's public set.
+
+\paragraph{The result holds at 30 days and on the leaderboard.} Over the full 30 days S1 (seed 0) wins all $11/11$ scenarios, $+17.4\%$ on \cn{EVAL6} and $+49.4\%$ on \cn{b8}, cutting the comfort penalty by $36\%$ and $62\%$. Its NumPy export (\cn{sb15}) beats \cn{pid\_water} on the leaderboard, while plain SAC (\cn{sb07}) scores $0.07288$, worse than the rule.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{dir1_mechanism.png}
+\caption{Mechanism of \cn{UGR-SAC}. (a) The gate ($\eta=1$ vs $\eta=0$) helps most at early checkpoints. (b) $\bar\sigma_Q$ in cold Fairbanks is about $7$ times that in hot Singapore/Phoenix, so the gate shrinks only in unfamiliar buildings. (c) \cn{UGR-SAC} wins by cutting the comfort penalty, not by trading away energy as plain SAC does.}
+\label{fig:mechanism}
+\end{figure}
+
+\subsection{The same RL on stronger rules}
+\label{sec:stronger}
+
+With \cn{UGR-SAC} working on \cn{pid\_water}, the next question is whether it also helps on stronger rules, which are the ones that matter on the leaderboard. Table~\ref{tab:ladder} puts RL on progressively stronger rules; each row is paired against its own base.
+
+\begin{table}[t]
+\caption{RL on five base rules (7-day held-out, \% vs each row's own base, positive is better). LB: leaderboard score of the submitted version, where there is one.}
+\label{tab:ladder}
+\centering
+\footnotesize
+\begin{tabular}{@{}l c >{\raggedright\arraybackslash}p{3.7cm} c c >{\raggedright\arraybackslash}p{3.0cm}@{}}
+\toprule
+Base rule & Base \cn{EVAL6} & RL on top & \cn{EVAL6} & \cn{b8} & Reading \\
+\midrule
+\cn{pid\_water} & $0.0639$ & plain SAC + \cn{ContextV2} (M1) & $-29.1\%$ & $+2.5\%$ & large $H$, $\Delta$ uncontrolled \\
+\cn{pid\_water} & $0.0639$ & \textbf{\cn{UGR-SAC} (S1)} & $\mathbf{+18.4\%}$ & $\mathbf{+52.1\%}$ & large $H$; context + gate bound $\Delta$ \\
+\cn{zt\_off\_all} & $0.0145$ & public residual PPO + 64 buildings from a second generator & $+4.3\%$ & $+5.6\%$ & medium $H$; generator diversity lowers $\Delta$ \\
+\cn{wu} & $0.0129$ & plain SAC, $\pm4$\,K band shift (same setup) & \wusacE & \wusacB & loses all 11 scenarios; more energy, no gate \\
+\cn{wu} & $0.0129$ & \cn{UGR-SAC}, $\pm4$\,K band shift & $-5.5\%$ & $-4.4\%$ & coarse interface trades energy for comfort \\
+\cn{ApexCrown} & $0.0120$ & residual PPO, paired reward vs a shadow copy & $-0.2\%$ & $-0.6\%$ & $H\approx0$: the oracle finds no better schedule \\
+\cn{sb13} (HBD) & $0.0117$ & SAC on 3 comfort knobs (\cn{sb14}, LB $0.00954$) & $-0.95\%$ & $-0.67\%$ & the margin knob acts like a setpoint (Obs.~2) \\
+\cn{sb13} (HBD) & $0.0117$ & \cn{UGR-SAC} on 3 energy knobs (\cn{sb16}, LB $0.00950$ = base) & $-0.05\%$ & $+0.02\%$ & cheap exploration, no leverage (Obs.~3) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{The gain shrinks with the strength of the base.} The large gain exists only on the weak \cn{pid\_water}. On \cn{wu}, the band-shift interface lets \cn{UGR-SAC} cut \cn{wu}'s already small comfort penalty (6.7\% of its cost) by a further $38\%$, but energy and carbon rise by $8.6\%$; the gate still recognises Fairbanks as unfamiliar ($\delta=0.47$ vs $0.95$ in Phoenix) and halves the \cn{b8} loss ($-8.8\%\to-4.4\%$). On Heat-Balance Dispatch the agent moves its energy knobs across almost their whole range (mean $|u|=0.41$, 95th percentile $0.95$), yet energy, carbon and comfort change only in the fourth significant digit: the optimiser absorbs the change, as Observation~3 says.
+
+\paragraph{\cn{UGR-SAC} against plain SAC.} Two comparisons hold the base and data fixed and change only the algorithm. On \cn{pid\_water} with 21 buildings, plain SAC with the same context loses $29.1\%$ on \cn{EVAL6}, while \cn{UGR-SAC} gains $7.3\%$ (Table~\ref{tab:ugr}). On \cn{wu}, plain SAC with the identical configuration minus the four changes scores \wusacE{} on \cn{EVAL6} and \wusacB{} on \cn{b8}, against $-5.5\%$ and $-4.4\%$ for \cn{UGR-SAC}. Plain SAC loses on all 11 held-out scenarios: it spends $19\%$ more energy on \cn{EVAL6} and its comfort penalty is still $25\%$ above the rule's, so \cn{UGR-SAC} cuts the loss to about a third on both sets, but neither finds a gain through this interface. The two knob experiments on HBD change the knobs as well as the algorithm, so they are not a clean comparison. \cn{UGR-SAC} does not create headroom; it stops RL from losing what the rule already has, and on a strong rule that leaves it at about the rule's level.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{dir1_base_ladder.png}
+\caption{The same \cn{UGR-SAC} on three progressively stronger rules: a large gain on \cn{pid\_water}, a loss on \cn{wu} through a coarse band interface, neutral on \cn{hbd\_e} through a weight interface. The gate ($\eta=1$) helps at all three levels.}
+\label{fig:ladder}
+\end{figure}
+
+\subsection{Why we stopped: the cost of one RL iteration}
+\label{sec:stop}
+
+First, RL pays only where the rule is weak, and the leaderboard rewards the strongest rules. The second reason is time. One \cn{UGR-SAC} run is 16\,000 hourly decisions, i.e.\ 192\,000 simulator steps, on 4 parallel environments (memory-bound at about 1.1\,GB each): about 1--1.3\,h on \cn{pid\_water}, about 2\,h on \cn{wu} and about 2.5\,h on Heat-Balance Dispatch, whose controller is slower, plus a held-out evaluation of 11 scenarios at each checkpoint, and every configuration needs at least two seeds. The PPO line was heavier: the public agent was trained for 7M steps, and our residual PPO on \cn{ApexCrown} ran 600k steps overnight (about 22 steps/s) and still lost $4.9\%$ on its own training buildings. With three weeks in total and RL gains of about zero on every rule strong enough to matter on the leaderboard, we spent the remaining time on the rule.
+
+%======================================================================
+\section{Part 2: Improving a strong rule directly}
+\label{sec:part2}
+%======================================================================
+
+\subsection{Base and method}
+
+\paragraph{Base.} Heat-Balance Dispatch (HBD, public notebook by nmindui) has three layers: a per-zone heat-balance observer identified online, a dispatcher that enumerates operating points of each air handler and solves damper and coil duty in closed form, and an occupancy sensor that releases rooms it can prove empty. A weather-regime layer (elreyleon) switches between two CMA-ES-tuned sets of HBD's 23 constants (``mild'' and ``cold'') when the 24-hour mean outdoor temperature crosses $-16\,^\circ$C.
+
+\paragraph{Method.} Each version keeps this core and adds one family of mechanisms. A mechanism starts from a failure trace: we look at where, in a local run, the cost of the current version is concentrated (which hours, which zones, which cost term), find the physical cause, and fix that cause. Every mechanism sits behind a flag, and with all new flags off each version reproduces the previous one bit for bit, which we checked before every comparison. A mechanism is judged first on \cn{b8} (7 days), then on \cn{EVAL6}, and, if it targets cold weather, on 30-day Fairbanks runs. Table~\ref{tab:line} lists the line; \cn{sb19} is the controller we submit (Section~\ref{sec:choice} explains why not \cn{sb20}).
+
+\begin{table}[t]
+\caption{The rule-based line (7-day local benches; LB = leaderboard, 30 days, hidden scenarios; cost, lower is better everywhere).}
+\label{tab:line}
+\centering
+\footnotesize
+\begin{tabular}{@{}l >{\raggedright\arraybackslash}p{5.2cm} c c c@{}}
+\toprule
+Version & Change & \cn{b8} & \cn{EVAL6} & LB \\
+\midrule
+\cn{sb12} & public HBD + weather regime & $0.006556$ & $0.011725$ & $0.00946$ \\
+\cn{sb13} & \cn{sb12} + CMA-ES on 14 constants & $0.00648$ & $0.01170$ & $0.00950$ \\
+\cn{sb14}, \cn{sb16} & \cn{sb13} + RL knobs (Table~\ref{tab:ladder}) & $\approx$ \cn{sb13} & $\approx$ \cn{sb13} & $0.00954$, $0.00950$ \\
+\cn{sb17} & \cn{sb12} + comfort-margin floor, exact AHU dispatch and pump head, tariff weights, idle-tank setback & $0.006473$ & $0.011688$ & $0.00939$ \\
+\cn{sb18} & + deep-cold preheat guard ($-6\,^\circ$C, 8\,K) & $0.006473$ & $0.011735$ & $0.00940$ \\
+\textbf{\cn{sb19} (submitted)} & + Bayesian occupancy filter, no 72\,h boiler hold, idle hot water 310\,K & $0.006445$ & $0.011710$ & $0.00934$ \\
+\cn{sb20} (not submitted) & + guard at $-9\,^\circ$C / 10\,K, 7 constants tuned by CMA-ES on disjoint scenarios & $0.006451$ & $\mathbf{0.011651}$ & $\mathbf{0.00933}$ \\
+\cn{sb21} (not submitted) & + boiler coast-down, active-zone median, cooling-only Bayesian setback & $0.006433$ & $0.011661$ & $0.00934$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The submitted controller \cn{sb19}, mechanism by mechanism}
+\label{sec:sb19}
+
+\paragraph{(1) Comfort-margin floor: most of \cn{sb17} is one constant.}
+\begin{steps}
+\item[Symptom.] On \cn{b8}, \cn{sb12}'s comfort penalty ($0.000108$ per step) comes from daytime hours in which zones sit just outside the band.
+\item[Cause.] The regime's mild constant set has \texttt{BASE\_MARGIN} $=0$, so the dispatcher aims exactly at the band edge and every small model error lands outside it.
+\item[Fix.] A floor of $0.03$\,K on the margin.
+\item[Evidence.] Table~\ref{tab:sb17} adds each \cn{sb17} mechanism alone to \cn{sb12}. The floor alone gives $+1.14\%$ and wins all 5 scenarios: it buys a $92\%$ cut in comfort penalty for $0.4\%$ more energy, a good trade when comfort carries weight $0.6$. Exact AHU dispatch gives $+0.07\%$; exact pump head, tariff weights and the idle-tank setback give no measurable change in 7 days.
+\item[Decision.] An earlier morning-preheat variant was $0.46\%$ worse on every scenario and was dropped; the other mechanisms were kept because they are physically correct and cost nothing.
+\end{steps}
+
+\begin{table}[t]
+\caption{Where \cn{sb17}'s gain comes from: each mechanism added alone to \cn{sb12} (\cn{b8}, 7 days; gain = \% improvement over \cn{sb12}, positive is better).}
+\label{tab:sb17}
+\centering
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Mechanism & \cn{b8} cost & Gain & Wins & Comfort / step \\
+\midrule
+none (\cn{sb12}) & $0.006556$ & --- & --- & $0.000108$ \\
+comfort-margin floor $0.03$\,K & $\mathbf{0.006481}$ & $\mathbf{+1.14\%}$ & $5/5$ & $0.000009$ \\
+exact AHU dispatch & $0.006552$ & $+0.07\%$ & $4/5$ & $0.000109$ \\
+exact pump head + tariff weights & $0.006556$ & $+0.01\%$ & $3/5$ & $0.000108$ \\
+idle-tank setback & $0.006556$ & $+0.01\%$ & $1/5$ & $0.000108$ \\
+morning preheat (dropped) & $0.006586$ & $-0.46\%$ & $0/5$ & $0.000107$ \\
+\midrule
+\cn{sb17} as submitted & $0.006473$ & $+1.27\%$ & & $0.000009$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{(2) Bayesian occupancy filter: releasing empty rooms is where \cn{sb19} gains.}
+\begin{steps}
+\item[Symptom.] With HBD's own release rule, \cn{sb18} releases only $55.0\%$ of the truly empty room-time on \cn{b8} ($36.5\%$ in \cn{sb12}) and $26\%$ on \cn{EVAL6}.
+\item[Cause.] HBD releases a room only when a drop in the head count can be matched to a one-occupant heat step in that room's temperature. About $17\%$ of rooms receive a single occupant in the morning, and HBD keeps waiting for a second one, so such rooms stay conditioned all afternoon.
+\item[Fix.] A Bayesian filter over the number of occupants in each room. Each person adds about $70$\,W, which the observer sees as a step in its heat innovation. The filter uses a Student-t noise model, which is robust to coil and damper outliers, handles several simultaneous arrivals or departures exactly, and starts from a $70$\,W prior so that it works from day 1. After the arrival window closes (13:00) it releases in tiers of posterior emptiness: $P\ge0.88$ removes the extra comfort margin, $P\ge0.992$ allows a full cooling setback, $P\ge0.995$ a full heating setback; there is no partial heating setback.
+\item[Model.] Room $z$ holds a belief $P_z(c)$ over its head count $c\in\{0,\dots,C\}$. When the building count changes by $k$ people (sign $s=\pm1$), let $w_z$ be the room's unexplained heat step in watts (innovation over sensitivity, minus the median of its air-handler group) and $y_z=s\,w_z/\bar w$ the same step in persons. Here $\bar w=(n_0\cdot70+n\,\tilde w)/(n_0+n)$ shrinks the median $\tilde w$ of the $n$ clean one-person steps seen so far towards $70$\,W, with $n_0=3$. With $m_z$ the number of the $k$ movers in room $z$,
+\begin{equation}
+\label{eq:occ}
+\begin{gathered}
+\pi_z(m) = \sum_{c} P_z(c)\binom{c^{\pm}}{m},
+\qquad
+\ell_z(m) = \Big(1+\frac{(y_z-m)^2}{\nu\,\sigma_z^2}\Big)^{-(\nu+1)/2},\quad \nu=5,
+\\[4pt]
+p(m_1,\dots,m_Z\mid y) \;\propto\; \prod_{z} \pi_z(m_z)\,\ell_z(m_z)\;\mathbf{1}\Big[\sum_{z} m_z=k\Big],
+\end{gathered}
+\end{equation}
+where $c^{+}=C-c$ (free places) for arrivals and $c^{-}=c$ for departures, and $\sigma_z$ is the room's quiet-hour noise in persons. The constraint $\sum_z m_z=k$ couples the rooms. A forward and a backward pass over rooms on the running sum gives the exact marginals $q_z(m)$ in $O(Zk^2)$. The belief then moves by
+\begin{equation*}
+P'_z(c+sm)\;\propto\;\sum_{m} q_z(m)\,\frac{P_z(c)\binom{c^{\pm}}{m}}{\pi_z(m)},
+\end{equation*}
+and the release tiers act on $P'_z(0)$.
+\item[Decision.] Table~\ref{tab:occ} shows why the thresholds are high. Looser thresholds release more room-time but make false releases, and a false release in an occupied room is paid in comfort penalty; the loosest setting releases the most and scores worst. The chosen tiers release $66.3\%$ with no false release. Heating gets the strictest threshold because the false releases we observed came from cold scenarios (all 27 of setting A were in Fairbanks).
+\item[Boiler settings.] Two fixes for the corrected simulator, whose boiler balances energy exactly, come with it: no 72-hour boiler hold ($+0.15\%$ on \cn{b8}, $+1.1\%$ on Atlanta) and an idle hot-water setpoint of $310$\,K instead of $313.5$\,K, both of which cut standing loss.
+\end{steps}
+
+\begin{table}[t]
+\caption{Choosing the release thresholds of the occupancy filter (\cn{b8}, 7 days, same boiler settings in every row). ``Released'': share of truly empty room-time released. ``False'': releases of occupied rooms.}
+\label{tab:occ}
+\centering
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Thresholds & Released & False & Comfort / step & \cn{b8} cost \\
+\midrule
+lower, setting A & $69.0\%$ & $27$ & $0.000084$ & $0.006503$ \\
+lower, setting B & $75.6\%$ & $229$ & $0.000201$ & $0.006602$ \\
+strictest & $55.2\%$ & $0$ & $0.000010$ & $0.006462$ \\
+\textbf{tiered $0.88$ / $0.992$ / $0.995$ (\cn{sb19})} & $\mathbf{66.3\%}$ & $\mathbf{0}$ & $0.000010$ & $\mathbf{0.006445}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{(3) Deep-cold preheat guard: cold mornings only show up in 30-day runs.}
+\begin{steps}
+\item[Symptom.] 7-day \cn{b8} looks clean, but in 30-day Fairbanks runs \cn{sb17} pays a comfort penalty of $0.000783$ per step, concentrated at 06:00.
+\item[Cause.] In weeks whose 24-hour mean stays just above $-16\,^\circ$C the regime layer uses the mild set, whose preheat lead per kelvin of cold gap is zero, so the morning start comes too late.
+\item[Fix.] When the outdoor mean is below a threshold and the cold gap exceeds a second threshold, the guard adds a lead proportional to the gap.
+\item[Evidence and decision.] The first thresholds ($-6\,^\circ$C, 8\,K; \cn{sb18}) remove almost the whole 30-day comfort penalty on \cn{fairbanks\_8} ($0.000783\to0.000006$ per step, $-4.4\%$ total) but also preheat mild winter weeks: \cn{EVAL6} gets $0.40\%$ worse and the leaderboard does not move ($0.00940$ vs $0.00939$). \cn{sb19} keeps these thresholds; the tighter setting tried in \cn{sb20} ($-9\,^\circ$C, $10$\,K) is in Section~\ref{sec:sb20}.
+\end{steps}
+
+\subsection{\cn{sb20}: seven constants re-tuned on disjoint scenarios (built, not submitted)}
+\label{sec:sb20}
+
+\cn{sb20} keeps every mechanism of \cn{sb19} and changes only constants: seven of them, plus the thresholds of the preheat guard.
+\begin{steps}
+\item[Motivation.] \cn{sb13} tuned 14 constants with CMA-ES on scenarios close to our benches: it improved both benches and lost on the leaderboard ($0.00950$ vs $0.00946$).
+\item[Fix.] \cn{sb20} tunes only 7 constants, each within a bound, by CMA-ES (5 generations of 8 candidates) on 6 five-day scenarios from buildings 1, 2 and 7, none of which appears in \cn{b8} or \cn{EVAL6}, with a penalty on any candidate that makes more than 5 false releases.
+\item[Result.] The training cost drops by $0.39\%$ ($0.012023\to0.011976$); \cn{b8} is unchanged and \cn{EVAL6} improves by $0.26\%$. The largest moves are physical: a hot-water supply $3.7$\,K lower, which cuts boiler standing loss, and a minimum morning lead $0.16$\,h shorter, which cuts preheat energy (Table~\ref{tab:cma}). On its own the tuned set did not pass our held-out bar, because \cn{b8} did not improve; it was combined with a tighter guard, as described next.
+\end{steps}
+
+\begin{table}[t]
+\caption{The seven constants tuned for \cn{sb20} (CMA-ES on scenarios disjoint from \cn{b8} and \cn{EVAL6}).}
+\label{tab:cma}
+\centering
+\small
+\begin{tabular}{@{}llcc@{}}
+\toprule
+Constant & What it controls & Before & \cn{sb20} \\
+\midrule
+margin floor (K) & minimum comfort margin & $0.030$ & $0.026$ \\
+\texttt{MARGIN\_SIGMA} & extra margin per unit of observer noise & $1.373$ & $1.122$ \\
+\texttt{COMFORT\_W\_PER\_K} & dispatch cost of one zone-kelvin outside the band & $34\,146$ & $32\,345$ \\
+\texttt{DISTURBANCE\_RATE} & adaptation rate of the observer's load estimate & $0.847$ & $0.865$ \\
+\texttt{HOT\_WATER\_ACTIVE} (K) & hot-water supply setpoint while heating & $319.85$ & $316.17$ \\
+\texttt{LEAD\_MIN\_HOURS} (h) & minimum morning start lead & $0.746$ & $0.583$ \\
+heating-release threshold & posterior emptiness for a heating setback & $0.995$ & $0.9957$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Selection.} Guard and constants interact, so we compared their combinations on three benches (Table~\ref{tab:cand}). Without the guard, the 30-day cold runs pay $2.5$--$3.5$ times more comfort penalty and the occupancy filter starts making false releases (11--86). The original thresholds give the best cold score but make 24 false releases and are the worst of the tuned candidates on \cn{EVAL6}. Among the candidates with no false release, $-9\,^\circ$C / 10\,K has the best cold score, within $0.1\%$ of the overall best. This is \cn{sb20}.
+
+\begin{table}[t]
+\caption{Selecting \cn{sb20}: guard thresholds combined with the tuned constants (cost, lower is better). ``Cold 30\,d'': mean of two 30-day Fairbanks scenarios (\cn{fairbanks\_8}, \cn{fairbanks\_1}); \cn{fairbanks\_1} also appears, for 5 days, in the tuning set.}
+\label{tab:cand}
+\centering
+\small
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Candidate & \cn{b8} & \cn{EVAL6} & Cold 30\,d & Cold comfort / step & False releases (cold) \\
+\midrule
+\cn{sb17} & $0.006473$ & $0.011688$ & $0.031327$ & $0.000719$ & $0$ \\
+\cn{sb19} without guard & $0.006447$ & $0.011665$ & $0.031512$ & $0.001056$ & $86$ \\
+\cn{sb19} + tuned constants (guard $-6\,^\circ$C / 8\,K) & $0.006445$ & $0.011680$ & $\mathbf{0.030893}$ & $0.000310$ & $24$ \\
+tuned constants, no guard & $0.006451$ & $0.011645$ & $0.031613$ & $0.001248$ & $11$ \\
+tuned constants, guard $-11\,^\circ$C / 11\,K & $0.006451$ & $0.011645$ & $0.031002$ & $0.000529$ & $0$ \\
+\textbf{tuned constants, guard $-9\,^\circ$C / 10\,K (\cn{sb20})} & $0.006451$ & $0.011651$ & $0.030917$ & $0.000412$ & $\mathbf{0}$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\paragraph{Validation.} Table~\ref{tab:valid} compares \cn{sb19} and \cn{sb20} on data neither was selected on: \cn{EVAL6} with a different occupancy random seed, and six 30-day scenarios. Neither wins everywhere. \cn{sb19} is $0.09\%$ better on \cn{b8} and $0.04\%$ better over 30 days. \cn{sb20} is $0.5$--$0.6\%$ better on \cn{EVAL6} under both occupancy seeds and made no false release in any of our 23 validation runs, where \cn{sb19} made 24 in the 30-day cold runs.
+
+\begin{table}[t]
+\caption{\cn{sb19} (submitted) against \cn{sb20} on data neither was selected on (cost, lower is better). Seed 12345: \cn{EVAL6} with an occupancy pattern never used before. 30\,d: six 30-day scenarios (4 \cn{b8} climates + 2 Fairbanks).}
+\label{tab:valid}
+\centering
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Version & \cn{b8} & \cn{EVAL6} & \cn{EVAL6}, seed 12345 & 30\,d & False (30\,d) & LB \\
+\midrule
+\cn{sb17} & 0.006473 & 0.011688 & 0.011691 & --- & --- & 0.00939 \\
+\cn{sb19} & 0.006445 & 0.011710 & 0.011731 & 0.013788 & 24 & 0.00934 \\
+\cn{sb20} & 0.006451 & 0.011651 & 0.011655 & 0.013793 & 0 & 0.00933 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Which version we submit, and why \cn{sb19}}
+\label{sec:choice}
+
+We submit \cn{sb19}, for two reasons.
+\begin{steps}
+\item[The score does not separate them.] \cn{sb19} scores $0.00934$ on the leaderboard, \cn{sb20} $0.00933$ and \cn{sb21} $0.00934$: one unit in the fifth decimal, which is the leaderboard's resolution, from one submission each. Our local benches split as well (Table~\ref{tab:valid}): \cn{sb19} is better on \cn{b8} and over 30 days, \cn{sb20} on \cn{EVAL6}. \cn{sb19} is therefore within noise of the best score we reached.
+\item[Code quality.] \cn{sb20} and \cn{sb21} were built in the last hours before the deadline. \cn{sb17}--\cn{sb19} each went through the full routine of Section~3.1: the flag-off bit-identity check, a per-mechanism ablation, and a reading of the code. \cn{sb20} (a layer of constant overrides from a single tuning run) and \cn{sb21} (three further mechanisms) have not been reviewed and tested to that standard yet, and we prefer to submit code we can stand behind.
+\end{steps}
+\cn{sb19} also needs no tuning at submission time. The submitted notebook defines the whole controller top to bottom, from the public HBD and regime layer to our three versions, and runs in minutes. Re-running \cn{sb20}'s tuning inside a Kaggle notebook would take an estimated 6--8 hours. The price of this choice is \cn{sb19}'s known weakness: the 24 false releases it made in the 30-day cold runs.
+
+\subsection{What did not work, and which bench to trust}
+
+\paragraph{What did not work.} CMA-ES on 14 constants (\cn{sb13}) improved both local benches and lost on the leaderboard, which is why \cn{sb20} tunes few constants on disjoint scenarios. RL knobs on the tuned rule were neutral or worse (Section~\ref{sec:stronger}). Several mechanisms lost on \cn{b8} and were left off: a per-AHU morning lead ($-0.20\%$), time-of-use precooling ($-6.15\%$), airflow-weighted return-air mixing ($-0.08\%$), and five further variants tested on top of \cn{sb19} (two two-step variants, a margin change, a hot-water change and a cooling lead; $-0.13\%$ to $-0.29\%$). \cn{sb21} adds a boiler coast-down, an active-zone median and a cooling-only Bayesian setback; it is $0.28\%$ better on \cn{b8} but scores $0.00934$ on the leaderboard, the same as \cn{sb19}. We also tried the regime constants that elreyleon published later (notebook une-vie-viber, 2026-12-10; the notebook itself wraps the controller in a leaderboard probe, which we did not use). On plain HBD they help (\cn{b8} $-1.07\%$, \cn{EVAL6} $-0.68\%$ vs \cn{sb12}), but on top of our stack they lose on \cn{b8} (by $0.07$--$0.45\%$ against \cn{sb20}): the new mild set raises \texttt{BASE\_MARGIN} from $0$ to $0.034$\,K, the same fix as our margin floor, so the two gains overlap instead of adding.
+
+\paragraph{Which local bench to trust.} \cn{b8} (an official building in 5 climates) predicted the direction of every physics fix that moved the leaderboard by a visible amount (\cn{sb17}: \cn{b8} $-1.3\%$, LB $-0.7\%$; \cn{sb19}: \cn{b8} $-0.4\%$, LB $-0.6\%$), while \cn{EVAL6}, built by our own generator, did not (\cn{sb18} is worse than \cn{sb17} on \cn{EVAL6} and equal on the LB). Below about $0.3\%$ neither bench decides: \cn{sb21} is $0.28\%$ better than \cn{sb20} on \cn{b8} and one unit worse in the fifth decimal of the leaderboard, which is the leaderboard's resolution. Neither bench caught the CMA-ES constants of \cn{sb13}, which improved both and lost on the leaderboard.
+
+%======================================================================
+\section{Conclusion and limitations}
+%======================================================================
+
+\paragraph{Part 1.} Residual RL adds value in unseen buildings only when three conditions hold together: the rule leaves headroom larger than the cost of exploring around it; the action interface reaches the cost that remains and has leverage over it; and the agent recognises an unfamiliar building and holds back there. \cn{UGR-SAC} supplies the third condition and turns a $-78\%$ failure into $+18\%$ / $+52\%$ on \cn{pid\_water}. On the strong rules that decide the leaderboard the first two conditions fail: an oracle finds no improvable schedule on \cn{ApexCrown}, and the weights of an optimiser absorb whatever the agent does. With hours per RL iteration against minutes per rule change, this moved the final three weeks to the rule.
+
+\paragraph{Part 2.} The submitted controller \cn{sb19} improves the public HBD + regime baseline from $0.00946$ to $0.00934$ on the leaderboard; the re-tuned \cn{sb20} reaches $0.00933$, within the leaderboard's resolution, and was not submitted because its code was built in the last hours and not yet reviewed to the standard of \cn{sb17}--\cn{sb19}. The gains came from reading failure traces and fixing the physics behind them: a margin that let zones bleed out of the band, rooms that were empty but never released, boiler standing loss in the corrected simulator, and cold mornings that only appear in 30-day runs. Two lessons generalise. First, in occupancy control the score follows false releases, not recall, so the release thresholds must be asymmetric and high. Second, constant tuning transfers only when it is restricted: 14 constants tuned near the benches lost on the leaderboard, while 7 bounded constants tuned on disjoint scenarios helped at most slightly. Each mechanism sits behind a flag that reproduces the previous version when off, and was checked first on \cn{b8}, the only local bench that tracked the leaderboard.
+
+\paragraph{Limitations.} The main \cn{UGR-SAC} results replicate over 2 seeds; the other RL points have 1 seed, so differences below $0.5\%$ should be read as neutral. Most local evaluations use 7 days. The advantage of 5 over 21 training buildings was observed at a 16k budget only. In Part 2, the differences between \cn{sb19}, \cn{sb20} and \cn{sb21} are one unit in the fifth decimal of the leaderboard, at its resolution, and each version was submitted once; we chose \cn{sb19} on code maturity, not on score. The cold 30-day bench used for selection shares one building with the tuning set. Most of the controller is public work (HBD and the regime layer); our mechanisms in \cn{sb19} add about $1.3\%$ on the leaderboard.
+
+\paragraph{Credits.} Public work used here: residual PPO and \cn{zt\_off\_all} (Alex Chilton, Apache-2.0), \cn{TransferPolicy} (Daniel Wu), \cn{ApexCrown}, Heat-Balance Dispatch (nmindui), and the weather-regime layer with both of its constant sets (elreyleon: alifeofavibecoder and une-vie-viber). Some \cn{sb17} mechanisms adapt ideas from \cn{ApexCrown} and from our earlier controller CtrlX. This report contributes \cn{UGR-SAC}, the measurements of where RL stops paying, and the \cn{sb17}--\cn{sb20} mechanisms. Code: \path{rlstudy/ugr_sac.py}, \path{rlstudy/core.py}, \path{rlstudy/dir1_runner.py}, \path{policies/hbd_super*.py} (\cn{sb19}, submitted, is \path{policies/hbd_super_v3.py}, served by the notebook \path{kaggle/build/sb19-hbd-readable}; \cn{sb20} is \path{policies/hbd_super_v4_final.py}); the pre-registered reading rules are kept in the files \path{rlstudy/NHAT_KY_*.md}.
+
+\begin{thebibliography}{99}
+\small
+\bibitem[An et~al.(2021)]{an2021edac} G.~An, S.~Moon, J.-H. Kim, H.~O. Song. Uncertainty-based offline reinforcement learning with diversified Q-ensemble. \emph{NeurIPS}, 2021.
+\bibitem[Chen et~al.(2021)]{chen2021redq} X.~Chen, C.~Wang, Z.~Zhou, K.~Ross. Randomized ensembled double Q-learning: learning fast without a model. \emph{ICLR}, 2021.
+\bibitem[Goldfeder and Sipple(2024)]{goldfeder2024sbsim} J.~Goldfeder, J.~Sipple. A lightweight calibrated simulation enabling efficient offline learning for optimal control of real buildings (sbsim). arXiv:2410.03756, 2024.
+\bibitem[Gros and Zanon(2020)]{gros2020mpcrl} S.~Gros, M.~Zanon. Data-driven economic NMPC using reinforcement learning. \emph{IEEE Transactions on Automatic Control}, 65(2):636--648, 2020.
+\bibitem[Johannink et~al.(2019)]{johannink2019residual} T.~Johannink et~al. Residual reinforcement learning for robot control. \emph{ICRA}, 2019.
+\bibitem[Silver et~al.(2018)]{silver2018residual} T.~Silver, K.~Allen, J.~Tenenbaum, L.~Kaelbling. Residual policy learning. arXiv:1812.06298, 2018.
+\bibitem[Tessler et~al.(2019)]{tessler2019rcpo} C.~Tessler, D.~J. Mankowitz, S.~Mannor. Reward constrained policy optimization. \emph{ICLR}, 2019.
+\end{thebibliography}
+
+\end{document}

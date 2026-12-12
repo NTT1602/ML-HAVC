@@ -1,0 +1,228 @@
+{
+ "base": "pid",
+ "windows": 24,
+ "days": 2,
+ "steps": 13824,
+ "comfort_per_step": 0.013637379715619014,
+ "energy_per_step": 0.006773840879947284,
+ "carbon_per_step": 0.00435228505566069,
+ "score": 0.024763504947382383,
+ "rows": [
+  {
+   "sid": "building_gen_001/fairbanks_g4",
+   "offset": 7,
+   "steps": 576,
+   "score": 0.018906031170040985,
+   "comfort": -7.993193299828937,
+   "energy": -1.4907494795177985,
+   "carbon": -1.4059315638700198
+  },
+  {
+   "sid": "building_gen_010/phoenix_g2",
+   "offset": 23,
+   "steps": 576,
+   "score": 0.05532195597286065,
+   "comfort": -17.804343582723604,
+   "energy": -11.301693939675674,
+   "carbon": -2.7594100161402584
+  },
+  {
+   "sid": "building_train_5/phoenix_1",
+   "offset": 22,
+   "steps": 576,
+   "score": 0.010409711692646952,
+   "comfort": -5.256694275034231,
+   "energy": -0.5938245973677313,
+   "carbon": -0.1454752842934495
+  },
+  {
+   "sid": "building_train_7/denver_5",
+   "offset": 7,
+   "steps": 576,
+   "score": 0.01097593432536491,
+   "comfort": -4.9658787137619065,
+   "energy": -1.1006036493085867,
+   "carbon": -0.2556560017603878
+  },
+  {
+   "sid": "building_train_1/singapore_8",
+   "offset": 4,
+   "steps": 576,
+   "score": 0.02653581870436028,
+   "comfort": -10.141330617357633,
+   "energy": -4.124707860867796,
+   "carbon": -1.0185936243657467
+  },
+  {
+   "sid": "building_train_8/fairbanks_8",
+   "offset": 20,
+   "steps": 576,
+   "score": 0.03483717141959156,
+   "comfort": -0.6175751454661338,
+   "energy": -6.617306010357007,
+   "carbon": -12.831329869375356
+  },
+  {
+   "sid": "building_gen_000/phoenix_g6",
+   "offset": 22,
+   "steps": 576,
+   "score": 0.024692570471971622,
+   "comfort": -13.90840118064088,
+   "energy": -0.25194032912821995,
+   "carbon": -0.06257967881802455
+  },
+  {
+   "sid": "building_train_4/singapore_3",
+   "offset": 6,
+   "steps": 576,
+   "score": 0.001543794260922166,
+   "comfort": -0.12347351207230517,
+   "energy": -0.6206292223465326,
+   "carbon": -0.1451227733371447
+  },
+  {
+   "sid": "building_gen_004/atlanta_g2",
+   "offset": 21,
+   "steps": 576,
+   "score": 0.02119371468143072,
+   "comfort": -8.08114041551016,
+   "energy": -3.3478954890429296,
+   "carbon": -0.7785441423130278
+  },
+  {
+   "sid": "building_gen_005/atlanta_g6",
+   "offset": 6,
+   "steps": 576,
+   "score": 0.004765086966168989,
+   "comfort": -0.5581834895683713,
+   "energy": -0.7581999834917483,
+   "carbon": -1.4283067121430366
+  },
+  {
+   "sid": "building_gen_012/phoenix_g0",
+   "offset": 2,
+   "steps": 576,
+   "score": 0.02029054147379207,
+   "comfort": -9.55861692693136,
+   "energy": -1.71745476795293,
+   "carbon": -0.4112805977398431
+  },
+  {
+   "sid": "building_gen_008/phoenix_g2",
+   "offset": 20,
+   "steps": 576,
+   "score": 0.002834800996677384,
+   "comfort": 0.0,
+   "energy": -1.325566625906216,
+   "carbon": -0.3072787656485664
+  },
+  {
+   "sid": "building_train_7/phoenix_3",
+   "offset": 25,
+   "steps": 576,
+   "score": 0.07117824110092544,
+   "comfort": -25.261166569750973,
+   "energy": -11.807063742669321,
+   "carbon": -3.930437737248841
+  },
+  {
+   "sid": "building_gen_011/singapore_g6",
+   "offset": 8,
+   "steps": 576,
+   "score": 0.028544793912595248,
+   "comfort": -11.252467866971532,
+   "energy": -4.183503904436771,
+   "carbon": -1.0058299474326464
+  },
+  {
+   "sid": "building_train_8/phoenix_4",
+   "offset": 20,
+   "steps": 576,
+   "score": 0.009540470243842315,
+   "comfort": -0.17260255307366634,
+   "energy": -4.319639208367304,
+   "carbon": -1.0030691684215387
+  },
+  {
+   "sid": "building_gen_014/denver_g4",
+   "offset": 20,
+   "steps": 576,
+   "score": 7.488992479112413e-05,
+   "comfort": -0.04313659690366567,
+   "energy": 0.0,
+   "carbon": 0.0
+  },
+  {
+   "sid": "building_gen_002/singapore_g6",
+   "offset": 16,
+   "steps": 576,
+   "score": 0.03356299640825,
+   "comfort": -12.929016305895239,
+   "energy": -5.051748798650669,
+   "carbon": -1.3515215015323774
+  },
+  {
+   "sid": "building_gen_004/singapore_g6",
+   "offset": 2,
+   "steps": 576,
+   "score": 0.04310724776991669,
+   "comfort": -15.707415394390615,
+   "energy": -7.3516133141478655,
+   "carbon": -1.7707467277482594
+  },
+  {
+   "sid": "building_train_8/singapore_7",
+   "offset": 24,
+   "steps": 576,
+   "score": 0.039430694754148336,
+   "comfort": -14.934299872265449,
+   "energy": -5.781294714473852,
+   "carbon": -1.9964863690140484
+  },
+  {
+   "sid": "building_train_1/fairbanks_1",
+   "offset": 12,
+   "steps": 576,
+   "score": 0.09009724219661545,
+   "comfort": -8.494118814541524,
+   "energy": -17.014866161940486,
+   "carbon": -26.387027509689737
+  },
+  {
+   "sid": "building_train_2/atlanta_3",
+   "offset": 12,
+   "steps": 576,
+   "score": 0.009722074060948986,
+   "comfort": -4.052144706143277,
+   "energy": -1.2499128897399459,
+   "carbon": -0.29785724634284
+  },
+  {
+   "sid": "building_gen_014/phoenix_g0",
+   "offset": 10,
+   "steps": 576,
+   "score": 0.01625904844892408,
+   "comfort": -8.82870815092263,
+   "energy": -0.4330288650209193,
+   "carbon": -0.10347524955663034
+  },
+  {
+   "sid": "building_gen_010/fairbanks_g4",
+   "offset": 20,
+   "steps": 576,
+   "score": 0.00018989986791792844,
+   "comfort": -0.109382329757306,
+   "energy": 0.0,
+   "carbon": 0.0
+  },
+  {
+   "sid": "building_gen_002/singapore_g6",
+   "offset": 7,
+   "steps": 576,
+   "score": 0.020309387912473338,
+   "comfort": -7.729846869205858,
+   "energy": -3.1983327699809556,
+   "carbon": -0.7700281226615885
+  }
+ ]
+}

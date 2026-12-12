@@ -1,0 +1,11 @@
+{
+ "base": "apex",
+ "sid": "building_gen_014/denver_g4",
+ "pop": 12,
+ "gens": 25,
+ "sigma": 0.3,
+ "workers": 4,
+ "seed": 0,
+ "opt_days": 3,
+ "eval_days": 7
+}

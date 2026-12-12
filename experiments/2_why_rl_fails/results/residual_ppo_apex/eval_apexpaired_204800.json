@@ -1,0 +1,65 @@
+{
+ "tag": "apexpaired_204800",
+ "set": "eval6",
+ "bill": "shipped",
+ "policy": "rl",
+ "ckpt": "C:\\Users\\admin\\Documents\\sb2026\\reference\\sb26-stop-heating\\runs\\alexft\\root\\data\\skynet\\apex_paired\\ckpt_204800.pt",
+ "days": 7,
+ "score": 0.011991065821895236,
+ "rows": [
+  {
+   "sid": "building_hold_000/fairbanks_g1",
+   "steps": 2016,
+   "score": 0.018753672476664394,
+   "comfort": 0.00024337888765239377,
+   "energy": 0.005097525391262551,
+   "carbon": 0.0134127685120261,
+   "wall": 313.39004397392273
+  },
+  {
+   "sid": "building_hold_003/fairbanks_g1",
+   "steps": 2016,
+   "score": 0.02298233498565842,
+   "comfort": 0.0005743054167340857,
+   "energy": 0.006121976360685885,
+   "carbon": 0.016286053592372406,
+   "wall": 363.3139224052429
+  },
+  {
+   "sid": "building_hold_003/minneapolis_g1",
+   "steps": 2016,
+   "score": 0.007864048215196817,
+   "comfort": 0.00028621713758289794,
+   "energy": 0.002150235586042981,
+   "carbon": 0.005427595581798154,
+   "wall": 364.13334345817566
+  },
+  {
+   "sid": "building_hold_000/minneapolis_g1",
+   "steps": 2016,
+   "score": 0.006589001333326999,
+   "comfort": 0.00011022566286905149,
+   "energy": 0.0018252479908673507,
+   "carbon": 0.004653527772999776,
+   "wall": 302.940726518631
+  },
+  {
+   "sid": "building_hold_007/singapore_g1",
+   "steps": 2016,
+   "score": 0.006513443946864249,
+   "comfort": 7.160067725812215e-07,
+   "energy": 0.005276896201526648,
+   "carbon": 0.0012358318423285922,
+   "wall": 304.17051100730896
+  },
+  {
+   "sid": "building_hold_003/phoenix_g5",
+   "steps": 2016,
+   "score": 0.009243893973660537,
+   "comfort": 6.980356079983304e-06,
+   "energy": 0.007481930151992515,
+   "carbon": 0.0017549835909604933,
+   "wall": 338.5018951892853
+  }
+ ]
+}

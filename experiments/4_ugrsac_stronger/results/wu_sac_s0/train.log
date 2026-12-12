@@ -1,0 +1,19 @@
+
+=== 2026-12-12 16:53:02 > C:\Users\admin\Documents\sb2026\.venv\Scripts\python.exe -u -m rlstudy.train_sb3 --base wu --algo sac --steps 16000 --n-envs 4 --seed 0 --ckpts 4 --resample-days 5 --prefill 1000 --context-v2 --hold-b8 --train-sets dev30 --note dir1_wu_plain_sac --out runs\rlstudy\dir1_ugr\wu_sac_s0 ===
+[train] sac on base wu (sets=dev30, ctx=v2): 16000 decisions, 4 envs, v2: new scenario every 5 days -> C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\runs\rlstudy\dir1_ugr\wu_sac_s0
+[train] warm-up: first 1000 decisions play u = 0 (the base)
+[train] 1600/16000 decisions  7.4 min  training score x100 (last 50 days, with exploration) 1.872
+[train] 3200/16000 decisions  18.2 min  training score x100 (last 50 days, with exploration) 1.257
+[train] checkpoint ckpt_004000.zip  4000 steps  24.4 min
+[train] 4800/16000 decisions  28.6 min  training score x100 (last 50 days, with exploration) 1.185
+[train] 6400/16000 decisions  38.5 min  training score x100 (last 50 days, with exploration) 0.723
+[train] 8000/16000 decisions  46.7 min  training score x100 (last 50 days, with exploration) 0.924
+[train] checkpoint ckpt_008000.zip  8000 steps  46.7 min
+[train] 9600/16000 decisions  55.4 min  training score x100 (last 50 days, with exploration) 1.041
+[train] 11200/16000 decisions  64.8 min  training score x100 (last 50 days, with exploration) 0.444
+[train] checkpoint ckpt_012000.zip  12000 steps  69.6 min
+[train] 12800/16000 decisions  74.3 min  training score x100 (last 50 days, with exploration) 0.901
+[train] 14400/16000 decisions  87.3 min  training score x100 (last 50 days, with exploration) 0.461
+[train] 16000/16000 decisions  95.2 min  training score x100 (last 50 days, with exploration) 0.583
+[train] checkpoint ckpt_016000.zip  16000 steps  95.2 min
+[train] done in 95.2 min

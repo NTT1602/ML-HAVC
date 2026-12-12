@@ -1,0 +1,7 @@
+[alexft] apex           building_hold_003/fairbanks_g1       score 0.02301  (380s)
+[alexft] apex           building_hold_000/fairbanks_g1       score 0.01875  (272s)
+[alexft] apex           building_hold_003/minneapolis_g1     score 0.00778  (345s)
+[alexft] apex           building_hold_000/minneapolis_g1     score 0.00651  (279s)
+[alexft] apex           building_hold_007/singapore_g1       score 0.00650  (283s)
+[alexft] apex           building_hold_003/phoenix_g5         score 0.00922  (329s)
+[alexft] apex: pooled score 0.01196 over 6 scenarios

@@ -1,0 +1,46 @@
+{
+ "tag": "ft_ourgen_final",
+ "set": "eval6",
+ "policy": "rl",
+ "ckpt": "C:\\Users\\admin\\Documents\\sb2026\\reference\\sb26-stop-heating\\runs\\alexft\\root\\data\\skynet\\ft_ourgen\\final.pt",
+ "days": 7,
+ "score": 0.01391603895948637,
+ "rows": [
+  {
+   "sid": "building_hold_000/fairbanks_g1",
+   "steps": 2016,
+   "score": 0.021654117216687273,
+   "wall": 432.89512181282043
+  },
+  {
+   "sid": "building_hold_003/fairbanks_g1",
+   "steps": 2016,
+   "score": 0.02671330030927443,
+   "wall": 521.2101249694824
+  },
+  {
+   "sid": "building_hold_003/minneapolis_g1",
+   "steps": 2016,
+   "score": 0.010712694385854355,
+   "wall": 507.99401235580444
+  },
+  {
+   "sid": "building_hold_000/minneapolis_g1",
+   "steps": 2016,
+   "score": 0.008129653508506956,
+   "wall": 421.03290915489197
+  },
+  {
+   "sid": "building_hold_007/singapore_g1",
+   "steps": 2016,
+   "score": 0.006756610245377358,
+   "wall": 433.5523204803467
+  },
+  {
+   "sid": "building_hold_003/phoenix_g5",
+   "steps": 2016,
+   "score": 0.009529858091217836,
+   "wall": 499.1848478317261
+  }
+ ]
+}

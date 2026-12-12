@@ -1,0 +1,20 @@
+
+=== 2026-12-11 01:45:27 > C:\Users\admin\Documents\sb2026\.venv\Scripts\python.exe -u -m rlstudy.train_sb3 --base wu --algo sac --steps 16000 --n-envs 4 --seed 0 --ckpts 4 --resample-days 5 --prefill 1000 --context-v2 --hold-b8 --train-sets dev30 --ugr --n-critics 5 --beta-actor 1.0 --beta-target 1.0 --huber-beta 1.0 --init-log-std -1.5 --init-ent 0.05 --note dir1_wu_ugr_sac --out runs\rlstudy\dir1_ugr\wu_ugr_s0 ===
+[train] ugr_sac on base wu (sets=dev30, ctx=v2): 16000 decisions, 4 envs, v2: new scenario every 5 days -> C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\runs\rlstudy\dir1_ugr\wu_ugr_s0
+[train] UGR-SAC: K=5 critics, beta_a=1.0, beta_t=1.0, huber=1.0, init_log_std=-1.5, init_ent=0.05
+[train] warm-up: first 1000 decisions play u = 0 (the base)
+[train] 1600/16000 decisions  12.7 min  training score x100 (last 50 days, with exploration) 2.085
+[train] 3200/16000 decisions  31.3 min  training score x100 (last 50 days, with exploration) 0.691
+[train] checkpoint ckpt_004000.zip  4000 steps  39.5 min  sigma75=0.381
+[train] 4800/16000 decisions  47.8 min  training score x100 (last 50 days, with exploration) 0.821
+[train] 6400/16000 decisions  62.4 min  training score x100 (last 50 days, with exploration) 0.595
+[train] 8000/16000 decisions  74.7 min  training score x100 (last 50 days, with exploration) 0.869
+[train] checkpoint ckpt_008000.zip  8000 steps  74.7 min  sigma75=0.467
+[train] 9600/16000 decisions  88.3 min  training score x100 (last 50 days, with exploration) 1.084
+[train] 11200/16000 decisions  104.3 min  training score x100 (last 50 days, with exploration) 0.385
+[train] checkpoint ckpt_012000.zip  12000 steps  107.7 min  sigma75=0.541
+[train] 12800/16000 decisions  110.6 min  training score x100 (last 50 days, with exploration) 0.825
+[train] 14400/16000 decisions  116.7 min  training score x100 (last 50 days, with exploration) 0.435
+[train] 16000/16000 decisions  122.4 min  training score x100 (last 50 days, with exploration) 0.471
+[train] checkpoint ckpt_016000.zip  16000 steps  122.4 min  sigma75=0.537
+[train] done in 122.5 min

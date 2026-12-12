@@ -1,0 +1,22 @@
+[
+ {
+  "path": "runs\\rlstudy\\ch7_hbdknobs\\sac_s0\\ckpt_002000.zip",
+  "steps": 2000,
+  "minutes": 53.10076347986857
+ },
+ {
+  "path": "runs\\rlstudy\\ch7_hbdknobs\\sac_s0\\ckpt_004000.zip",
+  "steps": 4000,
+  "minutes": 106.36278564135233
+ },
+ {
+  "path": "runs\\rlstudy\\ch7_hbdknobs\\sac_s0\\ckpt_006000.zip",
+  "steps": 6000,
+  "minutes": 157.03099299669265
+ },
+ {
+  "path": "runs\\rlstudy\\ch7_hbdknobs\\sac_s0\\ckpt_008000.zip",
+  "steps": 8000,
+  "minutes": 198.7545259197553
+ }
+]

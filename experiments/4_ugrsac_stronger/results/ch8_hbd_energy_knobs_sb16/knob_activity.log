@@ -1,0 +1,11 @@
+[activity] hbd_e building_train_8/phoenix_4 offset=0d 576 steps (16s): u0-=156  u0+=161  u1-=0  u1+=0  u2-=0  u2+=0
+[activity] hbd_e building_hold_000/minneapolis_g1 offset=0d 576 steps (25s): u0-=191  u0+=157  u1-=106  u1+=106  u2-=0  u2+=0
+[activity] hbd_e building_train_8/fairbanks_8 offset=0d 576 steps (13s): u0-=186  u0+=189  u1-=145  u1+=145  u2-=0  u2+=0
+[activity] hbd_e building_train_8/fairbanks_8 offset=0d 576 steps (15s): u0-=186  u0+=189  u1-=145  u1+=145  u2-=0  u2+=0
+[activity] hbd_e building_hold_000/minneapolis_g1 offset=0d 576 steps (26s): u0-=191  u0+=157  u1-=106  u1+=106  u2-=0  u2+=0
+[activity] hbd_e building_train_8/atlanta_1 offset=0d 576 steps (13s): u0-=0  u0+=192  u1-=155  u1+=155  u2-=0  u2+=0
+[u2 probe] building_train_8/fairbanks_8 (16s): release-=70  release+=0  idle_water-=381  idle_water+=381  empty_confirm-=0  empty_confirm+=0
+[u2 probe] building_hold_000/minneapolis_g1 (25s): release-=0  release+=0  idle_water-=381  idle_water+=381  empty_confirm-=0  empty_confirm+=0
+[u2 probe] building_train_8/atlanta_1 (13s): release-=0  release+=0  idle_water-=381  idle_water+=381  empty_confirm-=0  empty_confirm+=0
+[u2 probe] building_train_8/phoenix_4 (13s): release-=0  release+=0  idle_water-=576  idle_water+=576  empty_confirm-=0  empty_confirm+=0
+[activity] hbd_e building_train_8/atlanta_1 offset=0d 576 steps (15s): u0-=0  u0+=192  u1-=155  u1+=155  u2-=381  u2+=381

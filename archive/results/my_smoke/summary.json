@@ -1,0 +1,65 @@
+{
+  "tag": "my_smoke",
+  "policy": "baseline:pid_water",
+  "policy_labels": [
+    "baseline:pid_water"
+  ],
+  "params": {},
+  "sim": "corrected",
+  "steps": 288,
+  "start_offset_days": 0,
+  "occupancy_seed": null,
+  "oracle": [],
+  "oracle_horizon": null,
+  "oracle_file": null,
+  "oracle_record": null,
+  "components_mode": "parity",
+  "cenv_components": [],
+  "fast": true,
+  "out_dir": "C:\\Users\\admin\\Documents\\sb2026\\reference\\sb26-stop-heating\\results\\my_smoke",
+  "leaderboard_score": 5.0678799097012314e-05,
+  "mean_abs_total_reward_per_step": 5.0678799097012314e-05,
+  "mean_total_reward": -0.014595494139939547,
+  "mean_per_step_reward": -5.0678799097012314e-05,
+  "n_scenarios": 1,
+  "n_failed": 0,
+  "sum_comfort_all": 0.0,
+  "sum_energy_all": -0.008682702611129023,
+  "sum_carbon_all": -0.00591279132720517,
+  "by_weather": {
+    "fairbanks_1": {
+      "n_scenarios": 1,
+      "leaderboard_score": 5.0678799097012314e-05,
+      "mean_total_reward": -0.014595494139939547,
+      "mean_per_step_reward": -5.0678799097012314e-05
+    }
+  },
+  "by_building": {
+    "building_train_1": {
+      "n_scenarios": 1,
+      "leaderboard_score": 5.0678799097012314e-05,
+      "mean_total_reward": -0.014595494139939547,
+      "mean_per_step_reward": -5.0678799097012314e-05
+    }
+  },
+  "timing": {
+    "wall_seconds_total": 42.98516893386841,
+    "cpu_seconds_total": 35.03125,
+    "wall_seconds_sum_scenarios": 42.9103000164032,
+    "mean_cpu_seconds_per_scenario": 35.03125,
+    "steps_per_second_cpu": 8.221231043710972,
+    "steps_per_second_step_cpu": 13.454014598540146
+  },
+  "scenarios": [
+    {
+      "scenario": "building_train_1/fairbanks_1",
+      "steps": 288,
+      "total_reward": -0.014595494139939547,
+      "mean_per_step_reward": -5.0678799097012314e-05,
+      "cpu_seconds": 35.03125,
+      "wall_seconds": 42.9103000164032,
+      "steps_per_second_cpu": 8.221231043710972
+    }
+  ],
+  "failures": []
+}

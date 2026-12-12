@@ -1,0 +1,1 @@
+2026-12-08 10:00:47 train: C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\rl\alexft_train.py --run apex_paired --steps 400000 --workers 5 --base apex --init C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\runs\alexft\init_ft258k_zerohead.pt --snap-every 100000 --reward paired --log-std -2.5

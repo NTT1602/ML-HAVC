@@ -1,0 +1,125 @@
+{
+  "tag": "ext_hbdregime_b8",
+  "policy": "policies.ext_hbd_regime:TunedPolicy",
+  "policy_labels": [
+    "policies.ext_hbd_regime:TunedPolicy"
+  ],
+  "params": {},
+  "sim": "corrected",
+  "steps": 8641,
+  "start_offset_days": 0,
+  "occupancy_seed": null,
+  "oracle": [],
+  "oracle_horizon": null,
+  "oracle_file": null,
+  "oracle_record": null,
+  "components_mode": "parity",
+  "cenv_components": [],
+  "fast": true,
+  "out_dir": "C:\\Users\\admin\\Documents\\sb2026\\reference\\sb26-stop-heating\\results\\ext_hbdregime_b8",
+  "leaderboard_score": 0.00848524254143969,
+  "mean_abs_total_reward_per_step": 0.00848524254143969,
+  "mean_total_reward": -73.32098080058037,
+  "mean_per_step_reward": -0.00848524254143969,
+  "n_scenarios": 5,
+  "n_failed": 0,
+  "sum_comfort_all": -12.497257254595883,
+  "sum_energy_all": -176.79705780775828,
+  "sum_carbon_all": -177.31059443443235,
+  "by_weather": {
+    "atlanta_1": {
+      "n_scenarios": 1,
+      "leaderboard_score": 0.0038590509016513657,
+      "mean_total_reward": -33.34605884116945,
+      "mean_per_step_reward": -0.0038590509016513657
+    },
+    "denver_6": {
+      "n_scenarios": 1,
+      "leaderboard_score": 0.0029397573963365056,
+      "mean_total_reward": -25.402443661743746,
+      "mean_per_step_reward": -0.0029397573963365056
+    },
+    "fairbanks_8": {
+      "n_scenarios": 1,
+      "leaderboard_score": 0.021075414466292644,
+      "mean_total_reward": -182.11265640323472,
+      "mean_per_step_reward": -0.021075414466292644
+    },
+    "phoenix_4": {
+      "n_scenarios": 1,
+      "leaderboard_score": 0.009344312496846134,
+      "mean_total_reward": -80.74420428524745,
+      "mean_per_step_reward": -0.009344312496846134
+    },
+    "singapore_7": {
+      "n_scenarios": 1,
+      "leaderboard_score": 0.005207677446071803,
+      "mean_total_reward": -44.99954081150645,
+      "mean_per_step_reward": -0.005207677446071803
+    }
+  },
+  "by_building": {
+    "building_train_8": {
+      "n_scenarios": 5,
+      "leaderboard_score": 0.00848524254143969,
+      "mean_total_reward": -73.32098080058037,
+      "mean_per_step_reward": -0.00848524254143969
+    }
+  },
+  "timing": {
+    "wall_seconds_total": 594.0102796554565,
+    "cpu_seconds_total": 2608.390625,
+    "wall_seconds_sum_scenarios": 2955.2753336429596,
+    "mean_cpu_seconds_per_scenario": 521.678125,
+    "steps_per_second_cpu": 16.563853429736966,
+    "steps_per_second_step_cpu": 18.621339870161357
+  },
+  "scenarios": [
+    {
+      "scenario": "building_train_8/atlanta_1",
+      "steps": 8641,
+      "total_reward": -33.34605884116945,
+      "mean_per_step_reward": -0.0038590509016513657,
+      "cpu_seconds": 522.21875,
+      "wall_seconds": 591.2172338962555,
+      "steps_per_second_cpu": 16.546705762671294
+    },
+    {
+      "scenario": "building_train_8/denver_6",
+      "steps": 8641,
+      "total_reward": -25.402443661743746,
+      "mean_per_step_reward": -0.0029397573963365056,
+      "cpu_seconds": 520.78125,
+      "wall_seconds": 590.6175467967987,
+      "steps_per_second_cpu": 16.592379237923794
+    },
+    {
+      "scenario": "building_train_8/fairbanks_8",
+      "steps": 8641,
+      "total_reward": -182.11265640323472,
+      "mean_per_step_reward": -0.021075414466292644,
+      "cpu_seconds": 524.09375,
+      "wall_seconds": 592.9566915035248,
+      "steps_per_second_cpu": 16.487508198676288
+    },
+    {
+      "scenario": "building_train_8/phoenix_4",
+      "steps": 8641,
+      "total_reward": -80.74420428524745,
+      "mean_per_step_reward": -0.009344312496846134,
+      "cpu_seconds": 520.375,
+      "wall_seconds": 589.22620844841,
+      "steps_per_second_cpu": 16.605332692769636
+    },
+    {
+      "scenario": "building_train_8/singapore_7",
+      "steps": 8641,
+      "total_reward": -44.99954081150645,
+      "mean_per_step_reward": -0.005207677446071803,
+      "cpu_seconds": 520.921875,
+      "wall_seconds": 591.2576529979706,
+      "steps_per_second_cpu": 16.58790005699031
+    }
+  ],
+  "failures": []
+}

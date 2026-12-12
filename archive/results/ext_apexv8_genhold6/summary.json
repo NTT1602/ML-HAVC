@@ -1,0 +1,140 @@
+{
+  "tag": "ext_apexv8_genhold6",
+  "policy": "policies.ext_apex_v8:ApexSovereignController",
+  "policy_labels": [
+    "policies.ext_apex_v8:ApexSovereignController"
+  ],
+  "params": {},
+  "sim": "corrected",
+  "steps": 8641,
+  "start_offset_days": 0,
+  "occupancy_seed": null,
+  "oracle": [],
+  "oracle_horizon": null,
+  "oracle_file": null,
+  "oracle_record": null,
+  "components_mode": "parity",
+  "cenv_components": [],
+  "fast": true,
+  "out_dir": "C:\\Users\\admin\\Documents\\sb2026\\reference\\sb26-stop-heating\\results\\ext_apexv8_genhold6",
+  "leaderboard_score": 0.012109874961936913,
+  "mean_abs_total_reward_per_step": 0.012109874961936913,
+  "mean_total_reward": -104.64142954609686,
+  "mean_per_step_reward": -0.012109874961936913,
+  "n_scenarios": 6,
+  "n_failed": 0,
+  "sum_comfort_all": -15.46903603948773,
+  "sum_energy_all": -234.07137912364553,
+  "sum_carbon_all": -378.3081719670763,
+  "by_weather": {
+    "fairbanks_g1": {
+      "n_scenarios": 2,
+      "leaderboard_score": 0.02048738843188546,
+      "mean_total_reward": -177.03152343992224,
+      "mean_per_step_reward": -0.02048738843188546
+    },
+    "minneapolis_g1": {
+      "n_scenarios": 2,
+      "leaderboard_score": 0.00920969611902121,
+      "mean_total_reward": -79.58098416446228,
+      "mean_per_step_reward": -0.00920969611902121
+    },
+    "phoenix_g5": {
+      "n_scenarios": 1,
+      "leaderboard_score": 0.006446304952755093,
+      "mean_total_reward": -55.702521096756755,
+      "mean_per_step_reward": -0.006446304952755093
+    },
+    "singapore_g1": {
+      "n_scenarios": 1,
+      "leaderboard_score": 0.006818775717053048,
+      "mean_total_reward": -58.92104097105539,
+      "mean_per_step_reward": -0.006818775717053048
+    }
+  },
+  "by_building": {
+    "building_hold_000": {
+      "n_scenarios": 2,
+      "leaderboard_score": 0.013370679617468758,
+      "mean_total_reward": -115.53604257454754,
+      "mean_per_step_reward": -0.013370679617468758
+    },
+    "building_hold_003": {
+      "n_scenarios": 3,
+      "leaderboard_score": 0.013033038273210304,
+      "mean_total_reward": -112.61848371881024,
+      "mean_per_step_reward": -0.013033038273210304
+    },
+    "building_hold_007": {
+      "n_scenarios": 1,
+      "leaderboard_score": 0.006818775717053048,
+      "mean_total_reward": -58.92104097105539,
+      "mean_per_step_reward": -0.006818775717053048
+    }
+  },
+  "timing": {
+    "wall_seconds_total": 3860.2232739925385,
+    "cpu_seconds_total": 7395.234375,
+    "wall_seconds_sum_scenarios": 7532.274561882019,
+    "mean_cpu_seconds_per_scenario": 1232.5390625,
+    "steps_per_second_cpu": 7.01073115076221,
+    "steps_per_second_step_cpu": 7.712452816155005
+  },
+  "scenarios": [
+    {
+      "scenario": "building_hold_000/fairbanks_g1",
+      "steps": 8641,
+      "total_reward": -159.15247143246597,
+      "mean_per_step_reward": -0.0184182931874165,
+      "cpu_seconds": 1103.515625,
+      "wall_seconds": 1125.067203760147,
+      "steps_per_second_cpu": 7.830428318584071
+    },
+    {
+      "scenario": "building_hold_000/minneapolis_g1",
+      "steps": 8641,
+      "total_reward": -71.9196137166291,
+      "mean_per_step_reward": -0.008323066047521015,
+      "cpu_seconds": 1114.71875,
+      "wall_seconds": 1134.380488395691,
+      "steps_per_second_cpu": 7.751731098090886
+    },
+    {
+      "scenario": "building_hold_003/fairbanks_g1",
+      "steps": 8641,
+      "total_reward": -194.9105754473785,
+      "mean_per_step_reward": -0.022556483676354416,
+      "cpu_seconds": 1345.921875,
+      "wall_seconds": 1374.0263006687164,
+      "steps_per_second_cpu": 6.420134898245858
+    },
+    {
+      "scenario": "building_hold_003/minneapolis_g1",
+      "steps": 8641,
+      "total_reward": -87.24235461229546,
+      "mean_per_step_reward": -0.010096326190521405,
+      "cpu_seconds": 1352.203125,
+      "wall_seconds": 1377.5727181434631,
+      "steps_per_second_cpu": 6.390312106400435
+    },
+    {
+      "scenario": "building_hold_003/phoenix_g5",
+      "steps": 8641,
+      "total_reward": -55.702521096756755,
+      "mean_per_step_reward": -0.006446304952755093,
+      "cpu_seconds": 1322.296875,
+      "wall_seconds": 1343.91730594635,
+      "steps_per_second_cpu": 6.534841126354473
+    },
+    {
+      "scenario": "building_hold_007/singapore_g1",
+      "steps": 8641,
+      "total_reward": -58.92104097105539,
+      "mean_per_step_reward": -0.006818775717053048,
+      "cpu_seconds": 1156.578125,
+      "wall_seconds": 1177.3105449676514,
+      "steps_per_second_cpu": 7.4711770983909975
+    }
+  ],
+  "failures": []
+}

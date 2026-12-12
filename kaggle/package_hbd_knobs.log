@@ -1,0 +1,17 @@
+[pkg] queued Wed Dec  9 23:52:35 SEAST 2026
+[pkg] re-queued 03:40 via runs/rlstudy/night_driver.sh
+[pkg] start ch7 04:19
+checked 3848 feature vectors (1848 from held-out traces): max |u diff| 6.73e-07
+wrote C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\policies\rl_hbd_knobs_weights.py (+ copy rl_hbd_knobs_weights_ch7_hbdknobs_sac_s0_ckpt_008000.py), knobs=comfort, context=True
+{"base": "hbd", "algo": "sac", "steps": 8000, "n_envs": 2, "seed": 0, "resample_days": 2, "prefill": 1000, "context": true, "hold_b8": true, "note": "chapter 7: SAC on HBD knobs + building context"}
+[parity] building_hold_003/fairbanks_g1 knobs=comfort 576 steps (86s): act_diff_steps=0, worst_cont=0.00e+00, rl_failures=0, mean|u|=[0.558, 0.629, 0.395] -> IDENTICAL
+wrote C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\kaggle\build\sb14-hbd-knobs-rl\submission.ipynb
+wrote C:\Users\admin\Documents\sb2026\reference\sb26-stop-heating\kaggle\build\sb14-hbd-knobs-rl\kernel-metadata.json
+next: kaggle/push.sh sb14-hbd-knobs-rl
+[pkg] credits added to kaggle/build/sb14-hbd-knobs-rl/submission.ipynb
+[pkg] kaggle/build/sb14-hbd-knobs-rl id:   "id": "coderntt/sb14-hbd-knobs-rl",
+[pkg] sb14-hbd-knobs-rl run_local OK
+[pkg] ch7 DONE Thu Dec 10 04:22:42 SEAST 2026
+[pkg] start ch8 09:22
+[pkg] runs/rlstudy/ch8_energyknobs/sac_s0: no final checkpoint, skipped
+[pkg] ch8 DONE Thu Dec 10 09:22:59 SEAST 2026

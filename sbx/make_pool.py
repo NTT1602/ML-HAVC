@@ -212,6 +212,18 @@ def _write_yaml(path: Path, data: dict) -> None:
         yaml.safe_dump(data, f, default_flow_style=False, sort_keys=False)
 
 
+def _posix_gin_paths(config_path: Path) -> None:
+    """[sb2026 Windows fix] scenario_generator builds data paths with os.path.join, so on
+    Windows config.gin gets 'smart_buildings\\training_scenarios\\...' and gin reads the
+    backslashes as escapes (\\t, \\b, \\f ...).  Use '/' (valid on Windows too)."""
+    data = config_path.read_bytes()
+    if b"smart_buildings\\" not in data:
+        return
+    lines = data.split(b"\n")
+    config_path.write_bytes(b"\n".join(
+        line.replace(b"\\", b"/") if b"smart_buildings\\" in line else line for line in lines))
+
+
 def _scenario_stats(config_path: Path) -> dict:
     """Zone count from zone_map.npy, AHU count from config.gin."""
     zone_map = np.load(config_path.parent / "zone_map.npy")
@@ -377,6 +389,7 @@ def make_pool(force: bool = False) -> dict:
                     output_base_dir=str(scenario_sets.SCENARIOS_SUBDIR),
                 )
                 sg.generate_scenario_from_config(config)
+            _posix_gin_paths(config_path)  # [sb2026] Windows path fix
             key = f"{building_name}/{strip_name}"
             scenario_info[key] = {
                 "set": set_name,

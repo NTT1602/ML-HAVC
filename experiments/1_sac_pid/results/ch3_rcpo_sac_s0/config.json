@@ -1,0 +1,15 @@
+{
+ "base": "pid",
+ "algo": "sac",
+ "steps": 8000,
+ "n_envs": 2,
+ "seed": 0,
+ "ckpts": 4,
+ "out": "runs/rlstudy/story/ch3_constraint/sac_s0",
+ "resample_days": 2,
+ "comfort_budget": 0.013637,
+ "lambda_eta": 0.1,
+ "lambda_max": 20.0,
+ "prefill": 0,
+ "note": "story chapter 3"
+}
